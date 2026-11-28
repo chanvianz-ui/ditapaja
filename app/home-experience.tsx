@@ -150,7 +150,7 @@ function UseCaseExplorer() {
   return (
     <section className="dt-usecase-section" id="use-case">
       <div className="dt-usecase-heading">
-        <div><span className="dt-usecase-kicker">ONE CARD. YOUR DESTINATION.</span><h2>Satu kartu.<br/><em>Banyak kemungkinan.</em></h2></div>
+        <div><span className="dt-usecase-kicker">POSSIBILITIES</span><h2>Satu kartu.<br/><em>Banyak kemungkinan.</em></h2></div>
         <p>Gunakan kartu NFC untuk mengarahkan pelanggan ke tautan yang paling dibutuhkan bisnismu. Pilih contoh penggunaan di bawah ini.</p>
       </div>
       <div className="dt-usecase-layout">
@@ -310,17 +310,45 @@ function HeroProductObject() {
 
 function HeroCardSpotlight() {
   const [flipped, setFlipped] = useState(false);
-  const [tapped, setTapped] = useState(false);
+  const [mode, setMode] = useState<"ready" | "nfc" | "qr">("ready");
+  const [dashboardOpen, setDashboardOpen] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [tapCount, setTapCount] = useState(0);
+  const moveCard = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - .5;
+    const py = (event.clientY - rect.top) / rect.height - .5;
+    setTilt({ x: py * -12, y: px * 15 });
+  };
+  const runNfc = () => {
+    setMode("nfc");
+    setFlipped(false);
+    setTapCount((value) => value + 1);
+  };
+  const runQr = () => {
+    setMode("qr");
+    setFlipped(true);
+  };
 
   return (
-    <div className={"dt-product-spotlight" + (tapped ? " is-tapped" : "")}>
-      <div className="dt-spotlight-topline"><span><i/> THE REVIEW CARD</span><span>01 / 01</span></div>
+    <div className={"dt-product-spotlight" + (mode !== "ready" ? " is-active" : "")}>
+      <div className="dt-spotlight-topline"><span><i/> INTERACTIVE NFC EXPERIENCE</span><span>01 / 01</span></div>
       <div className="dt-spotlight-scene">
         <div className="dt-spotlight-orbit dt-spotlight-orbit-a"/>
         <div className="dt-spotlight-orbit dt-spotlight-orbit-b"/>
         <div className="dt-spotlight-glow"/>
         <div className="dt-spotlight-side-note"><Nfc size={14}/><span>NEAR FIELD<br/>COMMUNICATION</span></div>
-        <button type="button" className={"dt-spotlight-card" + (flipped ? " is-flipped" : "")} onClick={() => { setFlipped((value) => !value); setTapped(false); }} aria-label={flipped ? "Tampilkan sisi depan kartu" : "Balik kartu untuk melihat sisi QR"}>
+        <button
+          type="button"
+          className={"dt-spotlight-card" + (flipped ? " is-flipped" : "")}
+          onClick={() => { setFlipped((value) => !value); setMode("ready"); }}
+          onPointerMove={moveCard}
+          onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+          style={{ "--spotlight-tilt-x": tilt.x + "deg", "--spotlight-tilt-y": tilt.y + "deg" } as CSSProperties}
+          aria-label={flipped ? "Balik kartu ke sisi depan" : "Balik kartu untuk melihat QR Code"}
+          aria-pressed={flipped}
+        >
           <span className="dt-spotlight-face dt-spotlight-front">
             <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>REVIEW CARD</small></span>
             <span className="dt-spotlight-title">YOUR<br/><em>review</em><br/>STARTS HERE.</span>
@@ -333,14 +361,24 @@ function HeroCardSpotlight() {
             <span className="dt-spotlight-card-foot"><span>QR CODE READY</span><ArrowUpRight size={18}/></span>
           </span>
         </button>
-        <div className="dt-spotlight-float dt-spotlight-float-top"><span className="dt-spotlight-float-icon"><Wifi size={15}/></span><span><b>NFC + QR</b><small>Two ways to connect</small></span><i/></div>
+        <div className="dt-spotlight-float dt-spotlight-float-top"><span className="dt-spotlight-float-icon"><Wifi size={15}/></span><span><b>{mode === "nfc" ? "NFC connected" : mode === "qr" ? "QR detected" : "NFC + QR"}</b><small>{mode === "ready" ? "Two ways to connect" : mode === "nfc" ? "Tap simulation successful" : "QR scan simulation successful"}</small></span><i/></div>
         <div className="dt-spotlight-float dt-spotlight-float-bottom"><span className="dt-spotlight-float-icon"><BarChart3 size={15}/></span><span><b>Free dashboard</b><small>Manage it all in one place</small></span></div>
         <span className="dt-spotlight-scene-caption">A SMALL CARD. A BETTER CUSTOMER JOURNEY.</span>
       </div>
       <div className="dt-spotlight-bottom">
-        <span>{tapped ? "Demo NFC aktif — siap membuka tujuan." : flipped ? "Sisi QR ditampilkan." : "Klik kartu untuk melihat sisi QR."}</span>
-        <div><button type="button" className="dt-spotlight-tap" onClick={() => { setTapped(true); setFlipped(false); }}><Nfc size={14}/> Try NFC tap</button><button type="button" className="dt-spotlight-flip" onClick={() => { setFlipped((value) => !value); setTapped(false); }}>Flip card <RotateCcw size={13}/></button></div>
+        <span role="status">{mode === "nfc" ? "NFC tap berhasil disimulasikan." : mode === "qr" ? "QR berhasil dipindai secara simulasi." : flipped ? "Sisi QR sedang ditampilkan." : "Gerakkan pointer, flip kartu, atau coba NFC."}</span>
+        <div>
+          <button type="button" className={"dt-spotlight-tap" + (mode === "nfc" ? " is-active" : "")} onClick={runNfc}><Nfc size={14}/> Try NFC tap</button>
+          <button type="button" className={"dt-spotlight-flip" + (mode === "qr" ? " is-active" : "")} onClick={runQr}><QrCode size={13}/> Scan QR</button>
+          <button type="button" className="dt-spotlight-flip" onClick={() => setDashboardOpen((value) => !value)} aria-expanded={dashboardOpen}><BarChart3 size={13}/> Dashboard</button>
+        </div>
       </div>
+      {dashboardOpen && <div className="dt-spotlight-dashboard">
+        <div><span>DITAPAJA WORKSPACE</span><button type="button" onClick={() => setDashboardOpen(false)} aria-label="Tutup preview dashboard">×</button></div>
+        <strong>Semua aktivitas, satu tempat.</strong>
+        <section><span><small>SIMULASI TAP</small><b>{tapCount}</b></span><span><small>METODE</small><b>{mode === "ready" ? "Menunggu" : mode === "nfc" ? "NFC" : "QR"}</b></span></section>
+        <small>Pratinjau interaktif · bukan data akun asli</small>
+      </div>}
     </div>
   );
 }
