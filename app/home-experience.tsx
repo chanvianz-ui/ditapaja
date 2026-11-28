@@ -13,129 +13,6 @@ function BrandMark() {
   return <span className="dt-v2-brand-mark" aria-hidden="true"><i/><i/><i/></span>;
 }
 
-function HeroTapDemo() {
-  const [tapped, setTapped] = useState(false);
-  const [showReview, setShowReview] = useState(false);
-  const [rating, setRating] = useState(0);
-  const [review, setReview] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [clock, setClock] = useState("--:--");
-  const dragStart = useRef<{ x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    const updateClock = () => setClock(new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()));
-    updateClock();
-    const timer = window.setInterval(updateClock, 15000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const resetDemo = () => {
-    setTapped(false);
-    setShowReview(false);
-    setRating(0);
-    setReview("");
-    setSubmitted(false);
-    setDragOffset(0);
-    dragStart.current = null;
-  };
-
-  const startDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.button !== 0 && event.pointerType === "mouse") return;
-    dragStart.current = { x: event.clientX, y: event.clientY };
-    setDragOffset(0);
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const moveDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!dragStart.current) return;
-    const dx = event.clientX - dragStart.current.x;
-    setDragOffset(Math.max(0, Math.min(dx, 170)));
-  };
-
-  const finishDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!dragStart.current) return;
-    const dx = event.clientX - dragStart.current.x;
-    dragStart.current = null;
-    setDragOffset(0);
-    if (dx > 48) {
-      setTapped(true);
-      setShowReview(false);
-      setSubmitted(false);
-    }
-  };
-
-  return <div className={`home-hero-visual home-tap-demo ${tapped ? "is-tapped" : ""} ${submitted ? "is-submitted" : ""}`} aria-label="Simulasi pengalaman pelanggan menggunakan kartu NFC">
-    <div className="home-demo-heading">
-      <div><span className="home-section-index"><i/> LIVE INTERACTION</span><b>Coba sendiri pengalaman tap NFC</b></div>
-      <span className="home-demo-disclaimer">DEMO · TANPA DATA TERKIRIM</span>
-    </div>
-    <div className="home-demo-stage">
-      <div className="home-demo-card-wrap">
-        <span className="home-demo-instruction">{tapped ? "KARTU TERBACA" : "GESER KARTU KE KANAN"}</span>
-        <button type="button" className="home-demo-card" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={() => { dragStart.current = null; setDragOffset(0); }} style={dragOffset ? { transform: "translateX(" + dragOffset + "px) rotate(2deg) scale(.98)" } : undefined} onClick={(event) => { if (event.detail === 0 && !tapped) setTapped(true); }} aria-label="Geser kartu NFC ke kanan untuk memulai simulasi">
-          <div className="home-demo-card-top"><BrandMark/><span>DITAPAJA</span><Nfc size={22}/></div>
-          <div className="home-demo-card-title">YOUR<br/><em>review</em><br/>STARTS HERE.</div>
-          <div className="home-demo-card-bottom"><span>ONE TAP TO REVIEW</span><span>NFC AND QR</span></div>
-          <span className="home-demo-card-glint"/>
-        </button>
-        <span className="home-demo-card-caption">NFC REVIEW CARD · NOIR</span>
-      </div>
-      <div className="home-demo-transfer" aria-hidden="true"><span/><ArrowUpRight size={23}/><small>NFC</small></div>
-      <div className="home-demo-phone-wrap">
-        <span className="home-demo-instruction">{!tapped ? "SMARTPHONE" : showReview ? "CONTOH FORM REVIEW" : "TUJUAN TERBUKA"}</span>
-        <div className="home-demo-phone">
-          <div className="home-phone-island"/>
-          <div className="home-phone-status"><span>{clock}</span><span>●●● ▰</span></div>
-          {!tapped ? <div className="home-phone-idle">
-            <div className="home-phone-nfc"><Nfc size={29}/></div>
-            <b>Ready to tap</b>
-            <p>Dekatkan kartu ke ponsel untuk membuka halaman tujuan.</p>
-            <span><i/> NFC CONNECTION READY</span>
-          </div> : showReview ? <div className="home-demo-review-screen">
-            <div className="home-demo-review-top"><button type="button" onClick={() => setShowReview(false)} aria-label="Kembali ke peta">‹</button><b>Review experience</b><span>•••</span></div>
-            <div className="home-demo-review-brand"><div className="home-demo-review-avatar">D</div><div><b>DiTapAja</b><small>Contoh tampilan halaman ulasan</small></div></div>
-            <div className="home-demo-review-prompt"><strong>Bagaimana pengalamanmu?</strong><p>Pilih rating untuk melihat alur review yang lebih praktis.</p></div>
-            <div className="home-google-rating-picker" role="group" aria-label="Pilih rating">
-              {[1,2,3,4,5].map((value) => <button key={value} type="button" className={rating >= value ? "selected" : ""} onClick={() => setRating(value)} aria-label={value + " bintang"} aria-pressed={rating === value}>★</button>)}
-            </div>
-            <span className="home-google-rating-label">{rating ? ["", "Kurang baik", "Cukup", "Baik", "Sangat baik", "Luar biasa"][rating] : "Ketuk bintang untuk memberi rating"}</span>
-            <label className="home-demo-review-label" htmlFor="home-demo-review">Ceritakan pengalamanmu <span>OPSIONAL</span></label>
-            <textarea id="home-demo-review" className="home-google-review-input" value={review} onChange={(event) => setReview(event.target.value)} placeholder="Tulis ulasan singkat..." maxLength={180}/>
-            {submitted ? <div className="home-google-submitted" role="status"><Check size={15}/> Simulasi selesai. Tidak ada ulasan yang dikirim.</div> : <button type="button" className="home-google-submit" disabled={!rating} onClick={() => setSubmitted(true)}>Kirim simulasi <ArrowUpRight size={12}/></button>}
-            <small className="home-google-note">Pratinjau interaktif · bukan pengiriman review sungguhan</small>
-          </div> : <div className="home-google-screen">
-            <div className="home-maps-appbar"><span className="home-maps-menu">☰</span><div className="home-maps-search"><span>⌕</span><b>DiTapAja</b><span>×</span></div><span className="home-maps-account">D</span></div>
-            <div className="home-maps-map" aria-label="Ilustrasi tampilan peta">
-              <div className="home-maps-map-grid"/><div className="home-maps-map-road road-a"/><div className="home-maps-map-road road-b"/><div className="home-maps-map-road road-c"/><div className="home-maps-map-park"/><div className="home-maps-map-water"/>
-              <span className="home-maps-map-label label-a">Jalan utama</span><span className="home-maps-map-label label-b">Area sekitar</span><span className="home-maps-pin"><i/></span><span className="home-maps-map-fab">＋</span>
-            </div>
-            <div className="home-maps-place-sheet">
-              <div className="home-maps-sheet-handle"/>
-              <div className="home-maps-place-title"><div><small>DESTINATION PREVIEW</small><strong>DiTapAja</strong><span>Tujuan dari tautan Google Maps</span></div><span className="home-maps-place-icon"><MapPin size={18}/></span></div>
-              <div className="home-maps-place-actions">
-                <span>Tujuan bisnis</span>
-                <span>Halaman ulasan</span>
-                <span>Browser ponsel</span>
-              </div>
-              <button className="home-maps-open" type="button" onClick={() => { setShowReview(true); setSubmitted(false); }}>Lihat alur review <ArrowUpRight size={13}/></button>
-              <span className="home-maps-real-link">Contoh tampilan tujuan pelanggan</span>
-              <small className="home-google-note">Ilustrasi peta · detail lokasi dibuka dari Google Maps asli</small>
-            </div>
-          </div>}
-          <div className="home-phone-homebar"/>
-        </div>
-      </div>
-    </div>
-    <div className="home-demo-footer">
-      <span>{!tapped ? "Geser kartu ke kanan untuk mulai" : submitted ? "Simulasi selesai" : showReview ? "Pilih rating dan coba form review" : "Kartu berhasil terbaca"}</span>
-      <div className="home-demo-footer-actions">
-        {tapped && !showReview && <button type="button" onClick={() => setShowReview(true)}>Coba alur review <ArrowUpRight size={12}/></button>}
-        <button type="button" onClick={resetDemo}><RotateCcw size={13}/> Reset demo</button>
-      </div>
-    </div>
-  </div>;
-}
 function HowItWorks() {
   const [activeStep, setActiveStep] = useState(0);
   const steps = [
@@ -431,33 +308,65 @@ function HeroProductObject() {
   );
 }
 
+function HeroCardSpotlight() {
+  const [flipped, setFlipped] = useState(false);
+  const [tapped, setTapped] = useState(false);
+
+  return (
+    <div className={"dt-product-spotlight" + (tapped ? " is-tapped" : "")}>
+      <div className="dt-spotlight-topline"><span><i/> THE REVIEW CARD</span><span>01 / 01</span></div>
+      <div className="dt-spotlight-scene">
+        <div className="dt-spotlight-orbit dt-spotlight-orbit-a"/>
+        <div className="dt-spotlight-orbit dt-spotlight-orbit-b"/>
+        <div className="dt-spotlight-glow"/>
+        <div className="dt-spotlight-side-note"><Nfc size={14}/><span>NEAR FIELD<br/>COMMUNICATION</span></div>
+        <button type="button" className={"dt-spotlight-card" + (flipped ? " is-flipped" : "")} onClick={() => { setFlipped((value) => !value); setTapped(false); }} aria-label={flipped ? "Tampilkan sisi depan kartu" : "Balik kartu untuk melihat sisi QR"}>
+          <span className="dt-spotlight-face dt-spotlight-front">
+            <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>REVIEW CARD</small></span>
+            <span className="dt-spotlight-title">YOUR<br/><em>review</em><br/>STARTS HERE.</span>
+            <span className="dt-spotlight-card-foot"><span>NFC REVIEW CARD</span><Nfc size={20}/></span>
+          </span>
+          <span className="dt-spotlight-face dt-spotlight-back">
+            <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>SCAN TO CONNECT</small></span>
+            <span className="dt-spotlight-qr"><QrCode size={82}/></span>
+            <span className="dt-spotlight-back-title">ONE TAP.<br/><em>ONE SCAN.</em></span>
+            <span className="dt-spotlight-card-foot"><span>QR CODE READY</span><ArrowUpRight size={18}/></span>
+          </span>
+        </button>
+        <div className="dt-spotlight-float dt-spotlight-float-top"><span className="dt-spotlight-float-icon"><Wifi size={15}/></span><span><b>NFC + QR</b><small>Two ways to connect</small></span><i/></div>
+        <div className="dt-spotlight-float dt-spotlight-float-bottom"><span className="dt-spotlight-float-icon"><BarChart3 size={15}/></span><span><b>Free dashboard</b><small>Manage it all in one place</small></span></div>
+        <span className="dt-spotlight-scene-caption">A SMALL CARD. A BETTER CUSTOMER JOURNEY.</span>
+      </div>
+      <div className="dt-spotlight-bottom">
+        <span>{tapped ? "Demo NFC aktif — siap membuka tujuan." : flipped ? "Sisi QR ditampilkan." : "Klik kartu untuk melihat sisi QR."}</span>
+        <div><button type="button" className="dt-spotlight-tap" onClick={() => { setTapped(true); setFlipped(false); }}><Nfc size={14}/> Try NFC tap</button><button type="button" className="dt-spotlight-flip" onClick={() => { setFlipped((value) => !value); setTapped(false); }}>Flip card <RotateCcw size={13}/></button></div>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return <main className="dt-next-home dt-editorial-home dt-home-rebuild" id="top">
     <div className="dt-home-scroll-progress" aria-hidden="true"/>
     <HomeMotionController/>
     <SiteHeader/>
 
-    <section className="ed-hero dt-clean-hero">
-      <div className="ed-hero-grid dt-clean-hero-grid">
-        <div className="ed-hero-copy dt-clean-hero-copy">
+    <section className="ed-hero dt-clean-hero dt-product-hero">
+      <div className="dt-clean-hero-grid dt-product-hero-grid">
+        <div className="ed-hero-copy dt-clean-hero-copy dt-product-hero-copy">
           <span className="home-kicker"><i/> NFC REVIEW CARD · DASHBOARD GRATIS</span>
-          <h1>One tap.<br/><em>Better reviews.</em></h1>
-          <p className="ed-hero-lead">Buat pelanggan lebih mudah menemukan halaman ulasan bisnismu. Cukup dekatkan kartu atau scan QR — pengalaman berikutnya terbuka dalam sekejap.</p>
+          <h1>Make every<br/><em>tap count.</em></h1>
+          <p className="ed-hero-lead">Beri pelanggan cara yang lebih praktis untuk membuka halaman review bisnismu. Satu kartu NFC, satu scan QR, tanpa aplikasi tambahan.</p>
           <div className="ed-hero-actions">
-            <a href="#koleksi" className="ed-button">Pilih kartu <ArrowUpRight size={17}/></a>
-            <a href="#cara-kerja" className="ed-text-link">Lihat cara kerja <ArrowDownRight size={16}/></a>
+            <a href="#koleksi" className="ed-button">Temukan kartu <ArrowUpRight size={17}/></a>
+            <a href="#cara-kerja" className="ed-text-link">Cara kerjanya <ArrowDownRight size={16}/></a>
           </div>
-          <div className="home-hero-proof">
-            <span><Nfc size={15}/> NFC + QR Code</span>
-            <span><Check size={15}/> Tanpa aplikasi</span>
-            <span><Check size={15}/> Dashboard gratis</span>
+          <div className="dt-product-hero-proof">
+            <span><Nfc size={16}/> Tap dengan NFC</span><span><QrCode size={16}/> Scan dengan QR</span><span><Check size={16}/> Dashboard gratis</span>
           </div>
-          <div className="dt-clean-hero-foot"><span>DESIGNED FOR REAL BUSINESSES</span><span>01 — 03</span></div>
+          <div className="dt-product-hero-note"><span>MADE FOR EVERYDAY BUSINESS</span><span>DITAPAJA®</span></div>
         </div>
-        <div className="dt-clean-demo-wrap">
-          <div className="dt-clean-demo-heading"><span>TRY THE EXPERIENCE</span><span><i/> INTERACTIVE DEMO</span></div>
-          <HeroTapDemo/>
-        </div>
+        <div className="dt-product-hero-visual"><HeroCardSpotlight/></div>
       </div>
     </section>
 
