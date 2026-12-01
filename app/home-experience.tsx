@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Link2, MessageCircle, Nfc, QrCode, Smartphone } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
@@ -183,56 +183,127 @@ function HomeMotionController() {
 }
 
 function HeroExperience() {
-  const [business, setBusiness] = useState<"cafe" | "salon" | "store">("cafe");
-  const [method, setMethod] = useState<"nfc" | "qr">("nfc");
-  const [opened, setOpened] = useState(false);
-  const profiles = {
-    cafe: { name: "KOPI SENJA", prompt: "How was your coffee?", detail: "Your coffee experience matters.", action: "Write a Google review", initial: "K" },
-    salon: { name: "STUDIO RONA", prompt: "How was your visit?", detail: "Tell us about your experience.", action: "Share your experience", initial: "S" },
-    store: { name: "RUANG PILIH", prompt: "How was your purchase?", detail: "Your feedback helps us grow.", action: "Review your purchase", initial: "R" }
-  } as const;
-  const profile = profiles[business];
+  const [connected, setConnected] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const dragStart = useRef<number | null>(null);
+  const dragProgress = useRef(0);
+
+  const beginDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0) return;
+    dragStart.current = event.clientX;
+    dragProgress.current = 0;
+    setDragX(0);
+    setConnected(false);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const moveCard = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (dragStart.current === null) return;
+    const distance = Math.max(0, Math.min(210, event.clientX - dragStart.current));
+    dragProgress.current = distance;
+    setDragX(distance);
+  };
+
+  const finishDrag = () => {
+    if (dragStart.current === null) return;
+    setConnected(dragProgress.current > 72);
+    dragStart.current = null;
+    dragProgress.current = 0;
+    setDragX(0);
+  };
+
+  const cancelDrag = () => {
+    dragStart.current = null;
+    dragProgress.current = 0;
+    setDragX(0);
+  };
+
   return (
-    <section className="dt-real-hero dt-live-hero" aria-labelledby="dt-real-title">
-      <div className="dt-real-hero-photo" aria-hidden="true" /><div className="dt-real-hero-shade" aria-hidden="true" />
-      <div className="dt-live-hero-inner">
-        <div className="dt-live-copy">
+    <section className="dt-real-hero dt-motion-hero" aria-labelledby="dt-real-title">
+      <div className="dt-real-hero-photo" aria-hidden="true" />
+      <div className="dt-real-hero-shade" aria-hidden="true" />
+      <div className="dt-motion-layout">
+        <div className="dt-motion-copy">
           <span className="dt-real-eyebrow"><i /> NFC REVIEW CARD <b /> DASHBOARD GRATIS</span>
-          <h1 id="dt-real-title">A better way<br/>to get <em>noticed.</em></h1>
-          <p>Ubah momen setelah transaksi menjadi kesempatan untuk mendapat ulasan. Satu kartu, satu scan, pengalaman yang lebih mudah.</p>
-          <div className="dt-real-actions"><a href="#koleksi" className="dt-real-primary">Pilih kartu kamu <ArrowUpRight size={17}/></a><a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <span>↗</span></a></div>
-          <div className="dt-real-benefits"><span><Nfc size={15}/> NFC + QR</span><span><Check size={15}/> Tanpa aplikasi</span><span><Smartphone size={15}/> Dashboard gratis</span></div>
+          <h1 id="dt-real-title">Make every<br/>moment <em>count.</em></h1>
+          <p>Berikan pelanggan cara yang lebih mudah untuk menemukan dan mengulas bisnismu. Cukup dekatkan ponsel ke kartu.</p>
+          <div className="dt-real-actions">
+            <a href="#koleksi" className="dt-real-primary">Pilih kartu kamu <ArrowUpRight size={17}/></a>
+            <a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <span>↗</span></a>
+          </div>
+          <div className="dt-real-benefits">
+            <span><Nfc size={15}/> NFC + QR</span>
+            <span><Check size={15}/> Tanpa aplikasi</span>
+            <span><Smartphone size={15}/> Dashboard gratis</span>
+          </div>
         </div>
-        <div className="dt-live-demo" aria-label="Demo interaktif DiTapAja">
-          <div className="dt-live-demo-head"><div><span className="dt-live-kicker">TRY THE EXPERIENCE</span><strong>See how it works.</strong></div><span className="dt-live-demo-status"><i/> LIVE DEMO</span></div>
-          <div className="dt-live-controls">
-            <div className="dt-live-control-group"><span className="dt-live-control-label">01 — PILIH JENIS BISNIS</span><div className="dt-live-pills" role="group" aria-label="Pilih jenis bisnis">
-              <button type="button" className={business==="cafe"?"active":""} aria-pressed={business==="cafe"} onClick={()=>{setBusiness("cafe");setOpened(false);}}>Coffee shop</button>
-              <button type="button" className={business==="salon"?"active":""} aria-pressed={business==="salon"} onClick={()=>{setBusiness("salon");setOpened(false);}}>Salon</button>
-              <button type="button" className={business==="store"?"active":""} aria-pressed={business==="store"} onClick={()=>{setBusiness("store");setOpened(false);}}>Retail</button>
-            </div></div>
-            <div className="dt-live-control-group"><span className="dt-live-control-label">02 — PILIH CARA AKSES</span><div className="dt-live-methods" role="group" aria-label="Pilih metode akses">
-              <button type="button" className={method==="nfc"?"active":""} aria-pressed={method==="nfc"} onClick={()=>{setMethod("nfc");setOpened(false);}}><Nfc size={15}/> Tap NFC</button>
-              <button type="button" className={method==="qr"?"active":""} aria-pressed={method==="qr"} onClick={()=>{setMethod("qr");setOpened(false);}}><QrCode size={15}/> Scan QR</button>
-            </div></div>
+
+        <div className={"dt-motion-stage" + (connected ? " is-connected" : "")} aria-label="Demo kartu NFC interaktif">
+          <div className="dt-motion-stage-top">
+            <span>DITAPAJA / NFC EXPERIENCE</span>
+            <span><i/> INTERACTIVE OBJECT</span>
           </div>
-          <div className={"dt-live-stage"+(opened?" is-opened":"")}>
-            <div className="dt-live-product-side"><div className="dt-live-scene-tag">YOUR CUSTOMER TOUCHPOINT</div>
-              <div className="dt-live-card-object"><div className="dt-live-card-top"><BrandMark/><span>DiTapAja<small>REVIEW CARD</small></span><Nfc size={18}/></div>
-                <div className="dt-live-card-center"><small>{profile.name}</small><strong>THANK YOU<br/><em>FOR VISITING.</em></strong></div>
-                <div className="dt-live-card-bottom"><span>JUST {method==="nfc"?"TAP":"SCAN"}</span><span>{method==="nfc"?"NFC ENABLED":"QR READY"}</span></div>
-                {method==="qr"&&<div className="dt-live-qr" aria-label="Ilustrasi QR code"><i/><i/><i/><b/><b/><b/><em/></div>}
-              </div><span className="dt-live-card-caption">{method==="nfc"?"DEKATKAN SMARTPHONE KE KARTU":"ARAHKAN KAMERA KE QR CODE"}</span>
+          <div className="dt-motion-floor" aria-hidden="true"/>
+          <div className="dt-motion-phone-wrap">
+            <div className="dt-motion-phone">
+              <div className="dt-motion-phone-island"/>
+              <div className="dt-motion-phone-status"><span>9:41</span><span>●●● ▰</span></div>
+              <div className="dt-motion-phone-screen">
+                {connected ? (
+                  <div className="dt-motion-review">
+                    <span className="dt-motion-google">G</span>
+                    <small>GOOGLE REVIEWS</small>
+                    <strong>How was<br/>your visit?</strong>
+                    <span className="dt-motion-stars">★★★★★</span>
+                    <p>Your feedback means a lot to us.</p>
+                    <span className="dt-motion-review-button">Write a review <ArrowUpRight size={13}/></span>
+                  </div>
+                ) : (
+                  <div className="dt-motion-lockscreen">
+                    <span className="dt-motion-lock-time">9:41</span>
+                    <span className="dt-motion-lock-date">A MOMENT THAT MATTERS</span>
+                    <div className="dt-motion-notification"><span className="dt-motion-notification-mark">D.</span><span><b>DiTapAja</b><small>Ready when you are. Tap the card to continue.</small></span></div>
+                    <span className="dt-motion-phone-hint">YOUR DESTINATION<br/>WILL OPEN HERE</span>
+                  </div>
+                )}
+              </div>
+              <div className="dt-motion-phone-home"/>
             </div>
-            <div className="dt-live-connector" aria-hidden="true"><span>{method==="nfc"?<Nfc size={17}/>:<QrCode size={17}/>}</span><i/><i/><i/></div>
-            <div className="dt-live-phone-side"><div className="dt-live-phone"><div className="dt-live-phone-top"><span>9:41</span><span>●●● ▰</span></div>
-              <div className="dt-live-phone-screen"><div className="dt-live-phone-brand"><span>{profile.initial}</span><small>{profile.name}</small></div>
-                {opened?<div className="dt-live-phone-result"><span className="dt-live-success"><Check size={20}/></span><small>DESTINATION OPENED</small><strong>You're one step<br/><em>closer.</em></strong><p>{profile.detail}</p><span className="dt-live-stars">★★★★★</span><span className="dt-live-review-cta">{profile.action} <ArrowUpRight size={12}/></span></div>
-                :<div className="dt-live-phone-content"><span className="dt-live-google">G</span><small>GOOGLE REVIEW</small><strong>{profile.prompt}</strong><span className="dt-live-stars">★★★★★</span><p>{profile.detail}</p><span className="dt-live-review-cta">{profile.action} <ArrowUpRight size={12}/></span></div>}
-              </div><div className="dt-live-phone-home"/></div><span className="dt-live-phone-caption">CUSTOMER'S PHONE PREVIEW</span>
-            </div>
+            <span className="dt-motion-phone-caption">THE CUSTOMER'S PHONE</span>
           </div>
-          <div className="dt-live-demo-footer"><span>{opened?<><i className="done"/> DEMO COMPLETE — LINK OPENED</>:"03 — COBA SIMULASIKAN SENDIRI"}</span><button type="button" onClick={()=>setOpened(value=>!value)}>{opened?"Ulangi demo":method==="nfc"?"Simulasikan tap":"Simulasikan scan"} <ArrowUpRight size={15}/></button></div>
+
+          <div className="dt-motion-signal" aria-hidden="true"><i/><i/><i/><i/></div>
+
+          <div className={"dt-motion-card-wrap" + (connected ? " is-connected" : "")}>
+            <button
+              type="button"
+              className="dt-motion-card"
+              aria-label="Seret kartu DiTapAja ke arah ponsel untuk mencoba simulasi NFC"
+              style={{ "--drag-x": dragX + "px" } as React.CSSProperties}
+              onPointerDown={beginDrag}
+              onPointerMove={moveCard}
+              onPointerUp={finishDrag}
+              onPointerCancel={cancelDrag}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setConnected(value => !value);
+                }
+              }}
+            >
+              <span className="dt-motion-card-top"><BrandMark/><span>DiTapAja<small>SMART REVIEW CARD</small></span><Nfc size={19}/></span>
+              <span className="dt-motion-card-center"><small>YOUR BUSINESS</small><b>MAKE IT<br/><em>MEMORABLE.</em></b></span>
+              <span className="dt-motion-card-bottom"><span>NFC CONTACTLESS</span><span>EST. 2026</span></span>
+              <span className="dt-motion-card-glint" aria-hidden="true"/>
+            </button>
+            <span className="dt-motion-card-caption">{connected ? "CONNECTED — DESTINATION OPENED" : "DRAG THE CARD TOWARDS YOUR PHONE"}</span>
+          </div>
+
+          <div className="dt-motion-instruction">
+            <span className="dt-motion-instruction-icon"><Nfc size={17}/></span>
+            <span><b>{connected ? "You're all set." : "Try it. It's that simple."}</b><small>{connected ? "Pelanggan langsung diarahkan ke halaman review." : "Sentuh dan geser kartu ke arah smartphone."}</small></span>
+            {connected && <button type="button" onClick={() => setConnected(false)}>Ulangi <ArrowUpRight size={14}/></button>}
+          </div>
         </div>
       </div>
     </section>
