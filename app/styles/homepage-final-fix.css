@@ -2400,3 +2400,52 @@
 @media(prefers-reduced-motion:reduce){
   .dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-screen{scroll-behavior:auto}
 }
+
+
+/* TOP BEZEL REFINEMENT — reduce the black top band without shrinking the screen */
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{
+  flex-basis:24px;
+  min-height:24px;
+  padding:2px 13px 4px;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header{
+  width:116px;
+  height:19px;
+  border-radius:0 0 12px 12px;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header:before{
+  top:7px;
+  left:28px;
+  width:34px;
+  height:3px;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{
+  top:6px;
+  left:calc(50% + 25px);
+  width:8px;
+  height:8px;
+}
+@media(max-width:650px){
+  .dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{
+    flex-basis:21px;
+    min-height:21px;
+    padding:1px 9px 3px;
+  }
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header{
+    width:94px;
+    height:16px;
+    border-radius:0 0 10px 10px;
+  }
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header:before{
+    top:6px;
+    left:22px;
+    width:28px;
+    height:3px;
+  }
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{
+    top:5px;
+    left:calc(50% + 20px);
+    width:7px;
+    height:7px;
+  }
+}
