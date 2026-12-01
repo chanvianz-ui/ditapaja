@@ -23,9 +23,7 @@ function ProductObject({ product }: { product: Product }) {
         </span>
         <span className="dt-neo-main">
           <span className="dt-neo-copy">
-            <small>NFC REVIEW CARD</small>
             <strong>{product.label}</strong>
-            <em>ONE TAP. A BETTER CONNECTION.</em>
           </span>
           <span className="dt-neo-emblem" aria-hidden="true">
             <i/><i/><i/>
@@ -33,13 +31,13 @@ function ProductObject({ product }: { product: Product }) {
           </span>
         </span>
         <span className="dt-neo-bottom">
-          <span className="dt-neo-material">{product.tone === "noir" ? "OBSIDIAN MATTE" : product.tone === "blanc" ? "PORCELAIN SATIN" : "BRONZE SIGNATURE"}</span>
-          <span className="dt-neo-signal"><i/>NFC AND QR READY</span>
+          <span className="dt-neo-material">{product.tone === "noir" ? "MIDNIGHT MATTE" : product.tone === "blanc" ? "FROST SATIN" : "CUSTOM FINISH"}</span>
+          <span className="dt-neo-signal"><i/>DITAPAJA</span>
         </span>
         <span className="dt-neo-scan" aria-hidden="true"/>
       </div>
       <div className="dt-neo-caption">
-        <span>DITAPAJA PHYSICAL COLLECTION</span>
+        <span>DESIGNED FOR YOUR SPACE</span>
       </div>
     </div>
   );
@@ -53,7 +51,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
   return (
     <div className="dt-collection-experience dt-collection-editorial dt-neo-collection">
       <div className="dt-collection-toolbar">
-        <span>CHOOSE YOUR FINISH</span>
+        <span>SELECT A DESIGN</span>
       </div>
 
       <div className="dt-collection-stage" data-tone={product.tone} key={product.tone}>
@@ -90,7 +88,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
       <div className="dt-edition-selector dt-neo-selector">
         <div className="dt-selector-heading">
           <span>CHOOSE YOUR FINISH</span>
-          <small>Pilih tampilan kartu yang kamu suka</small>
+          <small>Ganti desain untuk melihat detail tampilannya</small>
         </div>
         <div className="dt-selector-options">
           {products.map((item) => (
