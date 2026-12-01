@@ -321,7 +321,7 @@ function HeroExperience() {
                           {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
                         </div>
                         <div className="dt-google-write-divider"/>
-                        <textarea aria-label="Tulis ulasan" value={reviewText} onChange={(event)=>setReviewText(event.target.value)} placeholder="Share details of your own experience at this place"/>
+                        <textarea aria-label="Tulis ulasan" value={reviewText} maxLength={500} onChange={(event)=>setReviewText(event.target.value)} placeholder="Share details of your own experience at this place"/>
                         <div className="dt-google-write-tools"><button type="button" onClick={()=>setReviewText((value)=>value ? value+" 📷" : "📷 ")}>＋ Add photos</button><small>{reviewText.length}/500</small></div>
                         <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Post</button>
                         <small className="dt-google-disclaimer">This is an interactive preview. Your review won't be published to Google.</small>
