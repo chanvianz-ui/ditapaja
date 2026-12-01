@@ -12,7 +12,7 @@
 .dt-home-rebuild .dt-spotlight-scene:before{content:"";position:absolute;inset:4% 0 2%;border:1px solid rgba(130,205,216,.1);border-radius:28px;background:radial-gradient(ellipse at 50% 48%,rgba(38,155,178,.17),transparent 60%),linear-gradient(145deg,rgba(9,33,51,.36),rgba(8,22,37,.08));pointer-events:none}
 .dt-home-rebuild .dt-spotlight-card{touch-action:pan-y;cursor:grab;transition:transform .18s ease,filter .2s ease}
 .dt-home-rebuild .dt-spotlight-card:active{cursor:grabbing}
-.dt-home-rebuild .dt-spotlight-card.is-dragging{transition:none;filter:drop-shadow(0 24px 35px rgba(0,0,0,.4));z-index:9}
+.dt-home-rebuild .dt-spotlight-card.is-dragging{transition:none;transform:translate(var(--spotlight-drag-x),var(--spotlight-drag-y)) rotateX(var(--spotlight-tilt-x)) rotateY(var(--spotlight-tilt-y));filter:drop-shadow(0 24px 35px rgba(0,0,0,.4));z-index:9}
 .dt-home-rebuild .dt-spotlight-float-top{top:7%;right:1%}
 .dt-home-rebuild .dt-spotlight-float-bottom{left:1%;bottom:12%}
 .dt-home-rebuild .dt-spotlight-drop-hint{position:absolute;z-index:4;left:50%;bottom:5%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(130,216,205,.2);border-radius:999px;background:rgba(5,23,37,.78);color:#b9d5df;font-size:9px;letter-spacing:.08em;white-space:nowrap}
