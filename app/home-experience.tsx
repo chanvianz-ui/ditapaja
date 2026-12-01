@@ -355,24 +355,46 @@ function HeroExperience() {
                 )}
                 {phoneView === "write" && (
                   <div className="dt-google-write-screen">
-                    <div className="dt-google-write-header"><button type="button" onClick={()=>setPhoneView("review")}>‹</button><b>Write a review</b><button type="button" onClick={()=>setPhoneView("review")}>×</button></div>
-                    <div className="dt-google-write-business"><span className="dt-google-mini-photo">KS</span><span><b>Kopi Senja</b><small>Jakarta Selatan</small></span></div>
+                    <div className="dt-google-write-header">
+                      <button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}>‹</button>
+                      <b>Tulis ulasan</b>
+                      <button type="button" aria-label="Tutup formulir ulasan" onClick={()=>setPhoneView("review")}>×</button>
+                    </div>
                     {reviewSubmitted ? (
-                      <div className="dt-google-posted"><span>✓</span><b>Preview complete</b><p>Terima kasih sudah mencoba alur ulasan DiTapAja. Tidak ada ulasan yang dikirim ke Google.</p><button type="button" onClick={resetDemo}>Try again</button></div>
+                      <div className="dt-google-posted">
+                        <span>✓</span><b>Terima kasih atas ulasanmu</b>
+                        <p>Ini hanya simulasi tampilan. Ulasan tidak dikirim atau dipublikasikan ke Google.</p>
+                        <button type="button" onClick={resetDemo}>Coba lagi</button>
+                      </div>
                     ) : (
-                      <>
-                        <h3>Rate and review</h3>
-                        <div className="dt-google-write-stars" aria-label="Pilih rating">
-                          {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" bintang"} aria-pressed={rating>=star} onClick={()=>setRating(star)}>★</button>)}
+                      <div className="dt-google-write-content">
+                        <div className="dt-google-write-business">
+                          <span className="dt-google-mini-photo" aria-hidden="true">KS</span>
+                          <span><b>Kopi Senja</b><small>Jakarta Selatan · Contoh bisnis</small></span>
+                          <span className="dt-google-write-public"><i/> Publik</span>
                         </div>
-                        <small className="dt-google-rating-hint" aria-live="polite">{rating ? `${rating} dari 5 bintang dipilih` : "Pilih rating untuk melanjutkan"}</small>
+                        <div className="dt-google-write-intro">
+                          <h3>Bagaimana pengalamanmu?</h3>
+                          <p>Rating dan ceritamu membantu orang lain menemukan tempat yang tepat.</p>
+                        </div>
+                        <div className="dt-google-write-rating">
+                          <span className="dt-google-write-section-label">Beri rating</span>
+                          <div className="dt-google-write-stars" role="group" aria-label="Pilih rating">
+                            {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" dari 5 bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
+                          </div>
+                          <small className="dt-google-rating-hint" aria-live="polite">{rating ? ["","Kurang memuaskan","Biasa saja","Cukup baik","Menyenangkan","Luar biasa!"][rating] : "Ketuk bintang untuk memberi rating"}</small>
+                        </div>
                         <div className="dt-google-write-divider"/>
-                        <label className="dt-google-review-label" htmlFor="dt-demo-review">Share your experience</label>
-                        <textarea id="dt-demo-review" aria-label="Tulis ulasan" value={reviewText} maxLength={500} onChange={(event)=>setReviewText(event.target.value)} placeholder="Tell others about your experience…"/>
-                        <div className="dt-google-write-tools"><span>Your review is public</span><small>{reviewText.length}/500</small></div>
-                        <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Post</button>
-                        <small className="dt-google-disclaimer">This is an interactive preview. Your review won't be published to Google.</small>
-                      </>
+                        <div className="dt-google-write-field">
+                          <label className="dt-google-review-label" htmlFor="dt-demo-review">Ceritakan pengalamanmu</label>
+                          <textarea id="dt-demo-review" value={reviewText} maxLength={500} onChange={(event)=>setReviewText(event.target.value)} placeholder="Apa yang kamu suka? Bagaimana suasana, produk, atau pelayanannya?" />
+                          <div className="dt-google-write-tools"><span>Ulasan akan terlihat publik</span><small>{reviewText.length}/500</small></div>
+                        </div>
+                        <div className="dt-google-write-submit">
+                          <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Kirim ulasan <span>→</span></button>
+                          <small className="dt-google-disclaimer">Demo interaktif DiTapAja · Tidak mengirim data ke Google</small>
+                        </div>
+                      </div>
                     )}
                   </div>
                 )}
