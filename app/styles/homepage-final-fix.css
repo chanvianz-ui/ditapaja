@@ -537,3 +537,240 @@
   .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-wrap { transition:none!important; }
 }
 
+/* Final mobile refinement: stable viewport, reliable tap interaction, and touch-sized controls */
+.dt-home-rebuild,
+.dt-home-rebuild * { box-sizing:border-box; }
+.dt-home-rebuild { width:100%; max-width:100%; overflow-x:clip; }
+.dt-home-rebuild main,
+.dt-home-rebuild section,
+.dt-home-rebuild header,
+.dt-home-rebuild footer { min-width:0; }
+.dt-home-rebuild img,
+.dt-home-rebuild svg,
+.dt-home-rebuild video,
+.dt-home-rebuild canvas { max-width:100%; }
+.dt-home-rebuild a,
+.dt-home-rebuild button { -webkit-tap-highlight-color:transparent; }
+.dt-home-rebuild button { touch-action:manipulation; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-v2 {
+  touch-action:pan-y;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen {
+  overscroll-behavior-y:contain;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen::-webkit-scrollbar { display:none; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs {
+  display:flex;
+  align-items:stretch;
+  justify-content:space-around;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs button {
+  min-height:38px;
+  padding:8px 10px;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:#5f6368;
+  font:inherit;
+  font-size:8px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs button.active {
+  border-bottom-color:#1a73e8;
+  color:#1a73e8;
+}
+.dt-home-rebuild .dt-motion-stage-v2 button:focus-visible,
+.dt-home-rebuild a:focus-visible {
+  outline:2px solid #8ee2c1;
+  outline-offset:3px;
+}
+@media(max-width:650px) {
+  html, body { max-width:100%; overflow-x:clip; }
+  .dt-home-rebuild { overflow-x:clip; }
+  .dt-home-rebuild .dt-motion-hero-v2 {
+    width:100%;
+    max-width:100%;
+    padding:32px 14px 22px;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    gap:20px;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy,
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy * { min-width:0; }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy h1 {
+    font-size:clamp(43px,12vw,62px);
+    line-height:.95;
+    letter-spacing:-.075em;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy>p {
+    max-width:34ch;
+    font-size:13px;
+    line-height:1.65;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:660px;
+    height:660px;
+    border-radius:18px;
+    overflow:hidden;
+    contain:layout paint;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-wrap,
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap {
+    left:50%;
+    right:auto;
+    top:43%;
+    width:min(224px,62vw);
+    transform:translate3d(-50%,-43%,0);
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-v2 {
+    width:100%;
+    max-width:100%;
+    padding:7px 7px 9px;
+    border-radius:28px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen {
+    width:100%;
+    height:380px;
+    min-height:380px;
+    max-height:380px;
+    border-radius:20px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-thanks-screen {
+    width:100%;
+    height:380px;
+    min-height:380px;
+    max-height:380px;
+    overflow-x:hidden;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo { height:68px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions { gap:5px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button {
+    min-width:0;
+    min-height:38px;
+    padding-inline:3px;
+    font-size:7px;
+    white-space:nowrap;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs button { min-height:40px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-card { margin:9px 10px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen {
+    overflow-y:auto;
+    padding:0 12px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen textarea {
+    width:100%;
+    min-width:0;
+    height:100px;
+    font-size:11px;
+    line-height:1.5;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-wrap {
+    left:50%;
+    right:auto;
+    top:auto;
+    bottom:86px;
+    width:min(226px,68%);
+    transform:translate3d(-50%,0,0);
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-v2 {
+    width:100%;
+    min-height:130px;
+    cursor:grab;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-v2:active { cursor:grabbing; }
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-card-wrap {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translate3d(-50%,8px,0) scale(.92);
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction {
+    left:10px;
+    right:10px;
+    bottom:10px;
+    width:auto;
+    min-width:0;
+    padding:8px 9px;
+    gap:8px;
+    border-radius:12px;
+    background:rgba(5,25,37,.76);
+    backdrop-filter:blur(12px);
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction>span:nth-child(2) { min-width:0; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction b { font-size:8px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction small { font-size:7px; line-height:1.4; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction button {
+    min-height:36px;
+    padding:7px 8px;
+    white-space:nowrap;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-caption { font-size:6px; }
+  .dt-home-rebuild .dt-how-section,
+  .dt-home-rebuild .nx-collection,
+  .dt-home-rebuild .dt-behind,
+  .dt-home-rebuild .dt-closing,
+  .dt-home-rebuild .dt-footer-redesign {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:clip;
+  }
+  .dt-home-rebuild .dt-how-heading,
+  .dt-home-rebuild .ed-section-heading,
+  .dt-home-rebuild .dt-closing-main,
+  .dt-home-rebuild .dt-footer-main {
+    min-width:0;
+    max-width:100%;
+  }
+  .dt-home-rebuild .dt-how-steps,
+  .dt-home-rebuild .dt-how-panel,
+  .dt-home-rebuild .dt-how-visual,
+  .dt-home-rebuild .dt-behind-visual,
+  .dt-home-rebuild .dt-behind-panel {
+    min-width:0;
+    max-width:100%;
+  }
+}
+@media(max-width:370px) {
+  .dt-home-rebuild .dt-motion-stage-v2 { height:630px; min-height:630px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-wrap,
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap { width:194px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-thanks-screen {
+    height:360px;
+    min-height:360px;
+    max-height:360px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-wrap { width:210px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button { font-size:6px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs button { padding-inline:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .dt-home-rebuild *,
+  .dt-home-rebuild *::before,
+  .dt-home-rebuild *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+
