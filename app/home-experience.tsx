@@ -326,6 +326,11 @@ function HeroExperience() {
                       </div>
                       <div className="dt-google-place-heading"><div><h3>Kopi Senja</h3><p>Coffee shop · Specialty coffee</p></div><button type="button" aria-label={savedPlace ? "Hapus dari tempat tersimpan" : "Simpan tempat"} aria-pressed={savedPlace} onClick={()=>setSavedPlace((value)=>!value)}>{savedPlace ? "♥" : "♡"}</button></div>
                       <div className="dt-google-rating-line"><b>4.8</b><span aria-label="5 dari 5 bintang">★★★★★</span><small>248 reviews</small><span className="dt-google-verified-demo">· Sample</span></div>
+                      <button type="button" className="dt-google-write-quick" onClick={()=>{setRating(0);setPhoneView("write");}}>
+                        <span className="dt-google-write-quick-stars" aria-hidden="true">★★★★★</span>
+                        <span><b>Tulis ulasan</b><small>Bagikan pengalamanmu tentang tempat ini</small></span>
+                        <span className="dt-google-write-quick-arrow">›</span>
+                      </button>
                       <div className="dt-google-open-row"><span className="dt-google-open">Open</span><span>· Closes 10 PM</span><span>· Rp 25–50K</span></div>
                       <div className="dt-google-action-pills">
                         <a href="https://maps.app.goo.gl/kQR7hMfPdd7EKAh6" target="_blank" rel="noopener noreferrer"><span>➤</span>Directions</a>
@@ -375,10 +380,9 @@ function HeroExperience() {
                         </div>
                         <div className="dt-google-write-intro">
                           <h3>Bagaimana pengalamanmu?</h3>
-                          <p>Rating dan ceritamu membantu orang lain menemukan tempat yang tepat.</p>
+                          <p>Ketuk bintang untuk memberi rating.</p>
                         </div>
                         <div className="dt-google-write-rating">
-                          <span className="dt-google-write-section-label">Beri rating</span>
                           <div className="dt-google-write-stars" role="group" aria-label="Pilih rating">
                             {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" dari 5 bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
                           </div>
@@ -401,8 +405,13 @@ function HeroExperience() {
                 {phoneView === "photos" && (
                   <div className="dt-motion-app-screen">
                     <div className="dt-motion-screen-title"><button type="button" onClick={()=>setPhoneView("review")}>‹</button><span><b>Inside Kopi Senja</b><small>THE SPACE & THE MOMENTS</small></span></div>
-                    <div className="dt-motion-photo-grid"><div className="dt-motion-photo photo-one"/><div className="dt-motion-photo photo-two"/><div className="dt-motion-photo photo-three"/><div className="dt-motion-photo photo-four"/></div>
-                    <p className="dt-motion-photo-copy">A little look at the place people love.</p>
+                    <div className="dt-motion-photo-grid" aria-label="Foto suasana dan menu Kopi Senja">
+                      <figure className="dt-motion-photo photo-one"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&auto=format&fit=crop&q=85" alt="Interior kedai kopi dengan cahaya hangat" loading="eager"/><figcaption>Interior</figcaption></figure>
+                      <figure className="dt-motion-photo photo-two"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&auto=format&fit=crop&q=85" alt="Barista menyiapkan kopi" loading="eager"/><figcaption>Our coffee</figcaption></figure>
+                      <figure className="dt-motion-photo photo-three"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&auto=format&fit=crop&q=85" alt="Suasana meja dan area duduk kedai kopi" loading="eager"/><figcaption>The space</figcaption></figure>
+                      <figure className="dt-motion-photo photo-four"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&auto=format&fit=crop&q=85" alt="Sajian kopi di meja" loading="eager"/><figcaption>Moments</figcaption></figure>
+                    </div>
+                    <p className="dt-motion-photo-copy">Photos · Contoh visual untuk simulasi DiTapAja.</p>
                     <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" className="active" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
                   </div>
                 )}
