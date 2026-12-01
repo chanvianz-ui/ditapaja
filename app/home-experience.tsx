@@ -192,11 +192,13 @@ function HeroExperience() {
   const [savedPlace, setSavedPlace] = useState(false);
   const dragStart = useRef<number | null>(null);
   const dragProgress = useRef(0);
+  const suppressCardClick = useRef(false);
 
   const beginDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
     dragStart.current = event.clientX;
     dragProgress.current = 0;
+    suppressCardClick.current = false;
     setConnected(false);
     setPhoneView("lock");
     setRating(0);
@@ -208,6 +210,7 @@ function HeroExperience() {
   const moveCard = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (dragStart.current === null) return;
     const distance = Math.max(0, Math.min(260, event.clientX - dragStart.current));
+    if (distance > 8) suppressCardClick.current = true;
     dragProgress.current = distance;
     setDragX(distance);
   };
@@ -223,9 +226,18 @@ function HeroExperience() {
   };
 
   const cancelDrag = () => {
+    if (dragProgress.current > 8) suppressCardClick.current = true;
     dragStart.current = null;
     dragProgress.current = 0;
     setDragX(0);
+  };
+
+  const handleCardClick = () => {
+    if (suppressCardClick.current) {
+      suppressCardClick.current = false;
+      return;
+    }
+    activateDemo();
   };
 
   const activateDemo = () => {
@@ -326,8 +338,9 @@ function HeroExperience() {
                       <>
                         <h3>Rate and review</h3>
                         <div className="dt-google-write-stars" aria-label="Pilih rating">
-                          {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
+                          {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" bintang"} aria-pressed={rating>=star} onClick={()=>setRating(star)}>★</button>)}
                         </div>
+                        <small className="dt-google-rating-hint" aria-live="polite">{rating ? `${rating} dari 5 bintang dipilih` : "Pilih rating untuk melanjutkan"}</small>
                         <div className="dt-google-write-divider"/>
                         <label className="dt-google-review-label" htmlFor="dt-demo-review">Share your experience</label>
                         <textarea id="dt-demo-review" aria-label="Tulis ulasan" value={reviewText} maxLength={500} onChange={(event)=>setReviewText(event.target.value)} placeholder="Tell others about your experience…"/>
@@ -376,7 +389,7 @@ function HeroExperience() {
               onPointerMove={moveCard}
               onPointerUp={finishDrag}
               onPointerCancel={cancelDrag}
-              onClick={activateDemo}
+              onClick={handleCardClick}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
