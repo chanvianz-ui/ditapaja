@@ -190,9 +190,17 @@ function HeroExperience() {
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [rating, setRating] = useState(0);
   const [savedPlace, setSavedPlace] = useState(false);
+  const [demoNow, setDemoNow] = useState<Date | null>(null);
   const dragStart = useRef<number | null>(null);
   const dragProgress = useRef(0);
   const suppressCardClick = useRef(false);
+
+  useEffect(() => {
+    const updateClock = () => setDemoNow(new Date());
+    updateClock();
+    const intervalId = window.setInterval(updateClock, 30_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const beginDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
@@ -287,12 +295,12 @@ function HeroExperience() {
             <div className="dt-motion-phone-v2">
               <div className="dt-motion-phone-frame-highlight"/>
               <div className="dt-motion-phone-island"/>
-              <div className="dt-motion-phone-status"><span>9:41</span><span>●●● ▰</span></div>
+              <div className="dt-motion-phone-status"><span aria-label={demoNow ? "Waktu lokal " + demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit"}) : "Waktu demo"}>{demoNow ? demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit",hour12:false}) : "09:41"}</span><span>●●● ▰</span></div>
               <div className="dt-motion-phone-screen" aria-live="polite" aria-atomic="false">
                 {phoneView === "lock" && (
                   <div className="dt-motion-lockscreen">
                     <span className="dt-motion-lock-time">9:41</span>
-                    <span className="dt-motion-lock-date">TUESDAY, DECEMBER 1</span>
+                    <span className="dt-motion-lock-date">{demoNow ? demoNow.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"}).toUpperCase() : "TUESDAY, DECEMBER 1"}</span>
                     <div className="dt-motion-lock-widget"><span className="dt-motion-widget-mark">D.</span><span><b>DiTapAja</b><small>Your next customer experience starts here.</small></span><ArrowUpRight size={13}/></div>
                     <div className="dt-motion-lock-bottom"><span>YOUR BUSINESS<br/>IS ONE TAP AWAY</span><span className="dt-motion-lock-nfc"><Nfc size={18}/></span></div>
                   </div>
@@ -312,7 +320,7 @@ function HeroExperience() {
                       <div className="dt-google-open-row"><span className="dt-google-open">Open</span><span>· Closes 10 PM</span><span>· $</span></div>
                     </div>
                     <div className="dt-google-actions">
-                      <button type="button" onClick={()=>setPhoneView("details")}><span>➤</span><b>Directions</b></button>
+                      <a href="https://maps.app.goo.gl/kQR7hMfPdd7EKAh6" target="_blank" rel="noopener noreferrer"><span>➤</span><b>Directions</b></a>
                       <button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span><b>Photos</b></button>
                       <button type="button" onClick={()=>setPhoneView("write")}><span>✎</span><b>Review</b></button>
                     </div>
