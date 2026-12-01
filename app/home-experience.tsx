@@ -293,25 +293,26 @@ function HeroExperience() {
                     </div>
                     <div className="dt-google-search"><span>⌕</span><span>Kopi Senja</span><i>⌖</i></div>
                     <div className="dt-google-place">
-                      <div className="dt-google-place-photo"><span>KS</span><small>PHOTO</small></div>
-                      <h3>Kopi Senja</h3>
-                      <div className="dt-google-rating-line"><b>4.8</b><span>★★★★★</span><small>(248)</small></div>
-                      <p>Coffee shop · Jakarta Selatan</p>
-                      <small className="dt-google-open">Open · Closes 10 PM</small>
+                      <div className="dt-google-place-photo" role="img" aria-label="Preview foto kedai kopi"><span className="dt-google-photo-sun">☼</span><span className="dt-google-photo-name">KOPI<br/>SENJA</span><small>PLACE PHOTO</small></div>
+                      <div className="dt-google-place-heading"><div><h3>Kopi Senja</h3><p>Coffee shop · Jakarta Selatan</p></div><button type="button" aria-label="Simpan tempat">♡</button></div>
+                      <div className="dt-google-rating-line"><b>4.8</b><span aria-label="5 dari 5 bintang">★★★★★</span><small>248 reviews</small></div>
+                      <div className="dt-google-open-row"><span className="dt-google-open">Open</span><span>· Closes 10 PM</span><span>· $</span></div>
                     </div>
                     <div className="dt-google-actions">
-                      <button type="button" onClick={()=>setPhoneView("details")}><span>➤</span>Directions</button>
-                      <button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button>
-                      <button type="button" onClick={()=>setPhoneView("write")}><span>✎</span>Review</button>
+                      <button type="button" onClick={()=>setPhoneView("details")}><span>➤</span><b>Directions</b></button>
+                      <button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span><b>Photos</b></button>
+                      <button type="button" onClick={()=>setPhoneView("write")}><span>✎</span><b>Review</b></button>
                     </div>
                     <div className="dt-google-tabs" role="group" aria-label="Informasi bisnis"><button type="button" className="active" aria-current="page">Overview</button><button type="button" onClick={()=>setPhoneView("photos")}>Photos</button><button type="button" onClick={()=>setPhoneView("details")}>About</button></div>
                     <div className="dt-google-review-card">
-                      <div><b>Reviews</b><span>ⓘ</span></div>
-                      <strong>4.8 <span>★★★★★</span></strong>
-                      <small>Based on 248 Google reviews</small>
-                      <button type="button" onClick={()=>setPhoneView("write")}>Write a review</button>
+                      <div className="dt-google-review-heading"><b>Reviews</b><button type="button" onClick={()=>setPhoneView("write")}>Write a review <ArrowUpRight size={11}/></button></div>
+                      <div className="dt-google-review-summary"><strong>4.8</strong><div><span aria-label="5 dari 5 bintang">★★★★★</span><small>248 Google reviews</small></div></div>
+                      <div className="dt-google-rating-bars" aria-label="Distribusi rating">
+                        {[["5",86],["4",9],["3",3],["2",1],["1",1]].map(([label,width])=><div key={label}><span>{label}</span><i><b style={{width:width+"%"}}/></i></div>)}
+                      </div>
+                      <div className="dt-google-review-quote"><span className="dt-google-review-avatar">A</span><span><b>Aditya P.</b><small>Local Guide · 2 weeks ago</small><i>★★★★★</i><p>Tempat nyaman, kopi enak, dan pelayanannya ramah.</p></span></div>
                     </div>
-                    <div className="dt-google-bottom-note">Google Maps preview · Demo only</div>
+                    <div className="dt-google-bottom-note">Interactive Google Maps-style preview · Demo only</div>
                   </div>
                 )}
                 {phoneView === "write" && (
@@ -327,8 +328,9 @@ function HeroExperience() {
                           {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
                         </div>
                         <div className="dt-google-write-divider"/>
-                        <textarea aria-label="Tulis ulasan" value={reviewText} maxLength={500} onChange={(event)=>setReviewText(event.target.value)} placeholder="Share details of your own experience at this place"/>
-                        <div className="dt-google-write-tools"><button type="button" onClick={()=>setReviewText((value)=>value ? value+" 📷" : "📷 ")}>＋ Add photos</button><small>{reviewText.length}/500</small></div>
+                        <label className="dt-google-review-label" htmlFor="dt-demo-review">Share your experience</label>
+                        <textarea id="dt-demo-review" aria-label="Tulis ulasan" value={reviewText} maxLength={500} onChange={(event)=>setReviewText(event.target.value)} placeholder="Tell others about your experience…"/>
+                        <div className="dt-google-write-tools"><span>Your review is public</span><small>{reviewText.length}/500</small></div>
                         <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Post</button>
                         <small className="dt-google-disclaimer">This is an interactive preview. Your review won't be published to Google.</small>
                       </>
