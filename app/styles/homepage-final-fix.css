@@ -287,3 +287,65 @@
 }
 @media(max-width:380px){.dt-motion-stage-v2{min-height:475px}.dt-motion-phone-wrap{right:3%;width:138px}.dt-motion-phone-screen,.dt-motion-lockscreen,.dt-motion-app-screen,.dt-motion-thanks-screen{min-height:278px}.dt-motion-card-wrap{left:1%;width:195px}.dt-motion-stage-v2.is-connected .dt-motion-card-wrap{transform:translate3d(38px,-50%,0)}.dt-motion-lock-bottom{margin-top:42px}.dt-motion-photo-grid{grid-template-rows:73px 73px}.dt-motion-instruction small{max-width:140px}}
 @media(prefers-reduced-motion:reduce){.dt-motion-hero-v2 *,.dt-motion-hero-v2:before,.dt-motion-hero-v2:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Connected state: dismiss the physical card and bring the live phone demo to center */
+.dt-motion-stage-v2 .dt-motion-card-wrap{
+  transition:transform .82s cubic-bezier(.2,.85,.2,1),opacity .42s ease,filter .55s ease;
+}
+.dt-motion-stage-v2.is-connected .dt-motion-card-wrap{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  filter:blur(8px);
+  transform:translate3d(-34px,-50%,0) scale(.72) rotate(-12deg);
+}
+.dt-motion-stage-v2 .dt-motion-phone-wrap{
+  transition:left .92s cubic-bezier(.2,.85,.2,1),right .92s cubic-bezier(.2,.85,.2,1),top .92s cubic-bezier(.2,.85,.2,1),width .92s cubic-bezier(.2,.85,.2,1),transform .92s cubic-bezier(.2,.85,.2,1),filter .75s ease;
+}
+.dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
+  left:50%;
+  right:auto;
+  top:48%;
+  width:clamp(220px,24vw,270px);
+  transform:translate3d(-50%,-48%,0) rotateY(0) rotateZ(0) scale(1);
+  filter:drop-shadow(0 42px 34px rgba(0,0,0,.46));
+}
+.dt-motion-stage-v2.is-connected .dt-motion-phone-caption{opacity:.72;transition:opacity .5s ease .35s}
+.dt-motion-stage-v2.is-connected .dt-motion-instruction{
+  left:50%;
+  right:auto;
+  width:max-content;
+  max-width:calc(100% - 32px);
+  transform:translateX(-50%);
+  border-color:rgba(157,235,205,.28);
+  background:rgba(5,27,38,.84);
+  box-shadow:0 14px 36px rgba(0,0,0,.22);
+}
+.dt-motion-stage-v2.is-connected .dt-motion-instruction>span:nth-child(2){text-align:left}
+.dt-motion-stage-v2.is-connected .dt-motion-nfc-wave{opacity:0;visibility:hidden}
+.dt-motion-stage-v2.is-connected .dt-motion-grid-floor{opacity:.08}
+.dt-motion-stage-v2.is-connected .dt-motion-stage-top>span:last-child{color:#a6efd0}
+@media(max-width:650px){
+  .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
+    left:50%;
+    right:auto;
+    top:46%;
+    width:clamp(166px,48vw,194px);
+    transform:translate3d(-50%,-46%,0) rotate(0) scale(1);
+  }
+  .dt-motion-stage-v2.is-connected .dt-motion-card-wrap{
+    transform:translate3d(-20px,-50%,0) scale(.7);
+  }
+  .dt-motion-stage-v2.is-connected .dt-motion-instruction{
+    bottom:10px;
+    width:calc(100% - 24px);
+    justify-content:center;
+  }
+}
+@media(max-width:380px){
+  .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{top:45%;width:160px;transform:translate3d(-50%,-45%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-motion-stage-v2 .dt-motion-card-wrap,.dt-motion-stage-v2 .dt-motion-phone-wrap{transition:none!important}
+}
