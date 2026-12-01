@@ -1036,3 +1036,43 @@
     to { transform:scale(1); }
   }
 }
+
+
+/* LIVE DEMO DETAILS — keep the map action visually consistent with controls */
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions a {
+  display:flex;
+  min-width:0;
+  min-height:49px;
+  height:auto;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  border:1px solid #d2e3fc;
+  border-radius:9px;
+  background:#f8fbff;
+  color:#1a73e8;
+  font-size:14px;
+  text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions a b {
+  font-size:8px;
+  font-weight:500;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions a:hover {
+  border-color:#a8c7fa;
+  background:#eef5ff;
+  box-shadow:0 2px 7px rgba(26,115,232,.09);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions a:active { transform:scale(.96); }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions a:focus-visible {
+  outline:2px solid #1a73e8;
+  outline-offset:2px;
+}
+@media(max-width:650px) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions a {
+    min-height:43px;
+    font-size:12px;
+  }
+}
