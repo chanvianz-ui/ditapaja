@@ -301,8 +301,8 @@ function HeroExperience() {
                   <div className="dt-motion-lockscreen">
                     <span className="dt-motion-lock-time">{demoNow ? demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit",hour12:false}) : "09:41"}</span>
                     <span className="dt-motion-lock-date">{demoNow ? demoNow.toLocaleDateString("en-US", {weekday:"long",month:"long",day:"numeric"}).toUpperCase() : "TUESDAY, DECEMBER 1"}</span>
-                    <div className="dt-motion-lock-widget"><span className="dt-motion-widget-mark">D.</span><span><b>DiTapAja</b><small>Your next customer experience starts here.</small></span><ArrowUpRight size={13}/></div>
-                    <div className="dt-motion-lock-bottom"><span>YOUR BUSINESS<br/>IS ONE TAP AWAY</span><span className="dt-motion-lock-nfc"><Nfc size={18}/></span></div>
+                    <div className="dt-motion-lock-widget"><span className="dt-motion-widget-mark">D.</span><span><b>DiTapAja</b><small>Kartu NFC siap membuka pengalaman pelanggan berikutnya.</small></span><ArrowUpRight size={13}/></div>
+                    <div className="dt-motion-lock-bottom"><span>READY WHEN YOU ARE<br/>TAP TO EXPLORE</span><span className="dt-motion-lock-nfc"><Nfc size={18}/></span></div>
                   </div>
                 )}
                 {phoneView === "review" && (
