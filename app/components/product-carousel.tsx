@@ -1,136 +1,217 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Nfc, RotateCw } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { formatProductPrice, type ProductConfig } from "../lib/product-catalog";
+import styles from "./product-carousel.module.css";
 
 type Product = ProductConfig;
 
-function ProductObject({ product, flipped }: { product: Product; flipped: boolean }) {
+function ProductVisual({ product }: { product: Product }) {
   return (
-    <div className={"dt-neo-display dt-neo-" + product.tone + " dt-deck-object" + (flipped ? " is-flipped" : "")}
-      role="img" aria-label={"Kartu DiTapAja " + product.label + (flipped ? ", sisi belakang" : ", sisi depan")}>
-      <div className="dt-deck-flip">
-        <div className="dt-neo-card dt-deck-face dt-deck-front">
-          <span className="dt-neo-grain" aria-hidden="true"/>
-          <span className="dt-neo-rail" aria-hidden="true"/>
-          <span className="dt-neo-top">
-            <span className="dt-neo-brand"><i/>DITAPAJA<span>®</span></span>
-          </span>
-          <span className="dt-neo-main">
-            <span className="dt-neo-copy"><strong>{product.label}</strong></span>
-            <span className="dt-neo-emblem" aria-hidden="true"><i/><i/><i/><Nfc size={27} strokeWidth={1.25}/></span>
-          </span>
-          <span className="dt-neo-bottom">
-            <span className="dt-neo-material">{product.tone === "noir" ? "MIDNIGHT MATTE" : product.tone === "blanc" ? "FROST SATIN" : "CUSTOM FINISH"}</span>
-            <span className="dt-neo-signal"><i/>DITAPAJA</span>
-          </span>
-          <span className="dt-neo-scan" aria-hidden="true"/>
-        </div>
-        <div className="dt-neo-card dt-deck-face dt-deck-back" aria-hidden="true">
-          <span className="dt-neo-grain"/>
-          <span className="dt-deck-back-mark">D.</span>
-          <span className="dt-deck-back-word">DITAPAJA</span>
-          <span className="dt-deck-back-line"/>
-          <span className="dt-deck-back-caption">A BETTER WAY TO CONNECT</span>
-        </div>
+    <div className={"dt-neo-display dt-neo-" + product.tone + " " + styles.productVisual}
+      role="img" aria-label={"Desain kartu DiTapAja " + product.label}>
+      <div className="dt-neo-card">
+        <span className="dt-neo-grain" aria-hidden="true" />
+        <span className="dt-neo-rail" aria-hidden="true" />
+        <span className="dt-neo-top">
+          <span className="dt-neo-brand"><i />DITAPAJA<span>®</span></span>
+        </span>
+        <span className="dt-neo-main">
+          <span className="dt-neo-copy"><strong>{product.label}</strong></span>
+          <span className="dt-neo-emblem" aria-hidden="true"><i /><i /><i /></span>
+        </span>
+        <span className="dt-neo-bottom">
+          <span className="dt-neo-material">{product.tone === "noir" ? "MIDNIGHT MATTE" : product.tone === "blanc" ? "FROST SATIN" : "CUSTOM FINISH"}</span>
+          <span className="dt-neo-signal"><i />DITAPAJA</span>
+        </span>
+        <span className="dt-neo-scan" aria-hidden="true" />
       </div>
-      <div className="dt-neo-caption"><span>DESIGNED FOR YOUR SPACE</span></div>
     </div>
   );
 }
 
 export default function ProductCarousel({ products }: { products: readonly Product[] }) {
-  const [selected, setSelected] = useState(products[0]?.tone ?? "");
-  const [flipped, setFlipped] = useState(false);
-  const pointerStart = useRef<number | null>(null);
-  const product = products.find(item => item.tone === selected) ?? products[0];
-  if (!product) return null;
-  const activeIndex = Math.max(0, products.findIndex(item => item.tone === product.tone));
-  const selectIndex = (index: number) => {
-    const next = (index + products.length) % products.length;
-    setSelected(products[next].tone);
-    setFlipped(false);
-  };
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; startScroll: number; moved: boolean } | null>(null);
+  const suppressClickRef = useRef(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollToIndex = useCallback((index: number) => {
+    const viewport = viewportRef.current;
+    if (!viewport || products.length === 0) return;
+    const next = Math.max(0, Math.min(products.length - 1, index));
+    const slide = viewport.querySelector<HTMLElement>("[data-slide-index='" + next + "']");
+    if (!slide) return;
+    setActiveIndex(next);
+    viewport.scrollTo({
+      left: slide.offsetLeft - viewport.offsetLeft,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [products.length]);
+
+  const handleScroll = useCallback(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const slides = Array.from(viewport.querySelectorAll<HTMLElement>("[data-slide-index]"));
+    if (!slides.length) return;
+    const center = viewport.scrollLeft + viewport.clientWidth / 2;
+    let closest = 0;
+    let distance = Number.POSITIVE_INFINITY;
+    slides.forEach((slide, index) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const nextDistance = Math.abs(slideCenter - center);
+      if (nextDistance < distance) {
+        distance = nextDistance;
+        closest = index;
+      }
+    });
+    setActiveIndex(current => current === closest ? current : closest);
+  }, []);
+
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    pointerStart.current = event.clientX;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScroll: viewport.scrollLeft,
+      moved: false,
+    };
+    viewport.setPointerCapture(event.pointerId);
   };
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStart.current === null) return;
-    const delta = event.clientX - pointerStart.current;
-    pointerStart.current = null;
-    if (Math.abs(delta) > 48) selectIndex(activeIndex + (delta < 0 ? 1 : -1));
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const viewport = viewportRef.current;
+    if (!drag || !viewport || drag.pointerId !== event.pointerId) return;
+    const delta = event.clientX - drag.startX;
+    if (Math.abs(delta) > 5) drag.moved = true;
+    if (drag.moved) {
+      viewport.scrollLeft = drag.startScroll - delta;
+      suppressClickRef.current = true;
+    }
   };
+
+  const finishPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    if (drag.moved) {
+      window.setTimeout(() => { suppressClickRef.current = false; }, 0);
+    }
+  };
+
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    const viewport = viewportRef.current;
+    if (!viewport || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (viewport.scrollWidth <= viewport.clientWidth) return;
+    event.preventDefault();
+    viewport.scrollLeft += event.deltaY;
+  };
+
+  const selectProduct = (index: number) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    scrollToIndex(index);
+  };
+
+  if (!products.length) return null;
+  const activeProduct = products[activeIndex] ?? products[0];
 
   return (
-    <div className="dt-collection-experience dt-collection-editorial dt-neo-collection dt-deck-collection">
-      <div className="dt-collection-toolbar">
-        <span>EXPLORE THE COLLECTION</span>
-        <span className="dt-deck-count">{String(activeIndex + 1).padStart(2, "0")} <i/> {String(products.length).padStart(2, "0")}</span>
-      </div>
-
-      <div className="dt-collection-stage dt-deck-stage" data-tone={product.tone} key={product.tone}>
-        <div className="dt-stage-copy">
-          <div className="dt-stage-title">
-            <span className="dt-editorial-kicker">MADE FOR EVERYDAY BUSINESS</span>
-            <h3>{product.label}<em>.</em></h3>
-            <p className="dt-stage-description">{product.description}</p>
-          </div>
-          <div className="dt-stage-price">
-            <span>PEMBAYARAN SEKALI</span>
-            <strong>{formatProductPrice(product.price)}</strong><small> per kartu</small>
-            <span className="dt-stage-availability">{product.order}</span>
-          </div>
-          <div className="dt-stage-actions">
-            <Link href={"/pesan?product=" + product.tone} className="dt-stage-primary">
-              {product.mode === "preorder" ? "Request pre-order" : "Pilih edisi ini"}<ArrowUpRight size={18}/>
-            </Link>
-            <Link href={"/products/" + product.tone} className="dt-stage-detail">Detail produk<ArrowUpRight size={15}/></Link>
-          </div>
+    <section className={styles.catalog} aria-label="Katalog produk DiTapAja">
+      <div className={styles.topline}>
+        <div>
+          <span className={styles.eyebrow}>KOLEKSI DITAPAJA</span>
+          <p className={styles.helper}>Geser untuk menjelajahi semua desain</p>
         </div>
-
-        <div className="dt-stage-art dt-deck-art" data-tone={product.tone}
-          onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}
-          onPointerCancel={() => { pointerStart.current = null; }}
-          onLostPointerCapture={() => { pointerStart.current = null; }}
-          aria-label="Area kartu interaktif. Geser ke kiri atau kanan untuk mengganti desain.">
-          <div className="dt-art-grid"/>
-          <div className="dt-art-glow"/>
-          <div className="dt-deck-stack" aria-hidden="true"><i/><i/></div>
-          <ProductObject product={product} flipped={flipped}/>
-          <div className="dt-deck-controls">
-            <button type="button" onPointerDown={event => event.stopPropagation()} onClick={() => selectIndex(activeIndex - 1)} aria-label="Desain sebelumnya"><ArrowLeft size={16}/></button>
-            <button type="button" className="dt-deck-flip-button" onPointerDown={event => event.stopPropagation()} onClick={() => setFlipped(value => !value)} aria-pressed={flipped}><RotateCw size={14}/><span>{flipped ? "Sisi belakang" : "Balik kartu"}</span></button>
-            <button type="button" onPointerDown={event => event.stopPropagation()} onClick={() => selectIndex(activeIndex + 1)} aria-label="Desain berikutnya"><ArrowRight size={16}/></button>
-          </div>
-          <span className="dt-deck-gesture-hint"><i/> DRAG TO EXPLORE</span>
+        <div className={styles.counter} aria-live="polite">
+          <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
+          <span />
+          {String(products.length).padStart(2, "0")}
         </div>
       </div>
 
-      <div className="dt-edition-selector dt-neo-selector">
-        <div className="dt-selector-heading">
-          <span>SELECT A DESIGN</span>
-          <small>Sentuh desain untuk mengganti kartu utama</small>
+      <div className={styles.navigation}>
+        <div className={styles.progress} aria-hidden="true">
+          <span style={{ width: ((activeIndex + 1) / products.length) * 100 + "%" }} />
         </div>
-        <div className="dt-selector-options" role="group" aria-label="Pilih desain kartu">
-          {products.map((item, index) => (
-            <button type="button" key={item.tone}
-              className={"dt-neo-option dt-neo-option-" + item.tone + (item.tone === product.tone ? " is-active" : "")}
-              onClick={() => selectIndex(index)} aria-pressed={item.tone === product.tone}>
-              <span className="dt-neo-option-preview"><i/><i/></span>
-              <span className="dt-neo-option-copy">
-                <small>{item.mode === "preorder" ? "MADE TO ORDER" : "READY TO ORDER"}</small>
-                <b>{item.label}</b>
-                <em>{formatProductPrice(item.price)}</em>
-              </span>
-              <span className="dt-neo-option-state">{item.tone === product.tone ? <Check size={15}/> : <ChevronRight size={16}/>}</span>
-            </button>
-          ))}
+        <div className={styles.controls}>
+          <button type="button" onClick={() => scrollToIndex(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Produk sebelumnya">
+            <ArrowLeft size={17} />
+          </button>
+          <button type="button" onClick={() => scrollToIndex(activeIndex + 1)} disabled={activeIndex === products.length - 1} aria-label="Produk berikutnya">
+            <ArrowRight size={17} />
+          </button>
         </div>
       </div>
-    </div>
+
+      <div
+        ref={viewportRef}
+        className={styles.viewport}
+        onScroll={handleScroll}
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishPointer}
+        onPointerCancel={finishPointer}
+        onLostPointerCapture={() => { dragRef.current = null; }}
+        onKeyDown={event => {
+          if (event.key === "ArrowRight") { event.preventDefault(); scrollToIndex(activeIndex + 1); }
+          if (event.key === "ArrowLeft") { event.preventDefault(); scrollToIndex(activeIndex - 1); }
+        }}
+        tabIndex={0}
+        role="region"
+        aria-label="Geser katalog produk secara horizontal"
+      >
+        <div className={styles.track}>
+          {products.map((product, index) => {
+            const active = index === activeIndex;
+            return (
+              <article
+                key={product.tone}
+                data-slide-index={index}
+                className={styles.slide + (active ? " " + styles.active : "")}
+                aria-current={active ? "true" : undefined}
+              >
+                <button
+                  type="button"
+                  className={styles.productButton}
+                  onClick={() => selectProduct(index)}
+                  aria-label={"Pilih " + product.label}
+                  aria-pressed={active}
+                >
+                  <span className={styles.visualWrap}><ProductVisual product={product} /></span>
+                  <span className={styles.productMeta}>
+                    <span className={styles.productName}>{product.label}<i>{active ? <Check size={14} /> : <ArrowUpRight size={14} />}</i></span>
+                    <span className={styles.productType}>{product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}</span>
+                  </span>
+                </button>
+                <div className={styles.slideFooter}>
+                  <strong>{formatProductPrice(product.price)}</strong>
+                  <Link href={"/products/" + product.slug}>Lihat detail <ArrowUpRight size={14} /></Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className={styles.selectedRow}>
+        <div className={styles.selectedCopy}>
+          <span>DESAIN TERPILIH</span>
+          <strong>{activeProduct.name}</strong>
+          <p>{activeProduct.description}</p>
+        </div>
+        <Link className={styles.orderLink} href={"/pesan?product=" + activeProduct.slug}>
+          {activeProduct.mode === "preorder" ? "Request pre-order" : "Pilih produk"} <ArrowUpRight size={17} />
+        </Link>
+      </div>
+    </section>
   );
 }
