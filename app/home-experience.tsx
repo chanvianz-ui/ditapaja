@@ -189,6 +189,7 @@ function HeroExperience() {
   const [reviewText, setReviewText] = useState("");
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [rating, setRating] = useState(0);
+  const [savedPlace, setSavedPlace] = useState(false);
   const dragStart = useRef<number | null>(null);
   const dragProgress = useRef(0);
 
@@ -294,7 +295,7 @@ function HeroExperience() {
                     <div className="dt-google-search"><span>⌕</span><span>Kopi Senja</span><i>⌖</i></div>
                     <div className="dt-google-place">
                       <div className="dt-google-place-photo" role="img" aria-label="Preview foto kedai kopi"><span className="dt-google-photo-sun">☼</span><span className="dt-google-photo-name">KOPI<br/>SENJA</span><small>PLACE PHOTO</small></div>
-                      <div className="dt-google-place-heading"><div><h3>Kopi Senja</h3><p>Coffee shop · Jakarta Selatan</p></div><button type="button" aria-label="Simpan tempat">♡</button></div>
+                      <div className="dt-google-place-heading"><div><h3>Kopi Senja</h3><p>Coffee shop · Jakarta Selatan</p></div><button type="button" aria-label={savedPlace ? "Hapus dari tempat tersimpan" : "Simpan tempat"} aria-pressed={savedPlace} onClick={()=>setSavedPlace((value)=>!value)}>{savedPlace ? "♥" : "♡"}</button></div>
                       <div className="dt-google-rating-line"><b>4.8</b><span aria-label="5 dari 5 bintang">★★★★★</span><small>248 reviews</small></div>
                       <div className="dt-google-open-row"><span className="dt-google-open">Open</span><span>· Closes 10 PM</span><span>· $</span></div>
                     </div>
@@ -320,7 +321,7 @@ function HeroExperience() {
                     <div className="dt-google-write-header"><button type="button" onClick={()=>setPhoneView("review")}>‹</button><b>Write a review</b><button type="button" onClick={()=>setPhoneView("review")}>×</button></div>
                     <div className="dt-google-write-business"><span className="dt-google-mini-photo">KS</span><span><b>Kopi Senja</b><small>Jakarta Selatan</small></span></div>
                     {reviewSubmitted ? (
-                      <div className="dt-google-posted"><span>✓</span><b>Review posted</b><p>Terima kasih sudah berbagi pengalamanmu.</p><button type="button" onClick={resetDemo}>Done</button></div>
+                      <div className="dt-google-posted"><span>✓</span><b>Preview complete</b><p>Terima kasih sudah mencoba alur ulasan DiTapAja. Tidak ada ulasan yang dikirim ke Google.</p><button type="button" onClick={resetDemo}>Try again</button></div>
                     ) : (
                       <>
                         <h3>Rate and review</h3>
