@@ -227,6 +227,12 @@ function HeroExperience() {
     setDragX(0);
   };
 
+  const activateDemo = () => {
+    if (connected) return;
+    setConnected(true);
+    setPhoneView("review");
+  };
+
   const resetDemo = () => {
     setConnected(false);
     setPhoneView("lock");
@@ -269,7 +275,7 @@ function HeroExperience() {
               <div className="dt-motion-phone-frame-highlight"/>
               <div className="dt-motion-phone-island"/>
               <div className="dt-motion-phone-status"><span>9:41</span><span>●●● ▰</span></div>
-              <div className="dt-motion-phone-screen">
+              <div className="dt-motion-phone-screen" aria-live="polite" aria-atomic="false">
                 {phoneView === "lock" && (
                   <div className="dt-motion-lockscreen">
                     <span className="dt-motion-lock-time">9:41</span>
@@ -298,7 +304,7 @@ function HeroExperience() {
                       <button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button>
                       <button type="button" onClick={()=>setPhoneView("write")}><span>✎</span>Review</button>
                     </div>
-                    <div className="dt-google-tabs"><span className="active">Overview</span><span onClick={()=>setPhoneView("photos")}>Photos</span><span onClick={()=>setPhoneView("details")}>About</span></div>
+                    <div className="dt-google-tabs" role="group" aria-label="Informasi bisnis"><button type="button" className="active" aria-current="page">Overview</button><button type="button" onClick={()=>setPhoneView("photos")}>Photos</button><button type="button" onClick={()=>setPhoneView("details")}>About</button></div>
                     <div className="dt-google-review-card">
                       <div><b>Reviews</b><span>ⓘ</span></div>
                       <strong>4.8 <span>★★★★★</span></strong>
@@ -367,10 +373,11 @@ function HeroExperience() {
               onPointerMove={moveCard}
               onPointerUp={finishDrag}
               onPointerCancel={cancelDrag}
+              onClick={activateDemo}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  if (!connected) { setConnected(true); setPhoneView("review"); }
+                  activateDemo();
                 }
               }}
             >
