@@ -46,7 +46,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     if (!slide) return;
     setActiveIndex(next);
     viewport.scrollTo({
-      left: slide.offsetLeft - viewport.offsetLeft,
+      left: slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }, [products.length]);
