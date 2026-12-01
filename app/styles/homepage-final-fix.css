@@ -999,3 +999,40 @@
     animation:none!important;
   }
 }
+
+
+/* INTERACTION UPGRADE — clearer rating feedback and touch-safe controls */
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-rating-hint {
+  display:block;
+  min-height:14px;
+  margin:0 2px 2px;
+  color:#80868b;
+  font-size:8px;
+  line-height:1.4;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars button[aria-pressed="true"] {
+  color:#f9ab00;
+  border-color:#fce8b2;
+  background:linear-gradient(180deg,#fffaf0,#fff4d6);
+  box-shadow:inset 0 0 0 1px rgba(249,171,0,.08);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars button:focus-visible,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-post-button:focus-visible,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-v2:focus-visible {
+  outline:3px solid rgba(58,134,255,.72);
+  outline-offset:3px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-v2 {
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars button[aria-pressed="true"] {
+    animation:dt-rating-pop .2s ease-out both;
+  }
+  @keyframes dt-rating-pop {
+    from { transform:scale(.9); }
+    to { transform:scale(1); }
+  }
+}
