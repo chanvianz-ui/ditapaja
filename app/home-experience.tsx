@@ -293,8 +293,6 @@ function HeroExperience() {
           <div className="dt-motion-grid-floor" aria-hidden="true"/>
           <div className="dt-motion-phone-wrap">
             <div className="dt-motion-phone-v2">
-              <div className="dt-motion-phone-frame-highlight"/>
-              <div className="dt-motion-phone-island"/>
               <div className="dt-motion-phone-status"><span aria-label={demoNow ? "Waktu lokal " + demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit"}) : "Waktu demo"}>{demoNow ? demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit",hour12:false}) : "09:41"}</span><span>●●● ▰</span></div>
               <div className="dt-motion-phone-screen" aria-live="polite" aria-atomic="false">
                 {phoneView === "lock" && (
@@ -427,6 +425,7 @@ function HeroExperience() {
                   <div className="dt-motion-thanks-screen"><span className="dt-motion-thanks-check"><Check size={23}/></span><small>THANK YOU FOR SHARING</small><b>Your voice<br/>makes a difference.</b><span className="dt-motion-thanks-stars">{rating ? "★".repeat(rating) : "★★★★★"}</span><p>Terima kasih sudah meluangkan waktu untuk mendukung bisnis lokal.</p><button type="button" onClick={resetDemo}>Try again <ArrowUpRight size={12}/></button></div>
                 )}
               </div>
+              <img className="dt-motion-phone-frame-image" src="/images/iphone-frame.svg" alt="" aria-hidden="true" />
               <div className="dt-motion-phone-home"/>
             </div>
             <span className="dt-motion-phone-caption">A REAL EXPERIENCE. RIGHT IN THE BROWSER.</span>
