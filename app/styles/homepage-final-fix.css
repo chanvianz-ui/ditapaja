@@ -2514,3 +2514,166 @@
     height:6px!important;
   }
 }
+
+
+/* INNER PHONE UI REFINEMENT — prioritize the business identity and review action */
+.dt-home-rebuild #iphone-x .dt-motion-phone-screen{
+  background:#fff;
+  color:#202124;
+  overscroll-behavior:contain;
+}
+.dt-home-rebuild #iphone-x .dt-google-screen{
+  width:100%;
+  height:auto!important;
+  min-height:100%!important;
+  max-height:none!important;
+  overflow:visible!important;
+  gap:0;
+  background:#fff;
+}
+.dt-home-rebuild #iphone-x .dt-google-topbar{
+  flex-basis:34px;
+  min-height:34px;
+  gap:12px;
+  padding-inline:11px;
+}
+.dt-home-rebuild #iphone-x .dt-google-topbar>button{
+  width:22px;
+  height:28px;
+  font-size:23px;
+}
+.dt-home-rebuild #iphone-x .dt-google-word{font-size:16px}
+.dt-home-rebuild #iphone-x .dt-google-avatar{width:22px;height:22px;font-size:9px}
+.dt-home-rebuild #iphone-x .dt-google-search{
+  height:30px;
+  flex-basis:30px;
+  margin:6px 10px;
+  padding-inline:10px;
+  font-size:9px;
+}
+.dt-home-rebuild #iphone-x .dt-google-map-canvas{
+  flex-basis:76px!important;
+  height:76px!important;
+  min-height:76px!important;
+}
+.dt-home-rebuild #iphone-x .dt-google-map-controls{right:6px;bottom:6px;gap:4px}
+.dt-home-rebuild #iphone-x .dt-google-map-controls button{width:24px;height:24px;font-size:13px}
+.dt-home-rebuild #iphone-x .dt-google-map-attribution{font-size:6px}
+.dt-home-rebuild #iphone-x .dt-google-photo-strip{
+  height:68px;
+  grid-template-columns:1.55fr 1fr;
+  gap:2px;
+}
+.dt-home-rebuild #iphone-x .dt-google-place-photo.photo-main>span{
+  font-size:7px;
+  letter-spacing:.08em;
+}
+.dt-home-rebuild #iphone-x .dt-google-real-place{padding:0 10px 7px}
+.dt-home-rebuild #iphone-x .dt-google-place-heading{margin-top:7px;gap:6px}
+.dt-home-rebuild #iphone-x .dt-google-place-heading h3{font-size:14px;line-height:1.2}
+.dt-home-rebuild #iphone-x .dt-google-place-heading p{font-size:8px;line-height:1.35}
+.dt-home-rebuild #iphone-x .dt-google-place-heading>button{width:25px;height:25px;flex:0 0 25px}
+.dt-home-rebuild #iphone-x .dt-google-rating-line{gap:5px;margin-top:5px;font-size:9px}
+.dt-home-rebuild #iphone-x .dt-google-rating-line>b{font-size:10px}
+.dt-home-rebuild #iphone-x .dt-google-rating-line>span{font-size:9px;letter-spacing:.5px}
+.dt-home-rebuild #iphone-x .dt-google-rating-line>small{font-size:7px}
+.dt-home-rebuild #iphone-x .dt-google-verified-demo{font-size:6px}
+.dt-home-rebuild #iphone-x .dt-google-write-quick{
+  min-height:43px;
+  width:calc(100% - 20px);
+  margin:7px 10px 5px;
+  padding:6px 8px;
+  gap:7px;
+  border-radius:9px;
+}
+.dt-home-rebuild #iphone-x .dt-google-write-quick-stars{font-size:10px;letter-spacing:0}
+.dt-home-rebuild #iphone-x .dt-google-write-quick b{font-size:9px}
+.dt-home-rebuild #iphone-x .dt-google-write-quick small{font-size:7px;line-height:1.3}
+.dt-home-rebuild #iphone-x .dt-google-write-quick-arrow{font-size:17px}
+.dt-home-rebuild #iphone-x .dt-google-open-row{
+  margin:3px 10px 0!important;
+  gap:4px!important;
+  font-size:7px!important;
+}
+.dt-home-rebuild #iphone-x .dt-google-action-pills{
+  gap:5px;
+  padding:8px 10px;
+}
+.dt-home-rebuild #iphone-x .dt-google-action-pills a,
+.dt-home-rebuild #iphone-x .dt-google-action-pills button{
+  min-width:49px;
+  height:39px;
+  gap:3px;
+  border-radius:8px;
+  font-size:7px;
+}
+.dt-home-rebuild #iphone-x .dt-google-action-pills span{font-size:13px}
+.dt-home-rebuild #iphone-x .dt-google-tabs{min-height:32px}
+.dt-home-rebuild #iphone-x .dt-google-tabs button{min-height:32px;font-size:8px}
+.dt-home-rebuild #iphone-x .dt-google-info-list{padding-inline:10px}
+.dt-home-rebuild #iphone-x .dt-google-info-list>div{min-height:42px;gap:8px}
+.dt-home-rebuild #iphone-x .dt-google-info-list b{font-size:8px}
+.dt-home-rebuild #iphone-x .dt-google-info-list small{font-size:7px}
+.dt-home-rebuild #iphone-x .dt-google-popular-times{margin-inline:10px}
+.dt-home-rebuild #iphone-x .dt-google-review-card{margin:8px 10px;padding:9px}
+.dt-home-rebuild #iphone-x .dt-google-write-header{
+  min-height:39px;
+  height:39px;
+  padding-inline:9px;
+}
+.dt-home-rebuild #iphone-x .dt-google-write-content{
+  padding:10px 12px 12px;
+  gap:0;
+}
+.dt-home-rebuild #iphone-x .dt-google-write-business{
+  min-height:38px;
+  padding-bottom:8px;
+  gap:8px;
+}
+.dt-home-rebuild #iphone-x .dt-google-mini-photo{width:31px;height:31px;flex-basis:31px;font-size:11px}
+.dt-home-rebuild #iphone-x .dt-google-write-business b{font-size:9px}
+.dt-home-rebuild #iphone-x .dt-google-write-business small{font-size:7px}
+.dt-home-rebuild #iphone-x .dt-google-write-public{font-size:7px}
+.dt-home-rebuild #iphone-x .dt-google-write-intro{padding:11px 0 8px}
+.dt-home-rebuild #iphone-x .dt-google-write-intro h3{font-size:14px;line-height:1.25}
+.dt-home-rebuild #iphone-x .dt-google-write-intro p{font-size:8px}
+.dt-home-rebuild #iphone-x .dt-google-write-rating{gap:5px;padding:0 0 7px}
+.dt-home-rebuild #iphone-x .dt-google-write-stars{gap:4px}
+.dt-home-rebuild #iphone-x .dt-google-write-stars button{min-height:36px;font-size:21px}
+.dt-home-rebuild #iphone-x .dt-google-rating-hint{font-size:7px}
+.dt-home-rebuild #iphone-x .dt-google-write-divider{margin:8px 0 9px}
+.dt-home-rebuild #iphone-x .dt-google-review-label{font-size:8px;margin:3px 0 5px}
+.dt-home-rebuild #iphone-x .dt-google-write-screen textarea{
+  min-height:78px;
+  height:78px;
+  padding:8px;
+  font-size:9px;
+  line-height:1.45;
+}
+.dt-home-rebuild #iphone-x .dt-google-write-tools{margin:5px 0 9px;font-size:6px}
+.dt-home-rebuild #iphone-x .dt-google-post-button{min-height:34px;font-size:9px}
+.dt-home-rebuild #iphone-x .dt-google-disclaimer{margin-top:7px;font-size:6px}
+.dt-home-rebuild #iphone-x button:focus-visible,
+.dt-home-rebuild #iphone-x a:focus-visible,
+.dt-home-rebuild #iphone-x textarea:focus-visible{
+  outline:2px solid #1a73e8;
+  outline-offset:2px;
+}
+@media(max-width:650px){
+  .dt-home-rebuild #iphone-x .dt-google-topbar{flex-basis:31px;min-height:31px}
+  .dt-home-rebuild #iphone-x .dt-google-search{height:28px;flex-basis:28px;margin-block:5px}
+  .dt-home-rebuild #iphone-x .dt-google-map-canvas{flex-basis:64px!important;height:64px!important;min-height:64px!important}
+  .dt-home-rebuild #iphone-x .dt-google-photo-strip{height:59px}
+  .dt-home-rebuild #iphone-x .dt-google-place-heading{margin-top:6px}
+  .dt-home-rebuild #iphone-x .dt-google-write-quick{min-height:40px;margin-top:6px}
+  .dt-home-rebuild #iphone-x .dt-google-action-pills{padding-block:7px}
+  .dt-home-rebuild #iphone-x .dt-google-action-pills a,
+  .dt-home-rebuild #iphone-x .dt-google-action-pills button{min-width:45px;height:36px}
+  .dt-home-rebuild #iphone-x .dt-google-write-content{padding:9px 10px 10px}
+  .dt-home-rebuild #iphone-x .dt-google-write-intro{padding:9px 0 7px}
+  .dt-home-rebuild #iphone-x .dt-google-write-stars button{min-height:34px}
+  .dt-home-rebuild #iphone-x .dt-google-write-screen textarea{min-height:68px;height:68px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild #iphone-x .dt-google-screen{scroll-behavior:auto}
+}
