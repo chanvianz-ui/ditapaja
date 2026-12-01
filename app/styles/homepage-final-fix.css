@@ -2157,3 +2157,150 @@
   }
   .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-home{margin-top:4px}
 }
+
+
+/* DEVICE MOCKUP — iPhone X hardware frame, with the live React demo as screen content */
+.dt-home-rebuild #iphone-x.device-iphone-x{
+  display:flex;
+  width:clamp(210px,22vw,252px);
+  aspect-ratio:375 / 812;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  isolation:isolate;
+  filter:drop-shadow(0 30px 34px rgba(0,0,0,.38));
+  perspective:1200px;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x,
+.dt-home-rebuild #iphone-x.device-iphone-x * ,
+.dt-home-rebuild #iphone-x.device-iphone-x *:before,
+.dt-home-rebuild #iphone-x.device-iphone-x *:after{box-sizing:border-box}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-frame{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  padding:5px;
+  overflow:hidden;
+  border:1px solid #788184;
+  border-radius:42px;
+  background:linear-gradient(112deg,#dce3e1 0%,#667275 2%,#11191e 5%,#05090d 50%,#1b2529 96%,#d1d9d6 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 2px 0 3px rgba(255,255,255,.2),inset -2px 0 3px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.7);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-content{
+  position:relative;
+  display:flex;
+  width:100%;
+  height:100%;
+  min-height:0;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:36px;
+  background:#f8f9fa;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{
+  position:relative;
+  z-index:5;
+  flex:0 0 31px;
+  min-height:31px;
+  padding:4px 15px 5px;
+  color:#fff;
+  background:#080d12;
+  font-size:9px;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-screen{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:auto;
+  min-height:0;
+  flex:1 1 auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  border:0;
+  border-radius:0;
+  background:#fff;
+  box-shadow:none;
+  scrollbar-width:none;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-screen::-webkit-scrollbar{display:none}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header{
+  position:absolute;
+  z-index:8;
+  top:7px;
+  left:50%;
+  width:82px;
+  height:23px;
+  transform:translateX(-50%);
+  border:1px solid #20282e;
+  border-radius:18px;
+  background:linear-gradient(180deg,#020609,#080e13);
+  box-shadow:0 1px 2px rgba(255,255,255,.12),inset 0 1px 2px #000;
+  pointer-events:none;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{
+  position:absolute;
+  z-index:9;
+  top:14px;
+  left:calc(50% + 25px);
+  width:9px;
+  height:9px;
+  border:1px solid rgba(56,83,104,.65);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#243e54 0 18%,#101b29 40%,#03070b 72%);
+  pointer-events:none;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-stripe{display:none}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-btns,
+.dt-home-rebuild #iphone-x.device-iphone-x .device-power{
+  position:absolute;
+  z-index:0;
+  width:3px;
+  border:1px solid #8b9897;
+  background:linear-gradient(90deg,#59696a,#d5dedb 48%,#596768);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-btns{
+  left:-4px;
+  top:104px;
+  height:28px;
+  border-radius:3px 0 0 3px;
+  box-shadow:0 42px 0 -1px #879794,0 75px 0 -1px #879794;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-power{
+  right:-4px;
+  top:132px;
+  height:62px;
+  border-radius:0 3px 3px 0;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-home{
+  position:absolute;
+  z-index:10;
+  bottom:8px;
+  left:50%;
+  width:76px;
+  height:4px;
+  transform:translateX(-50%);
+  border-radius:99px;
+  background:#fff;
+  box-shadow:0 0 1px rgba(0,0,0,.25);
+  pointer-events:none;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-home:before{
+  content:"";
+  position:absolute;
+  inset:-7px -45px;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-caption{display:block}
+@media(max-width:650px){
+  .dt-home-rebuild #iphone-x.device-iphone-x{width:clamp(158px,43vw,184px)}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-frame{padding:4px;border-radius:31px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-content{border-radius:26px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{flex-basis:27px;min-height:27px;padding:3px 10px 5px;font-size:7px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header{top:6px;width:67px;height:19px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{top:11px;left:calc(50% + 20px);width:8px;height:8px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-btns{top:84px;height:23px;box-shadow:0 34px 0 -1px #879794,0 62px 0 -1px #879794}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-power{top:110px;height:47px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-home{bottom:6px;width:58px;height:3px}
+}
+@media(max-width:380px){.dt-home-rebuild #iphone-x.device-iphone-x{width:150px}}
+@media(prefers-reduced-motion:reduce){.dt-home-rebuild #iphone-x.device-iphone-x{transition:none}}
