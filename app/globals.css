@@ -1,3 +1,63 @@
+
+/* THE COLLECTION — interactive infinite deck trial */
+.dt-deck-collection{--deck-cyan:#53d9e7;--deck-mint:#9af0dc}
+.dt-deck-collection .dt-collection-toolbar{display:flex;align-items:center;justify-content:space-between}
+.dt-deck-count{display:inline-flex;align-items:center;gap:8px;color:#9bb8c8;font:700 9px "DM Sans",sans-serif;letter-spacing:.14em}
+.dt-deck-count i{width:22px;height:1px;background:linear-gradient(90deg,var(--deck-cyan),var(--deck-mint))}
+.dt-deck-stage{overflow:hidden;isolation:isolate}
+.dt-deck-art{position:relative;min-height:560px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dt-deck-art:active{cursor:grabbing}
+.dt-deck-art .dt-art-grid{opacity:.22}
+.dt-deck-art .dt-art-glow{opacity:.9}
+.dt-deck-stack{position:absolute;z-index:1;width:min(67%,430px);aspect-ratio:1.58;left:50%;top:46%;transform:translate(-50%,-50%);pointer-events:none}
+.dt-deck-stack:before,.dt-deck-stack:after{content:"";position:absolute;inset:0;border:1px solid rgba(114,221,226,.28);border-radius:17px;background:linear-gradient(145deg,#18364a,#0b1b2a 70%);box-shadow:0 22px 50px rgba(0,0,0,.3)}
+.dt-deck-stack:before{transform:translate(-17px,15px) rotate(-8deg);opacity:.42}
+.dt-deck-stack:after{transform:translate(15px,10px) rotate(6deg);opacity:.68}
+.dt-deck-stack i{display:none}
+.dt-deck-object{position:relative;z-index:3;width:min(72%,470px);perspective:1200px;transform:translateY(-10px);filter:drop-shadow(0 32px 32px rgba(0,0,0,.3));}
+.dt-deck-flip{position:relative;width:100%;aspect-ratio:1.58;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1);will-change:transform}
+.dt-deck-object.is-flipped .dt-deck-flip{transform:rotateY(180deg)}
+.dt-deck-face{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+.dt-deck-front{transform:rotateY(0deg)}
+.dt-deck-back{display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:12px;transform:rotateY(180deg);overflow:hidden;background:linear-gradient(145deg,#163b53,#091827)!important;color:#eafcff!important;border:1px solid rgba(117,225,232,.42)!important}
+.dt-neo-blanc .dt-deck-back{background:linear-gradient(145deg,#f6fbfc,#cbdde0)!important;color:#163044!important;border-color:rgba(255,255,255,.8)!important}
+.dt-neo-signature .dt-deck-back{background:linear-gradient(145deg,#174451,#0b2635)!important}
+.dt-deck-back-mark{font:800 clamp(46px,7vw,78px) Manrope,sans-serif;letter-spacing:-.1em;color:var(--deck-mint)}
+.dt-deck-back-word{font:800 10px "DM Sans",sans-serif;letter-spacing:.28em}
+.dt-deck-back-line{width:35%;height:1px;background:currentColor;opacity:.35}
+.dt-deck-back-caption{font:700 7px "DM Sans",sans-serif;letter-spacing:.2em;opacity:.65}
+.dt-deck-object .dt-neo-caption{margin-top:18px}
+.dt-deck-controls{position:absolute;z-index:6;left:50%;bottom:34px;transform:translateX(-50%);display:flex;align-items:center;gap:9px}
+.dt-deck-controls button{min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(139,213,222,.26);border-radius:999px;background:rgba(6,22,37,.76);color:#eafaff;backdrop-filter:blur(14px);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.dt-deck-controls button:hover{transform:translateY(-3px);border-color:var(--deck-cyan);background:rgba(24,64,83,.9)}
+.dt-deck-controls .dt-deck-flip-button{padding:0 15px;color:#a9f2e5;font-size:10px;font-weight:750;letter-spacing:.04em}
+.dt-deck-gesture-hint{position:absolute;z-index:5;top:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:rgba(195,226,235,.68);font:750 8px "DM Sans",sans-serif;letter-spacing:.19em;white-space:nowrap}
+.dt-deck-gesture-hint i{width:5px;height:5px;border-radius:50%;background:var(--deck-mint);box-shadow:0 0 12px var(--deck-mint)}
+.dt-deck-collection .dt-neo-option{transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.dt-deck-collection .dt-neo-option.is-active{border-color:rgba(83,217,231,.75)!important;background:linear-gradient(125deg,rgba(49,213,232,.13),rgba(154,240,220,.07))!important;box-shadow:inset 0 0 0 1px rgba(83,217,231,.12),0 10px 30px rgba(0,0,0,.14)}
+.dt-deck-collection .dt-neo-option-preview{border-color:rgba(83,217,231,.35)}
+.dt-deck-collection .dt-neo-option-signature .dt-neo-option-preview{background:linear-gradient(135deg,#103647,#236b76)!important}
+@media(max-width:760px){
+ .dt-deck-art{min-height:390px;padding:22px 0 62px}
+ .dt-deck-stack{width:76%;top:45%}
+ .dt-deck-object{width:82%;transform:translateY(-5px)}
+ .dt-deck-controls{bottom:17px;gap:7px}
+ .dt-deck-controls button{min-width:38px;height:38px}
+ .dt-deck-controls .dt-deck-flip-button{padding:0 12px}
+ .dt-deck-gesture-hint{top:14px;font-size:7px}
+ .dt-deck-object .dt-neo-caption{margin-top:12px}
+}
+@media(max-width:390px){
+ .dt-deck-art{min-height:350px}
+ .dt-deck-object{width:86%}
+ .dt-deck-stack{width:80%}
+ .dt-deck-back-caption{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .dt-deck-flip,.dt-deck-controls button,.dt-deck-collection .dt-neo-option{transition:none!important}
+ .dt-deck-object{filter:none}
+}
+
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Nunito+Sans:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
