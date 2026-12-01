@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type CSSProperties } from "react";
-import { ArrowUpRight, BarChart3, Check, Link2, MapPin, MessageCircle, Nfc, QrCode, Smartphone, Wifi } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, Link2, MessageCircle, Nfc, QrCode, Smartphone } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
 import { PRODUCT_LIST } from "./lib/product-catalog";
