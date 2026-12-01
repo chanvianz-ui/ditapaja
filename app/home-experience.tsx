@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type CSSProperties } from "react";
-import { ArrowDownRight, ArrowUpRight, BarChart3, Check, Link2, MapPin, Nfc, QrCode, Smartphone, Star, Wifi, MessageCircle, Coffee, CalendarDays } from "lucide-react";
+import { ArrowUpRight, BarChart3, Check, Link2, MapPin, MessageCircle, Nfc, QrCode, Smartphone, Wifi } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
 import { PRODUCT_LIST } from "./lib/product-catalog";
@@ -134,51 +134,6 @@ function HowItWorks() {
 }
 
 
-type UseCaseKey = "review" | "menu" | "whatsapp" | "booking";
-
-function UseCaseExplorer() {
-  const [active, setActive] = useState<UseCaseKey>("review");
-  const cases = {
-    review: { label: "GOOGLE REVIEW", title: "Lebih mudah meminta ulasan.", description: "Arahkan pelanggan langsung ke halaman review bisnismu setelah mereka menikmati layanan.", step: "Pelanggan tap kartu → halaman review terbuka → pelanggan menulis ulasan.", previewTitle: "Bagaimana pengalamanmu?", previewBody: "Bagikan pengalamanmu bersama kami.", action: "Beri ulasan", icon: Star },
-    menu: { label: "MENU DIGITAL", title: "Menu selalu mudah ditemukan.", description: "Letakkan kartu di meja atau kasir agar pelanggan bisa membuka menu digital dari ponsel mereka.", step: "Pelanggan scan QR atau tap kartu → menu digital terbuka.", previewTitle: "Explore our menu.", previewBody: "Lihat pilihan menu dan informasi terbaru.", action: "Lihat menu", icon: Coffee },
-    whatsapp: { label: "WHATSAPP", title: "Percakapan dimulai lebih cepat.", description: "Hubungkan kartu ke WhatsApp bisnis agar pelanggan bisa langsung bertanya atau menghubungi tim.", step: "Pelanggan tap kartu → WhatsApp bisnis terbuka.", previewTitle: "Ada yang bisa kami bantu?", previewBody: "Mulai percakapan dengan tim bisnis.", action: "Chat sekarang", icon: MessageCircle },
-    booking: { label: "BOOKING & RESERVASI", title: "Akses pemesanan tanpa mencari-cari.", description: "Arahkan pelanggan ke halaman reservasi atau formulir booking yang sudah digunakan bisnismu.", step: "Pelanggan tap kartu → halaman booking terbuka.", previewTitle: "Make a reservation.", previewBody: "Pilih jadwal dan kirim permintaan reservasi.", action: "Buat reservasi", icon: CalendarDays }
-  };
-  const item = cases[active];
-  const PreviewIcon = item.icon;
-
-  return (
-    <section className="dt-usecase-section" id="use-case">
-      <div className="dt-usecase-heading">
-        <div><span className="dt-usecase-kicker">POSSIBILITIES</span><h2>Satu kartu.<br/><em>Banyak kemungkinan.</em></h2></div>
-        <p>Gunakan kartu NFC untuk mengarahkan pelanggan ke tautan yang paling dibutuhkan bisnismu. Pilih contoh penggunaan di bawah ini.</p>
-      </div>
-      <div className="dt-usecase-layout">
-        <div className="dt-usecase-options" role="tablist" aria-label="Contoh penggunaan kartu NFC">
-          {(Object.keys(cases) as UseCaseKey[]).map((key) => {
-            const option = cases[key];
-            const Icon = option.icon;
-            return <button key={key} type="button" role="tab" id={"dt-usecase-tab-" + key} aria-selected={active === key} aria-controls="dt-usecase-panel" className={"dt-usecase-option" + (active === key ? " is-active" : "")} onClick={() => setActive(key)}>
-              <span className="dt-usecase-option-icon"><Icon size={18}/></span><span><small>{option.label}</small><strong>{option.title}</strong></span><ArrowUpRight size={16}/>
-            </button>;
-          })}
-        </div>
-        <div className="dt-usecase-preview" id="dt-usecase-panel" role="tabpanel" aria-labelledby={"dt-usecase-tab-" + active}>
-          <div className="dt-usecase-preview-top"><span><i/> LIVE USE-CASE PREVIEW</span><span>EXAMPLE {String((Object.keys(cases) as UseCaseKey[]).indexOf(active) + 1).padStart(2, "0")} / 04</span></div>
-          <div className="dt-usecase-preview-content">
-            <div className="dt-usecase-phone"><div className="dt-usecase-phone-top"><span>9:41</span><span>●●● ▰</span></div><div className="dt-usecase-phone-screen">
-              <span className="dt-usecase-preview-icon"><PreviewIcon size={22}/></span><small>DITAPAJA · DESTINATION PREVIEW</small><strong>{item.previewTitle}</strong><p>{item.previewBody}</p><span className="dt-usecase-preview-button">{item.action}<ArrowUpRight size={13}/></span><span className="dt-usecase-preview-url">Contoh tampilan tujuan</span>
-            </div><span className="dt-usecase-phone-home"/></div>
-            <div className="dt-usecase-explainer"><span className="dt-usecase-label">CUSTOMER JOURNEY</span><h3>{item.title}</h3><p>{item.description}</p><div className="dt-usecase-flow"><Nfc size={16}/><span>{item.step}</span></div><a href="/koleksi" className="dt-usecase-cta">Pilih kartu NFC <ArrowUpRight size={16}/></a></div>
-          </div>
-          <p className="dt-usecase-disclaimer">Ilustrasi alur penggunaan. Tujuan akhir mengikuti tautan yang diatur pemilik kartu.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
 function HomeMotionController() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".dt-home-rebuild");
@@ -227,133 +182,104 @@ function HomeMotionController() {
   return null;
 }
 
-function HeroCardSpotlight() {
-  const [flipped, setFlipped] = useState(false);
-  const [mode, setMode] = useState<"ready" | "nfc" | "qr">("ready");
-  const [dashboardOpen, setDashboardOpen] = useState(false);
-  const [mapOpen, setMapOpen] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+function HeroExperience() {
+  const [state, setState] = useState<"ready" | "connected" | "scanned">("ready");
   const [tapCount, setTapCount] = useState(0);
-  const [clock, setClock] = useState("--:--:--");
-  const [dragging, setDragging] = useState(false);
-  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
-  const dragOrigin = useRef({ x: 0, y: 0 });
-  const moved = useRef(false);
+  const [clock, setClock] = useState("--:--");
+  const [dashboardOpen, setDashboardOpen] = useState(false);
 
   useEffect(() => {
-    const updateClock = () => setClock(new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    const update = () => setClock(new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false
     }).format(new Date()));
-    updateClock();
-    const timer = window.setInterval(updateClock, 1000);
+    update();
+    const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
   }, []);
 
-  const moveCard = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (dragging) {
-      const dx = event.clientX - dragOrigin.current.x;
-      const dy = event.clientY - dragOrigin.current.y;
-      if (Math.abs(dx) + Math.abs(dy) > 5) moved.current = true;
-      setDragOffset({ x: dx, y: dy });
-      return;
-    }
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - .5;
-    const py = (event.clientY - rect.top) / rect.height - .5;
-    setTilt({ x: py * -12, y: px * 15 });
-  };
-  const startDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    moved.current = false;
-    dragOrigin.current = { x: event.clientX, y: event.clientY };
-    setDragging(true);
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-  const finishDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!dragging) return;
-    const target = document.querySelector(".dt-spotlight-map-preview");
-    const rect = target?.getBoundingClientRect();
-    const dropped = !!rect && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    setDragging(false);
-    setDragOffset({ x: 0, y: 0 });
-    setTilt({ x: 0, y: 0 });
-    if (dropped) {
-      setMapOpen(true);
-      setMode("nfc");
-      setTapCount((value) => value + 1);
-      setFlipped(false);
-    }
-  };
-  const runNfc = () => {
-    setMode("nfc");
-    setFlipped(false);
-    setTapCount((value) => value + 1);
-    setMapOpen(true);
-  };
-  const runQr = () => {
-    setMode("qr");
-    setFlipped(true);
-    setMapOpen(true);
+  const connectNfc = () => {
+    setState("connected");
+    setTapCount((count) => count + 1);
   };
 
+  const scanQr = () => setState("scanned");
+
   return (
-    <div className={"dt-product-spotlight" + (mode !== "ready" ? " is-active" : "")}>
-      <div className="dt-spotlight-topline"><span><i/> TRY THE EXPERIENCE</span></div>
-      <div className="dt-spotlight-scene">
-        <div className="dt-spotlight-orbit dt-spotlight-orbit-a"/>
-        <div className="dt-spotlight-orbit dt-spotlight-orbit-b"/>
-        <div className="dt-spotlight-glow"/>
-        <button
-          type="button"
-          className={"dt-spotlight-card" + (flipped ? " is-flipped" : "") + (dragging ? " is-dragging" : "")}
-          onClick={() => { if (!moved.current) { setFlipped((value) => !value); setMode("ready"); } }}
-          onPointerDown={startDrag}
-          onPointerMove={moveCard}
-          onPointerUp={finishDrag}
-          onPointerCancel={() => { setDragging(false); setDragOffset({ x: 0, y: 0 }); }}
-          onLostPointerCapture={() => { setDragging(false); setDragOffset({ x: 0, y: 0 }); }}
-          onPointerLeave={() => { if (!dragging) setTilt({ x: 0, y: 0 }); }}
-          style={{ "--spotlight-tilt-x": tilt.x + "deg", "--spotlight-tilt-y": tilt.y + "deg", "--spotlight-drag-x": dragOffset.x + "px", "--spotlight-drag-y": dragOffset.y + "px" } as CSSProperties}
-          aria-label={flipped ? "Balik kartu ke sisi depan atau seret ke pratinjau peta" : "Balik kartu atau seret ke pratinjau peta"}
-          aria-pressed={flipped}
-        >
-          <span className="dt-spotlight-face dt-spotlight-front">
-            <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>REVIEW CARD</small></span>
-            <span className="dt-spotlight-title">MAKE IT<br/><em>easier.</em></span>
-            <span className="dt-spotlight-card-foot"><span>DESIGNED FOR YOUR BUSINESS</span><Nfc size={20}/></span>
-          </span>
-          <span className="dt-spotlight-face dt-spotlight-back">
-            <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>SCAN TO OPEN</small></span>
-            <span className="dt-spotlight-qr"><QrCode size={82}/></span>
-            <span className="dt-spotlight-back-title">TAP OR<br/><em>SCAN.</em></span>
-            <span className="dt-spotlight-card-foot"><span>YOUR DESTINATION</span><ArrowUpRight size={18}/></span>
-          </span>
-        </button>
-        <div className="dt-spotlight-float dt-spotlight-float-top"><span className="dt-spotlight-float-icon"><Wifi size={15}/></span><span><b>{mode === "nfc" ? "Connected" : mode === "qr" ? "QR detected" : "Ready when you are"}</b><small>{mode === "ready" ? "Drag the card to the phone" : mode === "nfc" ? "Destination preview opened" : "QR scan simulated"}</small></span><i/></div>
-        <div className="dt-spotlight-float dt-spotlight-float-bottom"><span className="dt-spotlight-float-icon"><MapPin size={15}/></span><span><b>Destination preview</b><small>Interactive map card</small></span></div>
-        <div className="dt-spotlight-map-preview" id="dt-spotlight-map-preview" aria-live="polite">
-          <div className="dt-spotlight-map-preview-head"><span><MapPin size={12}/> GOOGLE MAPS PREVIEW</span><time className="dt-spotlight-map-preview-clock">{clock}</time></div>
-          <div className="dt-spotlight-map-art" aria-label="Ilustrasi peta lokasi"><span className="dt-spotlight-map-pin"><MapPin size={17}/></span></div>
-          <a href="https://maps.app.goo.gl/kQR7hMfPdd7EKAh6" target="_blank" rel="noopener noreferrer">Buka lokasi tujuan <ArrowUpRight size={13}/></a>
+    <section className="dt-orbit-hero" aria-labelledby="dt-orbit-title">
+      <div className="dt-orbit-hero-noise" aria-hidden="true"/>
+      <div className="dt-orbit-hero-grid">
+        <div className="dt-orbit-copy">
+          <span className="dt-orbit-eyebrow"><i/> NFC REVIEW CARD <b/> DASHBOARD GRATIS</span>
+          <h1 id="dt-orbit-title">Make your<br/><em>first impression</em><br/>effortless.</h1>
+          <p>Satu kartu untuk menghubungkan pelanggan ke halaman review bisnismu. Cukup tap atau scan — tanpa aplikasi tambahan.</p>
+          <div className="dt-orbit-actions">
+            <a href="#koleksi" className="dt-orbit-primary">Pilih kartu <ArrowUpRight size={17}/></a>
+            <a href="#cara-kerja" className="dt-orbit-secondary">Lihat cara kerja <span>↘</span></a>
+          </div>
+          <div className="dt-orbit-trust">
+            <span><Nfc size={15}/> NFC siap pakai</span>
+            <span><QrCode size={15}/> QR alternatif</span>
+            <span><Check size={15}/> Dashboard gratis</span>
+          </div>
+          <div className="dt-orbit-index"><span>DITAPAJA®</span><span>MADE FOR EVERYDAY BUSINESS</span></div>
         </div>
-        <span className="dt-spotlight-drop-hint"><Smartphone size={13}/> SERET KARTU KE AREA PONSEL</span>
-      </div>
-      <div className="dt-spotlight-bottom">
-        <span role="status">{mode === "nfc" ? "Terhubung — pratinjau tujuan terbuka." : mode === "qr" ? "QR berhasil dipindai secara simulasi." : "Flip kartu atau seret ke area ponsel untuk mencoba."}</span>
-        <div>
-          <button type="button" className={"dt-spotlight-tap" + (mode === "nfc" ? " is-active" : "")} onClick={runNfc}><Nfc size={14}/> Simulasikan tap</button>
-          <button type="button" className={"dt-spotlight-flip" + (mode === "qr" ? " is-active" : "")} onClick={runQr}><QrCode size={13}/> Scan QR</button>
-          <button type="button" className="dt-spotlight-flip" onClick={() => setDashboardOpen((value) => !value)} aria-expanded={dashboardOpen}><BarChart3 size={13}/> Dashboard</button>
+
+        <div className="dt-orbit-stage">
+          <div className="dt-orbit-stage-aura" aria-hidden="true"/>
+          <div className="dt-orbit-ring dt-orbit-ring-one" aria-hidden="true"/>
+          <div className="dt-orbit-ring dt-orbit-ring-two" aria-hidden="true"/>
+          <div className="dt-orbit-stage-label"><span>LIVE PRODUCT DEMO</span><span><i/> INTERACTIVE</span></div>
+
+          <div className={"dt-orbit-phone" + (state !== "ready" ? " is-open" : "")}>
+            <div className="dt-orbit-phone-island"/>
+            <div className="dt-orbit-phone-status"><span>{clock}</span><span>●●● ▰</span></div>
+            <div className="dt-orbit-phone-screen">
+              <div className="dt-orbit-phone-brand"><BrandMark/><span>DITAPAJA</span><small>REVIEW EXPERIENCE</small></div>
+              {state === "ready" ? (
+                <div className="dt-orbit-phone-welcome">
+                  <span className="dt-orbit-google-mark">G</span>
+                  <small>GOOGLE REVIEW</small>
+                  <strong>How was your<br/><em>experience?</em></strong>
+                  <div className="dt-orbit-stars">★★★★★</div>
+                  <p>Your feedback means a lot to us.</p>
+                  <span className="dt-orbit-phone-button">Write a review <ArrowUpRight size={13}/></span>
+                </div>
+              ) : (
+                <div className="dt-orbit-phone-success" role="status">
+                  <span><Check size={25}/></span>
+                  <small>{state === "connected" ? "NFC CONNECTION" : "QR SCAN"}</small>
+                  <strong>Thank you for<br/><em>being here.</em></strong>
+                  <p>Terima kasih telah berkontribusi untuk bisnis ini.</p>
+                  <div className="dt-orbit-phone-rating">★★★★★</div>
+                </div>
+              )}
+            </div>
+            <div className="dt-orbit-phone-home"/>
+          </div>
+
+          <button type="button" className={"dt-orbit-card" + (state !== "ready" ? " is-tapped" : "")} onClick={connectNfc} aria-label="Simulasikan tap kartu NFC">
+            <span className="dt-orbit-card-top"><BrandMark/><span>DITAPAJA<small>REVIEW CARD</small></span><Nfc size={19}/></span>
+            <span className="dt-orbit-card-message">A better<br/><em>way to connect.</em></span>
+            <span className="dt-orbit-card-bottom"><span>NFC ENABLED</span><span>01 / DT</span></span>
+            <span className="dt-orbit-card-tap"><Wifi size={13}/> TAP TO TRY</span>
+          </button>
+
+          <div className="dt-orbit-live-chip"><span><i/>{state === "ready" ? "READY TO CONNECT" : state === "connected" ? "NFC CONNECTED" : "QR SCANNED"}</span><small>{state === "ready" ? "Your phone is waiting" : "Destination opened successfully"}</small></div>
+          <div className="dt-orbit-map-chip"><MapPin size={14}/><span><b>Google Maps</b><small>Destination preview</small></span><span className="dt-orbit-map-time">{clock}</span></div>
+          <div className="dt-orbit-demo-controls">
+            <button type="button" onClick={connectNfc} className={state === "connected" ? "is-active" : ""}><Nfc size={14}/> Try NFC</button>
+            <button type="button" onClick={scanQr} className={state === "scanned" ? "is-active" : ""}><QrCode size={14}/> Scan QR</button>
+            <button type="button" onClick={() => setDashboardOpen((open) => !open)} aria-expanded={dashboardOpen}><BarChart3 size={14}/> Dashboard</button>
+          </div>
+          {dashboardOpen && <div className="dt-orbit-dashboard">
+            <div><span>DITAPAJA WORKSPACE</span><button type="button" onClick={() => setDashboardOpen(false)} aria-label="Tutup preview">×</button></div>
+            <strong>Aktivitas kartu</strong>
+            <section><span><small>SIMULASI TAP</small><b>{tapCount}</b></span><span><small>STATUS</small><b>{state === "ready" ? "Standby" : "Terhubung"}</b></span></section>
+            <small>Data demo · bukan data akun asli</small>
+          </div>}
         </div>
       </div>
-      {dashboardOpen && <div className="dt-spotlight-dashboard">
-        <div><span>DITAPAJA WORKSPACE</span><button type="button" onClick={() => setDashboardOpen(false)} aria-label="Tutup preview dashboard">×</button></div>
-        <strong>Aktivitas kartu</strong>
-        <section><span><small>SIMULASI TAP</small><b>{tapCount}</b></span><span><small>METODE</small><b>{mode === "ready" ? "Menunggu" : mode === "nfc" ? "NFC" : "QR"}</b></span></section>
-        <small>Pratinjau interaktif · bukan data akun asli</small>
-      </div>}
-    </div>
+    </section>
   );
 }
 
@@ -363,24 +289,7 @@ export default function Home() {
     <HomeMotionController/>
     <SiteHeader/>
 
-    <section className="ed-hero dt-clean-hero dt-product-hero">
-      <div className="dt-clean-hero-grid dt-product-hero-grid">
-        <div className="ed-hero-copy dt-clean-hero-copy dt-product-hero-copy">
-          <span className="home-kicker"><i/> NFC REVIEW CARD · DASHBOARD GRATIS</span>
-          <h1>Make every<br/><em>tap count.</em></h1>
-          <p className="ed-hero-lead">Beri pelanggan cara yang lebih praktis untuk membuka halaman review bisnismu. Satu kartu NFC, satu scan QR, tanpa aplikasi tambahan.</p>
-          <div className="ed-hero-actions">
-            <a href="#koleksi" className="ed-button">Temukan kartu <ArrowUpRight size={17}/></a>
-            <a href="#cara-kerja" className="ed-text-link">Cara kerjanya <ArrowDownRight size={16}/></a>
-          </div>
-          <div className="dt-product-hero-proof">
-            <span><Nfc size={16}/> Tap dengan NFC</span><span><QrCode size={16}/> Scan dengan QR</span><span><Check size={16}/> Dashboard gratis</span>
-          </div>
-          <div className="dt-product-hero-note"><span>MADE FOR EVERYDAY BUSINESS</span><span>DITAPAJA®</span></div>
-        </div>
-        <div className="dt-product-hero-visual"><HeroCardSpotlight/></div>
-      </div>
-    </section>
+    <HeroExperience/>
 
     <section className="nx-collection ed-collection" id="koleksi">
       <div className="ed-section-heading">
@@ -391,8 +300,6 @@ export default function Home() {
     </section>
 
     <HowItWorks/>
-
-    <UseCaseExplorer/>
 
     <section className="home-dashboard-story dt-behind" id="behind-the-card">
       <div className="dt-behind-copy">
