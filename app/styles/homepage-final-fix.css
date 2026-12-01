@@ -2304,3 +2304,99 @@
 }
 @media(max-width:380px){.dt-home-rebuild #iphone-x.device-iphone-x{width:150px}}
 @media(prefers-reduced-motion:reduce){.dt-home-rebuild #iphone-x.device-iphone-x{transition:none}}
+
+
+/* FINAL DEVICE POLISH — remove legacy shell layers and refine the iPhone X notch */
+.dt-home-rebuild .dt-motion-stage-v2 #iphone-x.device-iphone-x.dt-motion-phone-v2{
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+.dt-home-rebuild .dt-motion-stage-v2 #iphone-x.device-iphone-x.dt-motion-phone-v2:before,
+.dt-home-rebuild .dt-motion-stage-v2 #iphone-x.device-iphone-x.dt-motion-phone-v2:after{display:none!important;content:none!important}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-frame{
+  border-radius:39px;
+  padding:4px;
+  background:linear-gradient(108deg,#dce4e1 0%,#879491 1.2%,#263238 3.5%,#080e13 6%,#050a0e 50%,#182328 96%,#c5d0cc 99%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 1px 0 2px rgba(255,255,255,.16),inset -2px 0 3px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.78),0 22px 46px rgba(0,0,0,.34);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-content{
+  border-radius:34px;
+  background:#080d12;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{
+  flex-basis:32px;
+  min-height:32px;
+  padding:5px 13px 6px;
+  background:#080d12;
+  letter-spacing:.015em;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header{
+  top:0;
+  width:139px;
+  height:27px;
+  border:0;
+  border-radius:0 0 16px 16px;
+  background:#080d12;
+  box-shadow:none;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header:before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:34px;
+  width:39px;
+  height:4px;
+  border-radius:99px;
+  background:linear-gradient(#020508,#1a242b);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.035);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{
+  top:9px;
+  left:calc(50% + 29px);
+  width:9px;
+  height:9px;
+  border-color:#1b2932;
+  background:radial-gradient(circle at 35% 32%,#45627a 0 12%,#142536 34%,#03070b 72%);
+  box-shadow:0 0 0 2px #080d12,0 0 2px rgba(77,139,180,.4);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-screen{
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-home{
+  bottom:8px;
+  width:72px;
+  height:4px;
+  background:#17212a;
+  box-shadow:0 1px 1px rgba(255,255,255,.22),0 0 0 1px rgba(0,0,0,.08);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-btns,
+.dt-home-rebuild #iphone-x.device-iphone-x .device-power{
+  width:2px;
+  border:0;
+  background:linear-gradient(90deg,#455255,#d0d9d5 55%,#536164);
+  box-shadow:0 0 1px rgba(0,0,0,.8);
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-btns{left:-3px}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-power{right:-3px}
+@media(max-width:650px){
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-frame{padding:3px;border-radius:29px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-content{border-radius:25px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{flex-basis:27px;min-height:27px;padding:3px 9px 5px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header{width:113px;height:22px;border-radius:0 0 13px 13px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header:before{top:8px;left:27px;width:32px;height:3px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{top:7px;left:calc(50% + 24px);width:8px;height:8px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-home{bottom:6px;width:57px;height:3px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-btns{left:-3px}
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-power{right:-3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-screen{scroll-behavior:auto}
+}
