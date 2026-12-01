@@ -874,3 +874,128 @@
   .dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-summary>strong { font-size:24px; }
   .dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-quote p { font-size:7px; }
 }
+
+/* FINAL VISUAL PASS — interaction feedback, depth, and review-state clarity */
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-v2 {
+  box-shadow:0 34px 70px rgba(0,0,0,.42),0 0 0 1px rgba(210,244,255,.16),inset 0 1px 0 rgba(255,255,255,.38);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen {
+  background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.06);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen {
+  animation:dt-review-screen-in .24s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes dt-review-screen-in {
+  from { opacity:.72; transform:translateY(5px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.16) 48%,transparent 72%);
+  transform:translateX(-110%); animation:dt-photo-sheen 6s ease-in-out infinite;
+}
+@keyframes dt-photo-sheen {
+  0%,62% { transform:translateX(-110%); }
+  82%,100% { transform:translateX(110%); }
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-heading>button {
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-heading>button[aria-pressed="true"] {
+  color:#d93025; border-color:#fce8e6; background:#fef7f6;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-heading>button:active,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button:active,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-heading>button:active {
+  transform:scale(.96);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button {
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button:hover {
+  border-color:#a8c7fa; background:#eef5ff; box-shadow:0 2px 7px rgba(26,115,232,.09);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-card {
+  box-shadow:0 1px 2px rgba(60,64,67,.08),0 5px 16px rgba(60,64,67,.035);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-rating-bars i>b {
+  transition:width .5s cubic-bezier(.2,.7,.2,1);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen {
+  padding:0 15px 12px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-header {
+  position:sticky; top:0; z-index:2; background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px); border-bottom:1px solid #f1f3f4;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen h3 {
+  margin:20px 0 10px; color:#202124; font-size:17px; font-weight:500; letter-spacing:-.35px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars {
+  display:flex; align-items:center; gap:5px; margin:0 0 8px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars button {
+  display:grid; place-items:center; flex:1; min-width:0; min-height:42px;
+  border:1px solid #e8eaed; background:#fff; color:#bdc1c6; font-size:24px;
+  transition:color .16s ease,background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars button[aria-pressed="true"] {
+  border-color:#fce8b2; background:#fff8e1; color:#f9ab00;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-stars button:active { transform:scale(.93); }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-divider {
+  height:1px; margin:12px 0 14px; background:#f1f3f4;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen textarea {
+  min-height:112px; resize:none; font:400 11px/1.55 Arial,Helvetica,sans-serif;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-tools {
+  margin:7px 0 14px; min-height:16px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-post-button {
+  width:100%; border:0; border-radius:22px; background:#1a73e8; color:#fff;
+  font-size:11px; font-weight:600; letter-spacing:.01em;
+  box-shadow:0 2px 5px rgba(26,115,232,.2);
+  transition:filter .18s ease,transform .18s ease,opacity .18s ease;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-post-button:disabled {
+  background:#e8eaed; color:#9aa0a6; box-shadow:none; opacity:1;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-post-button:not(:disabled):active { transform:scale(.985); }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-disclaimer {
+  display:block; margin:10px 4px 0; color:#80868b; font-size:7px; line-height:1.45; text-align:center;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-posted {
+  display:flex; align-items:center; flex-direction:column; justify-content:center;
+  min-height:245px; padding:24px 16px; text-align:center;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-posted>span {
+  display:grid; place-items:center; width:48px; height:48px; margin-bottom:14px;
+  border-radius:50%; background:#e6f4ea; color:#188038; font-size:25px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-posted>b { color:#202124; font-size:17px; font-weight:500; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-posted>p {
+  max-width:220px; margin:8px auto 18px; color:#5f6368; font-size:10px; line-height:1.55;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-posted>button {
+  min-width:116px; min-height:36px; border:0; border-radius:20px;
+  background:#1a73e8; color:#fff; font-size:10px; font-weight:600;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-bottom-note {
+  margin-top:auto; padding-top:8px; border-top:1px solid #f8f9fa;
+}
+@media(max-width:650px) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen { padding-inline:12px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-posted { min-height:230px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo::after {
+    animation:none!important;
+  }
+}
