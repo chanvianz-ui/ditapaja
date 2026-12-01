@@ -1222,3 +1222,386 @@
 @media(prefers-reduced-motion:reduce) {
   .dt-home-rebuild .dt-motion-stage-v2 .dt-google-map-controls button { transition:none; }
 }
+
+
+/* GOOGLE BUSINESS PROFILE — realistic listing panel, illustrative map */
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen {
+  display:flex;
+  min-height:100%;
+  flex-direction:column;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:#fff;
+  color:#202124;
+  font-family:Arial,Helvetica,sans-serif;
+  scrollbar-width:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen::-webkit-scrollbar { display:none; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-topbar {
+  position:sticky;
+  top:0;
+  z-index:5;
+  flex:0 0 38px;
+  background:#fff;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-search {
+  position:sticky;
+  top:38px;
+  z-index:4;
+  flex:0 0 34px;
+  height:34px;
+  margin:6px 10px 8px;
+  border:0;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 1px 5px rgba(60,64,67,.28);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-dummy-map {
+  position:relative;
+  flex:0 0 132px;
+  height:132px;
+  min-height:132px;
+  overflow:hidden;
+  isolation:isolate;
+  background-color:#e9e7df;
+  background-image:
+    linear-gradient(27deg,transparent 0 46%,rgba(255,255,255,.94) 46.5% 49%,#d7d3c9 49.4% 50%,rgba(255,255,255,.94) 50.4% 53%,transparent 53.5%),
+    linear-gradient(112deg,transparent 0 32%,rgba(255,255,255,.95) 32.5% 35%,#d7d3c9 35.4% 36%,rgba(255,255,255,.95) 36.4% 39%,transparent 39.5%),
+    linear-gradient(164deg,transparent 0 62%,rgba(255,255,255,.95) 62.5% 65%,#d7d3c9 65.4% 66%,rgba(255,255,255,.95) 66.4% 69%,transparent 69.5%),
+    repeating-linear-gradient(0deg,transparent 0 24px,rgba(255,255,255,.38) 25px 27px),
+    repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.35) 32px 34px);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-dummy-map::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-18px;
+  top:-42px;
+  width:105px;
+  height:220px;
+  transform:rotate(23deg);
+  background:#cfe3d1;
+  border:1px solid #b9d2bd;
+  border-radius:38% 24% 44% 20%;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-dummy-map::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-38px;
+  top:22px;
+  width:115px;
+  height:170px;
+  transform:rotate(36deg);
+  background:#d7e7e8;
+  border-left:2px solid rgba(255,255,255,.9);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-map-park {
+  position:absolute;
+  left:10px;
+  top:20px;
+  color:#6c9871;
+  font-size:6px;
+  line-height:1.35;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-map-label {
+  position:absolute;
+  color:#77756e;
+  font-size:6px;
+  text-shadow:0 1px 1px #fff;
+  white-space:nowrap;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .map-label-one { left:38%; top:24%; transform:rotate(25deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .map-label-two { left:58%; top:70%; transform:rotate(-17deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .map-label-three { right:4%; top:24%; transform:rotate(55deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .map-label-four { left:14%; bottom:10%; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-map-road {
+  position:absolute;
+  display:block;
+  height:4px;
+  border:1px solid #d8d4ca;
+  border-width:1px 0;
+  background:#fff;
+  border-radius:99px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .road-one { width:160%; left:-20%; top:46%; transform:rotate(-17deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .road-two { width:120%; left:-10%; top:18%; transform:rotate(29deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .road-three { width:110%; left:6%; top:82%; transform:rotate(11deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .road-four { width:100%; left:34%; top:4%; transform:rotate(72deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .road-five { width:90%; left:-18%; top:65%; transform:rotate(62deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-map-pin {
+  position:absolute;
+  left:55%;
+  top:42%;
+  display:grid;
+  width:22px;
+  height:22px;
+  place-items:center;
+  border:2px solid #fff;
+  border-radius:50% 50% 50% 3px;
+  transform:rotate(-45deg);
+  background:#1a73e8;
+  color:#fff;
+  box-shadow:0 2px 5px rgba(32,33,36,.32);
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-map-pin b { font-size:9px; transform:rotate(45deg); }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-map-controls { z-index:2; bottom:23px; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-map-attribution { z-index:2; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place {
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  padding:0;
+  border:0;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-photo-strip {
+  display:grid;
+  height:92px;
+  grid-template-columns:1.65fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:2px;
+  overflow:hidden;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo {
+  position:relative;
+  display:block;
+  min-width:0;
+  height:auto;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+  border-radius:0;
+  background-size:cover;
+  background-position:center;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo.photo-main {
+  grid-row:1 / span 2;
+  background-image:linear-gradient(0deg,rgba(24,31,29,.58),transparent 65%),url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&auto=format&fit=crop&q=80");
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo.photo-side-one {
+  background-image:url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&auto=format&fit=crop&q=80");
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo.photo-side-two {
+  background-image:url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400&auto=format&fit=crop&q=80");
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo.photo-main span {
+  position:absolute;
+  left:9px;
+  bottom:8px;
+  color:#fff;
+  font-size:7px;
+  font-weight:700;
+  letter-spacing:.13em;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-place-heading {
+  margin:11px 13px 0;
+  align-items:flex-start;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-place-heading h3 {
+  margin:0 0 4px;
+  color:#202124;
+  font-size:17px;
+  line-height:1.2;
+  font-weight:500;
+  letter-spacing:-.3px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-place-heading p {
+  color:#5f6368;
+  font-size:8px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-place-heading>button {
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  border:0;
+  background:transparent;
+  color:#5f6368;
+  font-size:20px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-rating-line {
+  margin:7px 13px 0;
+  gap:5px;
+  font-size:8px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-rating-line>b { font-size:10px; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-rating-line>span { font-size:9px; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-open-row {
+  margin:5px 13px 0;
+  gap:5px;
+  font-size:8px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills {
+  display:flex;
+  gap:7px;
+  padding:12px 12px 10px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills::-webkit-scrollbar { display:none; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills a,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills button {
+  display:flex;
+  min-width:58px;
+  height:47px;
+  flex:1 0 auto;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  border:1px solid #d2e3fc;
+  border-radius:9px;
+  background:#f1f6fe;
+  color:#1a73e8;
+  font-size:7px;
+  font-weight:500;
+  text-decoration:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills span {
+  font-size:15px;
+  line-height:1;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills button:active,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills a:active { transform:scale(.97); }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs {
+  display:flex;
+  flex:0 0 37px;
+  min-height:37px;
+  justify-content:space-around;
+  border-bottom:1px solid #dadce0;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs button {
+  min-height:37px;
+  color:#5f6368;
+  font-size:9px;
+  font-weight:500;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs button.active {
+  color:#1a73e8;
+  border-bottom:2px solid #1a73e8;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list {
+  display:grid;
+  gap:0;
+  padding:3px 12px 0;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list>div {
+  display:flex;
+  min-height:48px;
+  align-items:center;
+  gap:11px;
+  border-bottom:1px solid #f1f3f4;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list .info-icon {
+  display:grid;
+  width:22px;
+  flex:0 0 22px;
+  place-items:center;
+  color:#5f6368;
+  font-size:16px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list>div>span:nth-child(2) {
+  display:flex;
+  min-width:0;
+  flex:1;
+  flex-direction:column;
+  gap:3px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list b {
+  color:#3c4043;
+  font-size:8px;
+  font-weight:500;
+  overflow-wrap:anywhere;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list b em {
+  color:#188038;
+  font-style:normal;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list small {
+  color:#80868b;
+  font-size:7px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list button {
+  width:25px;
+  height:25px;
+  flex:0 0 25px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#1a73e8;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-popular-times {
+  margin:10px 12px 0;
+  padding:10px;
+  border:1px solid #dadce0;
+  border-radius:10px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-popular-times>div:first-child {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-popular-times>div:first-child b {
+  font-size:10px;
+  font-weight:500;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-popular-times>div:first-child small {
+  color:#80868b;
+  font-size:6px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-popular-chart {
+  display:flex;
+  height:46px;
+  align-items:flex-end;
+  justify-content:space-around;
+  gap:3px;
+  margin-top:9px;
+  border-bottom:1px solid #dadce0;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-popular-chart i {
+  width:6%;
+  min-height:3px;
+  border-radius:3px 3px 0 0;
+  background:#c6dafc;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-popular-chart i.current { background:#1a73e8; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-popular-labels {
+  display:flex;
+  justify-content:space-between;
+  padding-top:5px;
+  color:#80868b;
+  font-size:6px;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-card {
+  margin:10px 12px;
+  border:1px solid #dadce0;
+  border-radius:10px;
+  box-shadow:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-bottom-note {
+  padding:8px 0 10px;
+  color:#80868b;
+  font-size:6px;
+  text-align:center;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills button:focus-visible,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills a:focus-visible,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-info-list button:focus-visible {
+  outline:2px solid #1a73e8;
+  outline-offset:2px;
+}
+@media(max-width:650px) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-dummy-map { flex-basis:120px; height:120px; min-height:120px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-photo-strip { height:82px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills { gap:6px; padding:10px 10px 9px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills a,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills button { min-width:54px; height:43px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-place-heading { margin-inline:11px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-rating-line,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-real-place .dt-google-open-row { margin-inline:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills a,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-action-pills button { transition:none; }
+}
