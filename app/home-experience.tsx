@@ -183,73 +183,56 @@ function HomeMotionController() {
 }
 
 function HeroExperience() {
-  const [connected, setConnected] = useState(false);
-
+  const [business, setBusiness] = useState<"cafe" | "salon" | "store">("cafe");
+  const [method, setMethod] = useState<"nfc" | "qr">("nfc");
+  const [opened, setOpened] = useState(false);
+  const profiles = {
+    cafe: { name: "KOPI SENJA", prompt: "How was your coffee?", detail: "Your coffee experience matters.", action: "Write a Google review", initial: "K" },
+    salon: { name: "STUDIO RONA", prompt: "How was your visit?", detail: "Tell us about your experience.", action: "Share your experience", initial: "S" },
+    store: { name: "RUANG PILIH", prompt: "How was your purchase?", detail: "Your feedback helps us grow.", action: "Review your purchase", initial: "R" }
+  } as const;
+  const profile = profiles[business];
   return (
-    <section className="dt-real-hero" aria-labelledby="dt-real-title">
-      <div className="dt-real-hero-photo" aria-hidden="true" />
-      <div className="dt-real-hero-shade" aria-hidden="true" />
-      <div className="dt-real-hero-inner">
-        <div className="dt-real-copy">
+    <section className="dt-real-hero dt-live-hero" aria-labelledby="dt-real-title">
+      <div className="dt-real-hero-photo" aria-hidden="true" /><div className="dt-real-hero-shade" aria-hidden="true" />
+      <div className="dt-live-hero-inner">
+        <div className="dt-live-copy">
           <span className="dt-real-eyebrow"><i /> NFC REVIEW CARD <b /> DASHBOARD GRATIS</span>
-          <h1 id="dt-real-title">Make every<br/><em>review easier.</em></h1>
-          <p>Berikan pelanggan cara yang lebih praktis untuk membuka halaman review bisnismu. Cukup tap kartu atau scan QR — tanpa aplikasi tambahan.</p>
-          <div className="dt-real-actions">
-            <a href="#koleksi" className="dt-real-primary">Lihat koleksi <ArrowUpRight size={17}/></a>
-            <a href="#cara-kerja" className="dt-real-secondary">Cara kerja <span>↗</span></a>
-          </div>
-          <div className="dt-real-benefits">
-            <span><Nfc size={15}/> NFC siap pakai</span>
-            <span><QrCode size={15}/> QR Code</span>
-            <span><Check size={15}/> Dashboard gratis</span>
-          </div>
+          <h1 id="dt-real-title">A better way<br/>to get <em>noticed.</em></h1>
+          <p>Ubah momen setelah transaksi menjadi kesempatan untuk mendapat ulasan. Satu kartu, satu scan, pengalaman yang lebih mudah.</p>
+          <div className="dt-real-actions"><a href="#koleksi" className="dt-real-primary">Pilih kartu kamu <ArrowUpRight size={17}/></a><a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <span>↗</span></a></div>
+          <div className="dt-real-benefits"><span><Nfc size={15}/> NFC + QR</span><span><Check size={15}/> Tanpa aplikasi</span><span><Smartphone size={15}/> Dashboard gratis</span></div>
         </div>
-
-        <div className="dt-real-scene">
-          <div className="dt-real-scene-caption"><span>BUILT FOR EVERYDAY BUSINESS</span><span>01 — 03</span></div>
-          <div className="dt-real-photo-label"><span className="dt-real-photo-dot"/> A SIMPLE MOMENT. A BETTER EXPERIENCE.</div>
-          <button
-            type="button"
-            className={"dt-real-card" + (connected ? " is-connected" : "")}
-            onClick={() => setConnected((value) => !value)}
-            aria-pressed={connected}
-            aria-label={connected ? "Reset simulasi NFC" : "Coba tap kartu NFC"}
-          >
-            <span className="dt-real-card-brand"><BrandMark/><span>DiTapAja<small>REVIEW CARD</small></span><Nfc size={19}/></span>
-            <span className="dt-real-card-copy">Your feedback<br/><em>starts here.</em></span>
-            <span className="dt-real-card-footer"><span>JUST TAP</span><span> NFC · QR</span></span>
-            <span className="dt-real-card-hint">{connected ? "CONNECTED ✓" : "TAP TO TRY"}</span>
-          </button>
-
-          <div className={"dt-real-phone" + (connected ? " is-connected" : "")} aria-live="polite">
-            <div className="dt-real-phone-frame">
-              <div className="dt-real-phone-top"><span>9:41</span><span>●●● ▰</span></div>
-              <div className="dt-real-phone-screen">
-                <div className="dt-real-phone-brand"><BrandMark/><span>YOUR BUSINESS</span></div>
-                {connected ? (
-                  <div className="dt-real-phone-content dt-real-phone-thanks">
-                    <span className="dt-real-check"><Check size={21}/></span>
-                    <small>GOOGLE REVIEW</small>
-                    <strong>Thank you for<br/><em>your support.</em></strong>
-                    <p>Terima kasih telah meluangkan waktu untuk berbagi pengalaman.</p>
-                    <div className="dt-real-rating">★★★★★</div>
-                  </div>
-                ) : (
-                  <div className="dt-real-phone-content">
-                    <span className="dt-real-google">G</span>
-                    <small>GOOGLE REVIEW</small>
-                    <strong>How was your<br/><em>experience?</em></strong>
-                    <div className="dt-real-rating">★★★★★</div>
-                    <p>Your feedback means a lot to us.</p>
-                    <span className="dt-real-review-button">Write a review <ArrowUpRight size={12}/></span>
-                  </div>
-                )}
-              </div>
-              <div className="dt-real-phone-home"/>
-            </div>
-            <span className="dt-real-phone-note">{connected ? "NFC LINK OPENED" : "PHONE PREVIEW"}</span>
+        <div className="dt-live-demo" aria-label="Demo interaktif DiTapAja">
+          <div className="dt-live-demo-head"><div><span className="dt-live-kicker">TRY THE EXPERIENCE</span><strong>See how it works.</strong></div><span className="dt-live-demo-status"><i/> LIVE DEMO</span></div>
+          <div className="dt-live-controls">
+            <div className="dt-live-control-group"><span className="dt-live-control-label">01 — PILIH JENIS BISNIS</span><div className="dt-live-pills" role="group" aria-label="Pilih jenis bisnis">
+              <button type="button" className={business==="cafe"?"active":""} aria-pressed={business==="cafe"} onClick={()=>{setBusiness("cafe");setOpened(false);}}>Coffee shop</button>
+              <button type="button" className={business==="salon"?"active":""} aria-pressed={business==="salon"} onClick={()=>{setBusiness("salon");setOpened(false);}}>Salon</button>
+              <button type="button" className={business==="store"?"active":""} aria-pressed={business==="store"} onClick={()=>{setBusiness("store");setOpened(false);}}>Retail</button>
+            </div></div>
+            <div className="dt-live-control-group"><span className="dt-live-control-label">02 — PILIH CARA AKSES</span><div className="dt-live-methods" role="group" aria-label="Pilih metode akses">
+              <button type="button" className={method==="nfc"?"active":""} aria-pressed={method==="nfc"} onClick={()=>{setMethod("nfc");setOpened(false);}}><Nfc size={15}/> Tap NFC</button>
+              <button type="button" className={method==="qr"?"active":""} aria-pressed={method==="qr"} onClick={()=>{setMethod("qr");setOpened(false);}}><QrCode size={15}/> Scan QR</button>
+            </div></div>
           </div>
-          <div className="dt-real-scene-foot"><span>01 / TAP YOUR CARD</span><span>02 / OPEN THE REVIEW LINK</span></div>
+          <div className={"dt-live-stage"+(opened?" is-opened":"")}>
+            <div className="dt-live-product-side"><div className="dt-live-scene-tag">YOUR CUSTOMER TOUCHPOINT</div>
+              <div className="dt-live-card-object"><div className="dt-live-card-top"><BrandMark/><span>DiTapAja<small>REVIEW CARD</small></span><Nfc size={18}/></div>
+                <div className="dt-live-card-center"><small>{profile.name}</small><strong>THANK YOU<br/><em>FOR VISITING.</em></strong></div>
+                <div className="dt-live-card-bottom"><span>JUST {method==="nfc"?"TAP":"SCAN"}</span><span>{method==="nfc"?"NFC ENABLED":"QR READY"}</span></div>
+                {method==="qr"&&<div className="dt-live-qr" aria-label="Ilustrasi QR code"><i/><i/><i/><b/><b/><b/><em/></div>}
+              </div><span className="dt-live-card-caption">{method==="nfc"?"DEKATKAN SMARTPHONE KE KARTU":"ARAHKAN KAMERA KE QR CODE"}</span>
+            </div>
+            <div className="dt-live-connector" aria-hidden="true"><span>{method==="nfc"?<Nfc size={17}/>:<QrCode size={17}/>}</span><i/><i/><i/></div>
+            <div className="dt-live-phone-side"><div className="dt-live-phone"><div className="dt-live-phone-top"><span>9:41</span><span>●●● ▰</span></div>
+              <div className="dt-live-phone-screen"><div className="dt-live-phone-brand"><span>{profile.initial}</span><small>{profile.name}</small></div>
+                {opened?<div className="dt-live-phone-result"><span className="dt-live-success"><Check size={20}/></span><small>DESTINATION OPENED</small><strong>You're one step<br/><em>closer.</em></strong><p>{profile.detail}</p><span className="dt-live-stars">★★★★★</span><span className="dt-live-review-cta">{profile.action} <ArrowUpRight size={12}/></span></div>
+                :<div className="dt-live-phone-content"><span className="dt-live-google">G</span><small>GOOGLE REVIEW</small><strong>{profile.prompt}</strong><span className="dt-live-stars">★★★★★</span><p>{profile.detail}</p><span className="dt-live-review-cta">{profile.action} <ArrowUpRight size={12}/></span></div>}
+              </div><div className="dt-live-phone-home"/></div><span className="dt-live-phone-caption">CUSTOMER'S PHONE PREVIEW</span>
+            </div>
+          </div>
+          <div className="dt-live-demo-footer"><span>{opened?<><i className="done"/> DEMO COMPLETE — LINK OPENED</>:"03 — COBA SIMULASIKAN SENDIRI"}</span><button type="button" onClick={()=>setOpened(value=>!value)}>{opened?"Ulangi demo":method==="nfc"?"Simulasikan tap":"Simulasikan scan"} <ArrowUpRight size={15}/></button></div>
         </div>
       </div>
     </section>
