@@ -185,6 +185,8 @@ function HomeMotionController() {
 function HeroExperience() {
   const [connected, setConnected] = useState(false);
   const [dragX, setDragX] = useState(0);
+  const [phoneView, setPhoneView] = useState<"lock" | "review" | "photos" | "details" | "thanks">("lock");
+  const [rating, setRating] = useState(0);
   const dragStart = useRef<number | null>(null);
   const dragProgress = useRef(0);
 
@@ -192,21 +194,24 @@ function HeroExperience() {
     if (event.button !== 0) return;
     dragStart.current = event.clientX;
     dragProgress.current = 0;
-    setDragX(0);
     setConnected(false);
+    setPhoneView("lock");
+    setRating(0);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const moveCard = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (dragStart.current === null) return;
-    const distance = Math.max(0, Math.min(210, event.clientX - dragStart.current));
+    const distance = Math.max(0, Math.min(260, event.clientX - dragStart.current));
     dragProgress.current = distance;
     setDragX(distance);
   };
 
   const finishDrag = () => {
     if (dragStart.current === null) return;
-    setConnected(dragProgress.current > 72);
+    const didConnect = dragProgress.current > 64;
+    setConnected(didConnect);
+    if (didConnect) setPhoneView("review");
     dragStart.current = null;
     dragProgress.current = 0;
     setDragX(0);
@@ -218,8 +223,15 @@ function HeroExperience() {
     setDragX(0);
   };
 
+  const resetDemo = () => {
+    setConnected(false);
+    setPhoneView("lock");
+    setRating(0);
+    setDragX(0);
+  };
+
   return (
-    <section className="dt-real-hero dt-motion-hero" aria-labelledby="dt-real-title">
+    <section className="dt-real-hero dt-motion-hero dt-motion-hero-v2" aria-labelledby="dt-real-title">
       <div className="dt-real-hero-photo" aria-hidden="true" />
       <div className="dt-real-hero-shade" aria-hidden="true" />
       <div className="dt-motion-layout">
@@ -238,46 +250,72 @@ function HeroExperience() {
           </div>
         </div>
 
-        <div className={"dt-motion-stage" + (connected ? " is-connected" : "")} aria-label="Demo kartu NFC interaktif">
+        <div className={"dt-motion-stage dt-motion-stage-v2" + (connected ? " is-connected" : "")}>
           <div className="dt-motion-stage-top">
-            <span>DITAPAJA / NFC EXPERIENCE</span>
-            <span><i/> INTERACTIVE OBJECT</span>
+            <span>DITAPAJA / PRODUCT EXPERIENCE</span>
+            <span><i/> {connected ? "NFC CONNECTED" : "INTERACTIVE PREVIEW"}</span>
           </div>
-          <div className="dt-motion-floor" aria-hidden="true"/>
+          <div className="dt-motion-ambient dt-motion-ambient-one" aria-hidden="true"/>
+          <div className="dt-motion-ambient dt-motion-ambient-two" aria-hidden="true"/>
+          <div className="dt-motion-grid-floor" aria-hidden="true"/>
           <div className="dt-motion-phone-wrap">
-            <div className="dt-motion-phone">
+            <div className="dt-motion-phone-v2">
+              <div className="dt-motion-phone-frame-highlight"/>
               <div className="dt-motion-phone-island"/>
               <div className="dt-motion-phone-status"><span>9:41</span><span>●●● ▰</span></div>
               <div className="dt-motion-phone-screen">
-                {connected ? (
-                  <div className="dt-motion-review">
-                    <span className="dt-motion-google">G</span>
-                    <small>GOOGLE REVIEWS</small>
-                    <strong>How was<br/>your visit?</strong>
-                    <span className="dt-motion-stars">★★★★★</span>
-                    <p>Your feedback means a lot to us.</p>
-                    <span className="dt-motion-review-button">Write a review <ArrowUpRight size={13}/></span>
-                  </div>
-                ) : (
+                {phoneView === "lock" && (
                   <div className="dt-motion-lockscreen">
                     <span className="dt-motion-lock-time">9:41</span>
-                    <span className="dt-motion-lock-date">A MOMENT THAT MATTERS</span>
-                    <div className="dt-motion-notification"><span className="dt-motion-notification-mark">D.</span><span><b>DiTapAja</b><small>Ready when you are. Tap the card to continue.</small></span></div>
-                    <span className="dt-motion-phone-hint">YOUR DESTINATION<br/>WILL OPEN HERE</span>
+                    <span className="dt-motion-lock-date">TUESDAY, DECEMBER 1</span>
+                    <div className="dt-motion-lock-widget"><span className="dt-motion-widget-mark">D.</span><span><b>DiTapAja</b><small>Your next customer experience starts here.</small></span><ArrowUpRight size={13}/></div>
+                    <div className="dt-motion-lock-bottom"><span>YOUR BUSINESS<br/>IS ONE TAP AWAY</span><span className="dt-motion-lock-nfc"><Nfc size={18}/></span></div>
                   </div>
+                )}
+                {phoneView === "review" && (
+                  <div className="dt-motion-app-screen">
+                    <div className="dt-motion-app-header"><span className="dt-motion-app-logo">D.</span><span><b>Kopi Senja</b><small>LOCAL BUSINESS</small></span><span className="dt-motion-app-more">•••</span></div>
+                    <div className="dt-motion-business-cover"><span>GOOD COFFEE.<br/>GOOD MOMENTS.</span><i>KS</i></div>
+                    <div className="dt-motion-business-meta"><b>Kopi Senja</b><span>☕ Coffee shop · Open today</span><small>Jakarta, Indonesia</small></div>
+                    <div className="dt-motion-review-prompt"><b>How was your visit?</b><small>Your feedback helps this business grow.</small></div>
+                    <div className="dt-motion-rating" aria-label="Pilih rating">
+                      {[1,2,3,4,5].map((star) => <button key={star} type="button" aria-label={star + " bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
+                    </div>
+                    <button className="dt-motion-phone-cta" type="button" onClick={()=>setPhoneView("thanks")}>{rating ? "Continue with " + rating + " stars" : "Explore this business"} <ArrowUpRight size={12}/></button>
+                    <div className="dt-motion-app-nav"><button type="button" className="active" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
+                  </div>
+                )}
+                {phoneView === "photos" && (
+                  <div className="dt-motion-app-screen">
+                    <div className="dt-motion-screen-title"><button type="button" onClick={()=>setPhoneView("review")}>‹</button><span><b>Inside Kopi Senja</b><small>THE SPACE & THE MOMENTS</small></span></div>
+                    <div className="dt-motion-photo-grid"><div className="dt-motion-photo photo-one"/><div className="dt-motion-photo photo-two"/><div className="dt-motion-photo photo-three"/><div className="dt-motion-photo photo-four"/></div>
+                    <p className="dt-motion-photo-copy">A little look at the place people love.</p>
+                    <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" className="active" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
+                  </div>
+                )}
+                {phoneView === "details" && (
+                  <div className="dt-motion-app-screen">
+                    <div className="dt-motion-screen-title"><button type="button" onClick={()=>setPhoneView("review")}>‹</button><span><b>Business details</b><small>GET TO KNOW US</small></span></div>
+                    <div className="dt-motion-detail-map"><span>⌖</span><i>JAKARTA</i></div>
+                    <div className="dt-motion-detail-content"><b>Kopi Senja</b><span>Specialty coffee & slow moments</span><p>Jl. Senopati, Jakarta Selatan<br/>Open today · 08.00–22.00</p><button type="button" onClick={()=>setPhoneView("review")}>Back to review <ArrowUpRight size={12}/></button></div>
+                    <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" className="active" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
+                  </div>
+                )}
+                {phoneView === "thanks" && (
+                  <div className="dt-motion-thanks-screen"><span className="dt-motion-thanks-check"><Check size={23}/></span><small>THANK YOU FOR SHARING</small><b>Your voice<br/>makes a difference.</b><span className="dt-motion-thanks-stars">{rating ? "★".repeat(rating) : "★★★★★"}</span><p>Terima kasih sudah meluangkan waktu untuk mendukung bisnis lokal.</p><button type="button" onClick={resetDemo}>Try again <ArrowUpRight size={12}/></button></div>
                 )}
               </div>
               <div className="dt-motion-phone-home"/>
             </div>
-            <span className="dt-motion-phone-caption">THE CUSTOMER'S PHONE</span>
+            <span className="dt-motion-phone-caption">A REAL EXPERIENCE. RIGHT IN THE BROWSER.</span>
           </div>
 
-          <div className="dt-motion-signal" aria-hidden="true"><i/><i/><i/><i/></div>
+          <div className="dt-motion-nfc-wave" aria-hidden="true"><i/><i/><i/></div>
 
-          <div className={"dt-motion-card-wrap" + (connected ? " is-connected" : "")}>
+          <div className="dt-motion-card-wrap">
             <button
               type="button"
-              className="dt-motion-card"
+              className="dt-motion-card dt-motion-card-v2"
               aria-label="Seret kartu DiTapAja ke arah ponsel untuk mencoba simulasi NFC"
               style={{ "--drag-x": dragX + "px" } as React.CSSProperties}
               onPointerDown={beginDrag}
@@ -287,22 +325,24 @@ function HeroExperience() {
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  setConnected(value => !value);
+                  if (connected) resetDemo();
+                  else { setConnected(true); setPhoneView("review"); }
                 }
               }}
             >
+              <span className="dt-motion-card-edge"/>
               <span className="dt-motion-card-top"><BrandMark/><span>DiTapAja<small>SMART REVIEW CARD</small></span><Nfc size={19}/></span>
-              <span className="dt-motion-card-center"><small>YOUR BUSINESS</small><b>MAKE IT<br/><em>MEMORABLE.</em></b></span>
-              <span className="dt-motion-card-bottom"><span>NFC CONTACTLESS</span><span>EST. 2026</span></span>
+              <span className="dt-motion-card-center"><small>YOUR BUSINESS, ONE TAP AWAY</small><b>MAKE IT<br/><em>MEMORABLE.</em></b></span>
+              <span className="dt-motion-card-bottom"><span>NFC CONTACTLESS</span><span>DESIGNED TO CONNECT</span></span>
               <span className="dt-motion-card-glint" aria-hidden="true"/>
             </button>
-            <span className="dt-motion-card-caption">{connected ? "CONNECTED — DESTINATION OPENED" : "DRAG THE CARD TOWARDS YOUR PHONE"}</span>
+            <span className="dt-motion-card-caption">{connected ? "CONNECTED · EXPLORE THE PHONE" : "DRAG THE CARD TOWARDS YOUR PHONE"}</span>
           </div>
 
           <div className="dt-motion-instruction">
             <span className="dt-motion-instruction-icon"><Nfc size={17}/></span>
-            <span><b>{connected ? "You're all set." : "Try it. It's that simple."}</b><small>{connected ? "Pelanggan langsung diarahkan ke halaman review." : "Sentuh dan geser kartu ke arah smartphone."}</small></span>
-            {connected && <button type="button" onClick={() => setConnected(false)}>Ulangi <ArrowUpRight size={14}/></button>}
+            <span><b>{connected ? "Now explore the experience." : "One tap changes everything."}</b><small>{connected ? "Coba tombol Home, Photos, Info, dan rating di layar ponsel." : "Geser kartu ke ponsel. Lalu coba fitur di layar."}</small></span>
+            {connected && <button type="button" onClick={resetDemo}>Reset demo <ArrowUpRight size={14}/></button>}
           </div>
         </div>
       </div>
