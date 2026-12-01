@@ -183,100 +183,73 @@ function HomeMotionController() {
 }
 
 function HeroExperience() {
-  const [state, setState] = useState<"ready" | "connected" | "scanned">("ready");
-  const [tapCount, setTapCount] = useState(0);
-  const [clock, setClock] = useState("--:--");
-  const [dashboardOpen, setDashboardOpen] = useState(false);
-
-  useEffect(() => {
-    const update = () => setClock(new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false
-    }).format(new Date()));
-    update();
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const connectNfc = () => {
-    setState("connected");
-    setTapCount((count) => count + 1);
-  };
-
-  const scanQr = () => setState("scanned");
+  const [connected, setConnected] = useState(false);
 
   return (
-    <section className="dt-orbit-hero" aria-labelledby="dt-orbit-title">
-      <div className="dt-orbit-hero-noise" aria-hidden="true"/>
-      <div className="dt-orbit-hero-grid">
-        <div className="dt-orbit-copy">
-          <span className="dt-orbit-eyebrow"><i/> NFC REVIEW CARD <b/> DASHBOARD GRATIS</span>
-          <h1 id="dt-orbit-title">Make your<br/><em>first impression</em><br/>effortless.</h1>
-          <p>Satu kartu untuk menghubungkan pelanggan ke halaman review bisnismu. Cukup tap atau scan — tanpa aplikasi tambahan.</p>
-          <div className="dt-orbit-actions">
-            <a href="#koleksi" className="dt-orbit-primary">Pilih kartu <ArrowUpRight size={17}/></a>
-            <a href="#cara-kerja" className="dt-orbit-secondary">Lihat cara kerja <span>↘</span></a>
+    <section className="dt-real-hero" aria-labelledby="dt-real-title">
+      <div className="dt-real-hero-photo" aria-hidden="true" />
+      <div className="dt-real-hero-shade" aria-hidden="true" />
+      <div className="dt-real-hero-inner">
+        <div className="dt-real-copy">
+          <span className="dt-real-eyebrow"><i /> NFC REVIEW CARD <b /> DASHBOARD GRATIS</span>
+          <h1 id="dt-real-title">Make every<br/><em>review easier.</em></h1>
+          <p>Berikan pelanggan cara yang lebih praktis untuk membuka halaman review bisnismu. Cukup tap kartu atau scan QR — tanpa aplikasi tambahan.</p>
+          <div className="dt-real-actions">
+            <a href="#koleksi" className="dt-real-primary">Lihat koleksi <ArrowUpRight size={17}/></a>
+            <a href="#cara-kerja" className="dt-real-secondary">Cara kerja <span>↗</span></a>
           </div>
-          <div className="dt-orbit-trust">
+          <div className="dt-real-benefits">
             <span><Nfc size={15}/> NFC siap pakai</span>
-            <span><QrCode size={15}/> QR alternatif</span>
+            <span><QrCode size={15}/> QR Code</span>
             <span><Check size={15}/> Dashboard gratis</span>
           </div>
-          <div className="dt-orbit-index"><span>DITAPAJA®</span><span>MADE FOR EVERYDAY BUSINESS</span></div>
         </div>
 
-        <div className="dt-orbit-stage">
-          <div className="dt-orbit-stage-aura" aria-hidden="true"/>
-          <div className="dt-orbit-ring dt-orbit-ring-one" aria-hidden="true"/>
-          <div className="dt-orbit-ring dt-orbit-ring-two" aria-hidden="true"/>
-          <div className="dt-orbit-stage-label"><span>LIVE PRODUCT DEMO</span><span><i/> INTERACTIVE</span></div>
-
-          <div className={"dt-orbit-phone" + (state !== "ready" ? " is-open" : "")}>
-            <div className="dt-orbit-phone-island"/>
-            <div className="dt-orbit-phone-status"><span>{clock}</span><span>●●● ▰</span></div>
-            <div className="dt-orbit-phone-screen">
-              <div className="dt-orbit-phone-brand"><BrandMark/><span>DITAPAJA</span><small>REVIEW EXPERIENCE</small></div>
-              {state === "ready" ? (
-                <div className="dt-orbit-phone-welcome">
-                  <span className="dt-orbit-google-mark">G</span>
-                  <small>GOOGLE REVIEW</small>
-                  <strong>How was your<br/><em>experience?</em></strong>
-                  <div className="dt-orbit-stars">★★★★★</div>
-                  <p>Your feedback means a lot to us.</p>
-                  <span className="dt-orbit-phone-button">Write a review <ArrowUpRight size={13}/></span>
-                </div>
-              ) : (
-                <div className="dt-orbit-phone-success" role="status">
-                  <span><Check size={25}/></span>
-                  <small>{state === "connected" ? "NFC CONNECTION" : "QR SCAN"}</small>
-                  <strong>Thank you for<br/><em>being here.</em></strong>
-                  <p>Terima kasih telah berkontribusi untuk bisnis ini.</p>
-                  <div className="dt-orbit-phone-rating">★★★★★</div>
-                </div>
-              )}
-            </div>
-            <div className="dt-orbit-phone-home"/>
-          </div>
-
-          <button type="button" className={"dt-orbit-card" + (state !== "ready" ? " is-tapped" : "")} onClick={connectNfc} aria-label="Simulasikan tap kartu NFC">
-            <span className="dt-orbit-card-top"><BrandMark/><span>DITAPAJA<small>REVIEW CARD</small></span><Nfc size={19}/></span>
-            <span className="dt-orbit-card-message">A better<br/><em>way to connect.</em></span>
-            <span className="dt-orbit-card-bottom"><span>NFC ENABLED</span><span>01 / DT</span></span>
-            <span className="dt-orbit-card-tap"><Wifi size={13}/> TAP TO TRY</span>
+        <div className="dt-real-scene">
+          <div className="dt-real-scene-caption"><span>BUILT FOR EVERYDAY BUSINESS</span><span>01 — 03</span></div>
+          <div className="dt-real-photo-label"><span className="dt-real-photo-dot"/> A SIMPLE MOMENT. A BETTER EXPERIENCE.</div>
+          <button
+            type="button"
+            className={"dt-real-card" + (connected ? " is-connected" : "")}
+            onClick={() => setConnected((value) => !value)}
+            aria-pressed={connected}
+            aria-label={connected ? "Reset simulasi NFC" : "Coba tap kartu NFC"}
+          >
+            <span className="dt-real-card-brand"><BrandMark/><span>DiTapAja<small>REVIEW CARD</small></span><Nfc size={19}/></span>
+            <span className="dt-real-card-copy">Your feedback<br/><em>starts here.</em></span>
+            <span className="dt-real-card-footer"><span>JUST TAP</span><span> NFC · QR</span></span>
+            <span className="dt-real-card-hint">{connected ? "CONNECTED ✓" : "TAP TO TRY"}</span>
           </button>
 
-          <div className="dt-orbit-live-chip"><span><i/>{state === "ready" ? "READY TO CONNECT" : state === "connected" ? "NFC CONNECTED" : "QR SCANNED"}</span><small>{state === "ready" ? "Your phone is waiting" : "Destination opened successfully"}</small></div>
-          <div className="dt-orbit-map-chip"><MapPin size={14}/><span><b>Google Maps</b><small>Destination preview</small></span><span className="dt-orbit-map-time">{clock}</span></div>
-          <div className="dt-orbit-demo-controls">
-            <button type="button" onClick={connectNfc} className={state === "connected" ? "is-active" : ""}><Nfc size={14}/> Try NFC</button>
-            <button type="button" onClick={scanQr} className={state === "scanned" ? "is-active" : ""}><QrCode size={14}/> Scan QR</button>
-            <button type="button" onClick={() => setDashboardOpen((open) => !open)} aria-expanded={dashboardOpen}><BarChart3 size={14}/> Dashboard</button>
+          <div className={"dt-real-phone" + (connected ? " is-connected" : "")} aria-live="polite">
+            <div className="dt-real-phone-frame">
+              <div className="dt-real-phone-top"><span>9:41</span><span>●●● ▰</span></div>
+              <div className="dt-real-phone-screen">
+                <div className="dt-real-phone-brand"><BrandMark/><span>YOUR BUSINESS</span></div>
+                {connected ? (
+                  <div className="dt-real-phone-content dt-real-phone-thanks">
+                    <span className="dt-real-check"><Check size={21}/></span>
+                    <small>GOOGLE REVIEW</small>
+                    <strong>Thank you for<br/><em>your support.</em></strong>
+                    <p>Terima kasih telah meluangkan waktu untuk berbagi pengalaman.</p>
+                    <div className="dt-real-rating">★★★★★</div>
+                  </div>
+                ) : (
+                  <div className="dt-real-phone-content">
+                    <span className="dt-real-google">G</span>
+                    <small>GOOGLE REVIEW</small>
+                    <strong>How was your<br/><em>experience?</em></strong>
+                    <div className="dt-real-rating">★★★★★</div>
+                    <p>Your feedback means a lot to us.</p>
+                    <span className="dt-real-review-button">Write a review <ArrowUpRight size={12}/></span>
+                  </div>
+                )}
+              </div>
+              <div className="dt-real-phone-home"/>
+            </div>
+            <span className="dt-real-phone-note">{connected ? "NFC LINK OPENED" : "PHONE PREVIEW"}</span>
           </div>
-          {dashboardOpen && <div className="dt-orbit-dashboard">
-            <div><span>DITAPAJA WORKSPACE</span><button type="button" onClick={() => setDashboardOpen(false)} aria-label="Tutup preview">×</button></div>
-            <strong>Aktivitas kartu</strong>
-            <section><span><small>SIMULASI TAP</small><b>{tapCount}</b></span><span><small>STATUS</small><b>{state === "ready" ? "Standby" : "Terhubung"}</b></span></section>
-            <small>Data demo · bukan data akun asli</small>
-          </div>}
+          <div className="dt-real-scene-foot"><span>01 / TAP YOUR CARD</span><span>02 / OPEN THE REVIEW LINK</span></div>
         </div>
       </div>
     </section>
