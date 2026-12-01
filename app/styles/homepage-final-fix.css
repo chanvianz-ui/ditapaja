@@ -2449,3 +2449,68 @@
     height:7px;
   }
 }
+
+
+/* FIX TOP BLACK BEZEL — keep the notch fully inside the status strip */
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{
+  flex:0 0 18px!important;
+  min-height:18px!important;
+  height:18px!important;
+  padding:1px 13px 2px!important;
+  line-height:14px!important;
+  overflow:hidden!important;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header{
+  top:0!important;
+  width:94px!important;
+  height:15px!important;
+  border-radius:0 0 9px 9px!important;
+  background:#080d12!important;
+  box-shadow:none!important;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-header:before{
+  top:5px!important;
+  left:23px!important;
+  width:27px!important;
+  height:3px!important;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{
+  top:4px!important;
+  left:calc(50% + 20px)!important;
+  width:6px!important;
+  height:6px!important;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .device-content{
+  background:#080d12!important;
+}
+.dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-screen{
+  flex:1 1 0!important;
+  min-height:0!important;
+  margin-top:0!important;
+}
+@media(max-width:650px){
+  .dt-home-rebuild #iphone-x.device-iphone-x .dt-motion-phone-status{
+    flex-basis:16px!important;
+    min-height:16px!important;
+    height:16px!important;
+    padding:0 9px 1px!important;
+    line-height:13px!important;
+  }
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header{
+    width:78px!important;
+    height:13px!important;
+    border-radius:0 0 8px 8px!important;
+  }
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-header:before{
+    top:4px!important;
+    left:19px!important;
+    width:23px!important;
+    height:3px!important;
+  }
+  .dt-home-rebuild #iphone-x.device-iphone-x .device-sensors{
+    top:3px!important;
+    left:calc(50% + 17px)!important;
+    width:6px!important;
+    height:6px!important;
+  }
+}
