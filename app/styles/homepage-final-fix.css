@@ -409,3 +409,131 @@
  .dt-google-write-screen h3{margin:11px 0 6px;font-size:12px}.dt-google-write-stars{gap:9px;padding:2px 0 9px}.dt-google-write-stars button{font-size:24px}
  .dt-google-write-screen textarea{height:75px;font-size:8px}.dt-google-write-tools{padding:5px 0}.dt-google-write-tools button{padding:5px 8px;font-size:7px}.dt-google-post-button{margin-top:7px;padding:6px 15px;font-size:8px}.dt-google-disclaimer{font-size:5px;padding:5px 0 7px}
 }
+
+/* MOBILE HERO REBUILD — fixed stage geometry; connected state must never resize the page */
+.dt-home-rebuild,
+.dt-home-rebuild * { box-sizing: border-box; }
+.dt-home-rebuild { width:100%; max-width:100%; overflow-x:clip; }
+.dt-home-rebuild .dt-motion-hero,
+.dt-home-rebuild .dt-motion-layout,
+.dt-home-rebuild .dt-motion-stage-v2 { min-width:0; max-width:100%; }
+.dt-home-rebuild .dt-motion-hero { overflow:hidden; }
+.dt-home-rebuild .dt-motion-stage-v2 { overflow:hidden; contain:layout paint; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-wrap,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-wrap { position:absolute; }
+.dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-card-wrap {
+  opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  transform:translate3d(0,-50%,0) scale(.82)!important;
+}
+.dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-instruction {
+  left:12px!important; right:12px!important; width:auto!important; max-width:none!important;
+  transform:none!important; min-width:0!important;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction > span:nth-child(2) { min-width:0; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction small { overflow-wrap:anywhere; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen {
+  width:100%; max-width:100%; overflow-x:hidden; overflow-y:auto;
+  overscroll-behavior:contain; scrollbar-width:none;
+}
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen::-webkit-scrollbar { display:none; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+.dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen { width:100%; max-width:100%; min-width:0; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button { min-width:0; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs span { white-space:nowrap; }
+.dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen textarea { min-width:0; max-width:100%; box-sizing:border-box; }
+
+@media (max-width:650px) {
+  .dt-home-rebuild .dt-motion-hero-v2 { padding:28px 14px 24px; }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-layout { width:100%; gap:22px; }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy { width:100%; min-width:0; padding:0 2px; }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy h1 {
+    max-width:100%; font-size:clamp(44px,13.2vw,64px); line-height:.94;
+    overflow-wrap:normal; word-break:normal;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-copy>p { max-width:36ch; font-size:12px; line-height:1.7; }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-real-benefits { gap:7px; flex-wrap:wrap; }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-real-benefits span { font-size:8px; padding:8px 9px; }
+  .dt-home-rebuild .dt-motion-stage-v2 {
+    width:100%; min-height:680px; height:680px; border-radius:18px;
+    overflow:hidden; isolation:isolate;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-stage-top {
+    top:15px; left:14px; right:14px; font-size:6px; letter-spacing:.09em;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-wrap {
+    left:50%; right:auto; top:43%; width:clamp(204px,61vw,232px);
+    transform:translate3d(-50%,-43%,0); transform-origin:center;
+    transition:top .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),filter .45s;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-v2 {
+    width:100%; padding:8px 8px 10px; border-radius:30px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-status { padding:5px 9px 8px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen {
+    height:390px; min-height:390px; max-height:390px; border-radius:21px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-thanks-screen {
+    height:390px; min-height:390px; max-height:390px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lockscreen { padding:48px 13px 15px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lock-time { font-size:55px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lock-widget { margin-top:48px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lock-bottom { margin-top:auto; padding-top:40px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-wrap {
+    left:50%; right:auto; bottom:92px; top:auto; width:min(230px,68%);
+    transform:translate3d(-50%,0,0); transition:opacity .28s,visibility .28s,transform .28s;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card {
+    width:100%; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-caption {
+    display:block; margin-top:9px; text-align:center; font-size:6px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap {
+    left:50%; right:auto; top:43%; width:clamp(204px,61vw,232px);
+    transform:translate3d(-50%,-43%,0); filter:drop-shadow(0 24px 24px rgba(0,0,0,.4));
+  }
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-card-wrap {
+    opacity:0!important; visibility:hidden!important; transform:translate3d(-50%,0,0) scale(.86)!important;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction {
+    left:12px; right:12px; bottom:12px; width:auto; min-width:0;
+    max-width:none; padding:9px 10px; gap:9px;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction-icon { flex:0 0 29px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction b { font-size:8px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction small { max-width:none; font-size:7px; line-height:1.45; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-instruction button { flex:0 0 auto; font-size:7px; }
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-instruction { bottom:12px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-topbar { height:42px; flex:0 0 42px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-search { flex:0 0 35px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-place-photo { height:76px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-actions button { height:32px; font-size:8px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-tabs span { padding:10px 12px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-review-card { margin:10px 12px; padding:10px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-bottom-note { flex:0 0 auto; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen { padding:0 14px; overflow-y:auto; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen textarea { height:110px; font-size:11px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-caption { margin-top:10px; }
+}
+@media (max-width:370px) {
+  .dt-home-rebuild .dt-motion-stage-v2 { height:650px; min-height:650px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-wrap,
+  .dt-home-rebuild .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap { width:198px; }
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-google-write-screen,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-thanks-screen { height:370px; min-height:370px; max-height:370px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-phone-wrap,
+  .dt-home-rebuild .dt-motion-stage-v2 .dt-motion-card-wrap { transition:none!important; }
+}
+
