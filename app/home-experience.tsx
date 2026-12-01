@@ -312,70 +312,125 @@ function HeroCardSpotlight() {
   const [flipped, setFlipped] = useState(false);
   const [mode, setMode] = useState<"ready" | "nfc" | "qr">("ready");
   const [dashboardOpen, setDashboardOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [tapCount, setTapCount] = useState(0);
+  const [clock, setClock] = useState("--:--:--");
+  const [dragging, setDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const dragOrigin = useRef({ x: 0, y: 0 });
+  const moved = useRef(false);
+
+  useEffect(() => {
+    const updateClock = () => setClock(new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date()));
+    updateClock();
+    const timer = window.setInterval(updateClock, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const moveCard = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (dragging) {
+      const dx = event.clientX - dragOrigin.current.x;
+      const dy = event.clientY - dragOrigin.current.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) moved.current = true;
+      setDragOffset({ x: dx, y: dy });
+      return;
+    }
     if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - .5;
     const py = (event.clientY - rect.top) / rect.height - .5;
     setTilt({ x: py * -12, y: px * 15 });
   };
+  const startDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    moved.current = false;
+    dragOrigin.current = { x: event.clientX, y: event.clientY };
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const finishDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!dragging) return;
+    const target = document.querySelector(".dt-spotlight-map-preview");
+    const rect = target?.getBoundingClientRect();
+    const dropped = !!rect && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    setDragging(false);
+    setDragOffset({ x: 0, y: 0 });
+    setTilt({ x: 0, y: 0 });
+    if (dropped) {
+      setMapOpen(true);
+      setMode("nfc");
+      setTapCount((value) => value + 1);
+      setFlipped(false);
+    }
+  };
   const runNfc = () => {
     setMode("nfc");
     setFlipped(false);
     setTapCount((value) => value + 1);
+    setMapOpen(true);
   };
   const runQr = () => {
     setMode("qr");
     setFlipped(true);
+    setMapOpen(true);
   };
 
   return (
     <div className={"dt-product-spotlight" + (mode !== "ready" ? " is-active" : "")}>
-      <div className="dt-spotlight-topline"><span><i/> INTERACTIVE NFC EXPERIENCE</span><span>01 / 01</span></div>
+      <div className="dt-spotlight-topline"><span><i/> TRY THE EXPERIENCE</span></div>
       <div className="dt-spotlight-scene">
         <div className="dt-spotlight-orbit dt-spotlight-orbit-a"/>
         <div className="dt-spotlight-orbit dt-spotlight-orbit-b"/>
         <div className="dt-spotlight-glow"/>
-        <div className="dt-spotlight-side-note"><Nfc size={14}/><span>NEAR FIELD<br/>COMMUNICATION</span></div>
         <button
           type="button"
-          className={"dt-spotlight-card" + (flipped ? " is-flipped" : "")}
-          onClick={() => { setFlipped((value) => !value); setMode("ready"); }}
+          className={"dt-spotlight-card" + (flipped ? " is-flipped" : "") + (dragging ? " is-dragging" : "")}
+          onClick={() => { if (!moved.current) { setFlipped((value) => !value); setMode("ready"); } }}
+          onPointerDown={startDrag}
           onPointerMove={moveCard}
-          onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-          style={{ "--spotlight-tilt-x": tilt.x + "deg", "--spotlight-tilt-y": tilt.y + "deg" } as CSSProperties}
-          aria-label={flipped ? "Balik kartu ke sisi depan" : "Balik kartu untuk melihat QR Code"}
+          onPointerUp={finishDrag}
+          onPointerCancel={() => { setDragging(false); setDragOffset({ x: 0, y: 0 }); }}
+          onLostPointerCapture={() => { setDragging(false); setDragOffset({ x: 0, y: 0 }); }}
+          onPointerLeave={() => { if (!dragging) setTilt({ x: 0, y: 0 }); }}
+          style={{ "--spotlight-tilt-x": tilt.x + "deg", "--spotlight-tilt-y": tilt.y + "deg", "--spotlight-drag-x": dragOffset.x + "px", "--spotlight-drag-y": dragOffset.y + "px" } as CSSProperties}
+          aria-label={flipped ? "Balik kartu ke sisi depan atau seret ke pratinjau peta" : "Balik kartu atau seret ke pratinjau peta"}
           aria-pressed={flipped}
         >
           <span className="dt-spotlight-face dt-spotlight-front">
             <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>REVIEW CARD</small></span>
-            <span className="dt-spotlight-title">YOUR<br/><em>review</em><br/>STARTS HERE.</span>
-            <span className="dt-spotlight-card-foot"><span>NFC REVIEW CARD</span><Nfc size={20}/></span>
+            <span className="dt-spotlight-title">MAKE IT<br/><em>easier.</em></span>
+            <span className="dt-spotlight-card-foot"><span>DESIGNED FOR YOUR BUSINESS</span><Nfc size={20}/></span>
           </span>
           <span className="dt-spotlight-face dt-spotlight-back">
-            <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>SCAN TO CONNECT</small></span>
+            <span className="dt-spotlight-brand"><BrandMark/> DITAPAJA <small>SCAN TO OPEN</small></span>
             <span className="dt-spotlight-qr"><QrCode size={82}/></span>
-            <span className="dt-spotlight-back-title">ONE TAP.<br/><em>ONE SCAN.</em></span>
-            <span className="dt-spotlight-card-foot"><span>QR CODE READY</span><ArrowUpRight size={18}/></span>
+            <span className="dt-spotlight-back-title">TAP OR<br/><em>SCAN.</em></span>
+            <span className="dt-spotlight-card-foot"><span>YOUR DESTINATION</span><ArrowUpRight size={18}/></span>
           </span>
         </button>
-        <div className="dt-spotlight-float dt-spotlight-float-top"><span className="dt-spotlight-float-icon"><Wifi size={15}/></span><span><b>{mode === "nfc" ? "NFC connected" : mode === "qr" ? "QR detected" : "NFC + QR"}</b><small>{mode === "ready" ? "Two ways to connect" : mode === "nfc" ? "Tap simulation successful" : "QR scan simulation successful"}</small></span><i/></div>
-        <div className="dt-spotlight-float dt-spotlight-float-bottom"><span className="dt-spotlight-float-icon"><BarChart3 size={15}/></span><span><b>Free dashboard</b><small>Manage it all in one place</small></span></div>
-        <span className="dt-spotlight-scene-caption">A SMALL CARD. A BETTER CUSTOMER JOURNEY.</span>
+        <div className="dt-spotlight-float dt-spotlight-float-top"><span className="dt-spotlight-float-icon"><Wifi size={15}/></span><span><b>{mode === "nfc" ? "Connected" : mode === "qr" ? "QR detected" : "Ready when you are"}</b><small>{mode === "ready" ? "Drag the card to the phone" : mode === "nfc" ? "Destination preview opened" : "QR scan simulated"}</small></span><i/></div>
+        <div className="dt-spotlight-float dt-spotlight-float-bottom"><span className="dt-spotlight-float-icon"><MapPin size={15}/></span><span><b>Destination preview</b><small>Interactive map card</small></span></div>
+        <div className="dt-spotlight-map-preview" id="dt-spotlight-map-preview" aria-live="polite">
+          <div className="dt-spotlight-map-preview-head"><span><MapPin size={12}/> GOOGLE MAPS PREVIEW</span><time className="dt-spotlight-map-preview-clock">{clock}</time></div>
+          <div className="dt-spotlight-map-art" aria-label="Ilustrasi peta lokasi"><span className="dt-spotlight-map-pin"><MapPin size={17}/></span></div>
+          <a href="https://maps.app.goo.gl/kQR7hMfPdd7EKAh6" target="_blank" rel="noopener noreferrer">Buka lokasi tujuan <ArrowUpRight size={13}/></a>
+        </div>
+        <span className="dt-spotlight-drop-hint"><Smartphone size={13}/> SERET KARTU KE AREA PONSEL</span>
       </div>
       <div className="dt-spotlight-bottom">
-        <span role="status">{mode === "nfc" ? "NFC tap berhasil disimulasikan." : mode === "qr" ? "QR berhasil dipindai secara simulasi." : flipped ? "Sisi QR sedang ditampilkan." : "Gerakkan pointer, flip kartu, atau coba NFC."}</span>
+        <span role="status">{mode === "nfc" ? "Terhubung — pratinjau tujuan terbuka." : mode === "qr" ? "QR berhasil dipindai secara simulasi." : "Flip kartu atau seret ke area ponsel untuk mencoba."}</span>
         <div>
-          <button type="button" className={"dt-spotlight-tap" + (mode === "nfc" ? " is-active" : "")} onClick={runNfc}><Nfc size={14}/> Try NFC tap</button>
+          <button type="button" className={"dt-spotlight-tap" + (mode === "nfc" ? " is-active" : "")} onClick={runNfc}><Nfc size={14}/> Simulasikan tap</button>
           <button type="button" className={"dt-spotlight-flip" + (mode === "qr" ? " is-active" : "")} onClick={runQr}><QrCode size={13}/> Scan QR</button>
           <button type="button" className="dt-spotlight-flip" onClick={() => setDashboardOpen((value) => !value)} aria-expanded={dashboardOpen}><BarChart3 size={13}/> Dashboard</button>
         </div>
       </div>
       {dashboardOpen && <div className="dt-spotlight-dashboard">
         <div><span>DITAPAJA WORKSPACE</span><button type="button" onClick={() => setDashboardOpen(false)} aria-label="Tutup preview dashboard">×</button></div>
-        <strong>Semua aktivitas, satu tempat.</strong>
+        <strong>Aktivitas kartu</strong>
         <section><span><small>SIMULASI TAP</small><b>{tapCount}</b></span><span><small>METODE</small><b>{mode === "ready" ? "Menunggu" : mode === "nfc" ? "NFC" : "QR"}</b></span></section>
         <small>Pratinjau interaktif · bukan data akun asli</small>
       </div>}
