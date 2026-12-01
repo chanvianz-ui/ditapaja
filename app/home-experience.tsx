@@ -312,9 +312,10 @@ function HeroExperience() {
 
           <div className="dt-motion-nfc-wave" aria-hidden="true"><i/><i/><i/></div>
 
-          <div className="dt-motion-card-wrap">
+          <div className="dt-motion-card-wrap" aria-hidden={connected} data-state={connected ? "dismissed" : "ready"}>
             <button
               type="button"
+              tabIndex={connected ? -1 : 0}
               className="dt-motion-card dt-motion-card-v2"
               aria-label="Seret kartu DiTapAja ke arah ponsel untuk mencoba simulasi NFC"
               style={{ "--drag-x": dragX + "px" } as React.CSSProperties}
@@ -325,8 +326,7 @@ function HeroExperience() {
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  if (connected) resetDemo();
-                  else { setConnected(true); setPhoneView("review"); }
+                  if (!connected) { setConnected(true); setPhoneView("review"); }
                 }
               }}
             >
@@ -336,7 +336,7 @@ function HeroExperience() {
               <span className="dt-motion-card-bottom"><span>NFC CONTACTLESS</span><span>DESIGNED TO CONNECT</span></span>
               <span className="dt-motion-card-glint" aria-hidden="true"/>
             </button>
-            <span className="dt-motion-card-caption">{connected ? "CONNECTED · EXPLORE THE PHONE" : "DRAG THE CARD TOWARDS YOUR PHONE"}</span>
+            <span className="dt-motion-card-caption">{connected ? "CONNECTED" : "DRAG THE CARD TOWARDS YOUR PHONE"}</span>
           </div>
 
           <div className="dt-motion-instruction">
