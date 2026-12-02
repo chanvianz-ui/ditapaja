@@ -4,8 +4,9 @@ import SiteHeader from "../components/site-header";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, KeyRound, Loader2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, KeyRound, Loader2, LockKeyhole, ShieldCheck, Sparkles } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import styles from "./activate.module.css";
 
 export default function ActivateCardPage() {
   const router = useRouter();
@@ -66,30 +67,30 @@ export default function ActivateCardPage() {
   return (
     <>
       <SiteHeader />
-      <main className="dt-activation-page min-h-screen bg-[#0b1420] px-4 py-10 text-[#edf3f5] sm:px-6">
-      <div className="mx-auto max-w-[960px]">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#9bb0c7] hover:text-[#102c49]">← DiTapAja</Link>
-        <div className="dt-activation-shell mt-8 grid overflow-hidden rounded-[18px] border border-white/10 bg-[#0b192b] shadow-[0_24px_80px_rgba(0,0,0,.28)] md:grid-cols-[.9fr_1.1fr]">
-          <section className="flex flex-col justify-between bg-[#102238] p-7 text-white sm:p-10">
-            <div>
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#153b58] text-[#123453]"><KeyRound size={23}/></div>
-              <p className="mt-10 text-[10px] font-bold uppercase tracking-[.2em] text-[#8fb5ce]">Card activation</p>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-[-.04em] sm:text-[40px]">Satu PIN untuk mengaktifkan kartu.</h1>
-              <p className="mt-4 max-w-sm text-sm leading-7 text-[#9bb0c7]">Gunakan PIN yang disertakan bersama kartu DiTapAja. Kamu bisa langsung mengaktifkan kartu tanpa membuat akun.</p>
-            </div>
-            <div className="mt-12 rounded-2xl border border-white/10 bg-white/[.06] p-5">
-              <div className="flex items-center gap-3"><ShieldCheck size={18} className="text-[#31d5e8]"/><span className="text-sm font-semibold">PIN terlindungi</span></div>
-              <p className="mt-2 text-xs leading-6 text-white/55">Setiap PIN hanya berlaku untuk satu kartu dan tidak dapat digunakan untuk mengambil alih kartu lain.</p>
-            </div>
-          </section>
+      <main className={styles.page}>
+        <div className={styles.ambient} aria-hidden="true" />
+        <div className={styles.container}>
+          <Link href="/" className={styles.backLink}><span aria-hidden="true">←</span> Kembali ke DiTapAja</Link>
 
-          <section className="dt-activation-form p-6 sm:p-10">
-            <div className="max-w-md">
-              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-[#829ab4]">Mulai sekarang</span>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight">Aktivasi kartu NFC</h2>
-              <p className="mt-2 text-sm leading-6 text-[#829ab4]">Masukkan PIN yang tercetak pada kemasan kartu kamu.</p>
+          <header className={styles.intro}>
+            <span className={styles.eyebrow}><Sparkles size={13} /> CARD ACTIVATION</span>
+            <h1>Aktifkan kartu.<br /><em>Mulai terhubung.</em></h1>
+            <p>Satu PIN untuk membuka pengalaman NFC dan QR milik bisnismu. Prosesnya singkat, tanpa aplikasi tambahan.</p>
+          </header>
 
-              <label htmlFor="activation-pin" className="mt-8 block text-xs font-bold text-[#365a79]">PIN KARTU</label>
+          <div className={styles.workspace}>
+            <section className={styles.formPanel} aria-labelledby="activation-title">
+              <div className={styles.panelTop}>
+                <span className={styles.panelIcon}><KeyRound size={20} /></span>
+                <span className={styles.panelStatus}><i /> SECURE ACTIVATION</span>
+              </div>
+              <div className={styles.formHeading}>
+                <span>LANGKAH 01 / VERIFIKASI KARTU</span>
+                <h2 id="activation-title">Masukkan PIN kartu</h2>
+                <p>PIN bisa ditemukan pada kartu atau kemasan DiTapAja yang kamu terima.</p>
+              </div>
+
+              <label htmlFor="activation-pin" className={styles.pinLabel}>PIN KARTU</label>
               <input
                 id="activation-pin"
                 value={pin}
@@ -98,30 +99,63 @@ export default function ActivateCardPage() {
                 autoCapitalize="characters"
                 autoComplete="off"
                 maxLength={13}
-                className="mt-2 w-full rounded-2xl border border-[#d8f3fa] bg-[#edf6ff] px-4 py-4 text-center font-mono text-lg font-bold tracking-[.12em] text-[#123453] outline-none transition focus:border-[#31d5e8] focus:bg-white focus:ring-4 focus:ring-[#102238]"
+                spellCheck={false}
+                className={styles.pinInput}
+                aria-describedby="pin-hint"
+                aria-invalid={Boolean(error)}
               />
+              <p id="pin-hint" className={styles.hint}>Gunakan huruf kapital dan tanda hubung sesuai format PIN.</p>
 
-              {error && <p role="alert" className="mt-4 rounded-xl border border-[#f0d1cb] bg-[#fff5f2] px-4 py-3 text-sm text-[#a14e42]">{error}</p>}
-              {success && <div role="status" className="mt-4 rounded-xl border border-[#153b58] bg-[#0b192b] p-4"><div className="flex items-center gap-2 text-sm font-semibold text-[#2878e8]"><CheckCircle2 size={17}/>{success}</div>{!signedIn && <p className="mt-2 text-xs leading-5 text-[#31d5e8]">Ingin mengelola kartu dari dashboard? <Link className="font-bold underline" href="/login?next=%2Factivate%3Fmode%3Dlink">Login atau daftar</Link>, lalu masukkan PIN ini kembali untuk menghubungkannya.</p>}</div>}
-
-              <button disabled={loading || checking} onClick={() => void submit("activate")} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#102c49] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#153b58] disabled:cursor-not-allowed disabled:opacity-50">
-                {loading ? <Loader2 size={17} className="animate-spin"/> : <KeyRound size={17}/>}Aktifkan tanpa akun
-              </button>
-
-              {signedIn ? (
-                <button disabled={loading || checking} onClick={() => void submit("link")} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#d8f3fa] bg-white px-5 py-4 text-sm font-bold text-[#153b58] transition hover:bg-[#edf6ff] disabled:opacity-50">
-                  <ShieldCheck size={17}/>Hubungkan ke akun saya
-                </button>
-              ) : (
-                <div className="mt-6 rounded-xl bg-[#edf6ff] p-4 text-xs leading-6 text-[#829ab4]">
-                  Sudah punya akun? <Link className="font-bold text-[#1762cf] underline" href="/login?next=%2Factivate%3Fmode%3Dlink">Login untuk menghubungkan kartu ke dashboard</Link>.
+              {error && <p role="alert" className={styles.error}><LockKeyhole size={16} />{error}</p>}
+              {success && (
+                <div role="status" className={styles.success}>
+                  <CheckCircle2 size={19} />
+                  <div><strong>{success}</strong>{!signedIn && <p>Ingin mengelola kartu dari dashboard? <Link href="/login?next=%2Factivate%3Fmode%3Dlink">Login atau daftar</Link>, lalu hubungkan kartu menggunakan PIN yang sama.</p>}</div>
                 </div>
               )}
-              <p className="mt-6 text-center text-[11px] leading-5 text-[#9bb0c7]">Jangan bagikan PIN kartu kepada orang lain.</p>
-            </div>
-          </section>
+
+              <button disabled={loading || checking} onClick={() => void submit("activate")} className={styles.primaryButton}>
+                {loading ? <Loader2 size={17} className={styles.spinner} /> : <KeyRound size={17} />}
+                Aktifkan tanpa akun <ArrowRight size={16} />
+              </button>
+
+              <div className={styles.accountOption}>
+                <div>
+                  <span className={styles.accountIcon}><ShieldCheck size={17} /></span>
+                  <div><strong>{signedIn ? "Simpan kartu ke akunmu" : "Punya akun DiTapAja?"}</strong><p>{signedIn ? "Hubungkan kartu agar bisa dikelola dari dashboard." : "Login untuk menghubungkan kartu dan mengelolanya dari dashboard."}</p></div>
+                </div>
+                {signedIn ? (
+                  <button disabled={loading || checking} onClick={() => void submit("link")} className={styles.secondaryButton}>Hubungkan kartu <ArrowRight size={15} /></button>
+                ) : (
+                  <Link href="/login?next=%2Factivate%3Fmode%3Dlink" className={styles.secondaryButton}>Login / Daftar <ArrowRight size={15} /></Link>
+                )}
+              </div>
+              <p className={styles.privacy}><LockKeyhole size={13} /> Jangan bagikan PIN kartu kepada orang lain.</p>
+            </section>
+
+            <aside className={styles.sidePanel}>
+              <div className={styles.sideVisual}>
+                <div className={styles.orbit orbitOne} /><div className={styles.orbit orbitTwo} />
+                <div className={styles.cardMock}>
+                  <span className={styles.cardBrand}><i /><i /><i /> DiTapAja</span>
+                  <div><small>YOUR BUSINESS</small><strong>ONE TAP<br /><em>AWAY.</em></strong></div>
+                  <span className={styles.cardFoot}><span>NFC + QR READY</span><span>DTJ®</span></span>
+                </div>
+                <span className={styles.visualTag}><i /> READY TO CONNECT</span>
+              </div>
+              <div className={styles.sideCopy}>
+                <span>HOW IT WORKS</span>
+                <h3>Dari kartu fisik ke pengalaman digital.</h3>
+                <ul>
+                  <li><span>01</span><div><strong>Temukan PIN</strong><p>Cek kartu atau kemasan pesananmu.</p></div></li>
+                  <li><span>02</span><div><strong>Aktifkan kartu</strong><p>Masukkan PIN dan selesaikan aktivasi.</p></div></li>
+                  <li><span>03</span><div><strong>Mulai gunakan</strong><p>Kartu siap diarahkan ke tujuan bisnismu.</p></div></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+          <footer className={styles.footer}><span>DITAPAJA® / CARD ACTIVATION</span><span>SECURE · SIMPLE · READY</span></footer>
         </div>
-      </div>
       </main>
     </>
   );
