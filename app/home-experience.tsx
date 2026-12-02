@@ -517,13 +517,39 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="home-closing dt-closing">
-      <div className="dt-closing-top"><span>START WITH ONE TAP</span><span>DITAPAJA®</span></div>
-      <div className="dt-closing-main">
-        <div><p className="dt-closing-eyebrow">MAKE IT EASY TO BE REMEMBERED.</p><h2>Turn every<br/><em>tap into trust.</em></h2></div>
-        <div className="dt-closing-action"><p>Mulai dengan satu kartu NFC. Beri pelanggan cara yang lebih cepat untuk menemukan dan mengulas bisnismu.</p><a className="ed-button" href="/koleksi">Temukan kartu kamu <ArrowUpRight size={17}/></a></div>
+    <section className="home-closing dt-closing dt-remember-section" aria-labelledby="dt-remember-title">
+      <div className="dt-remember-top"><span><i/> THE LASTING IMPRESSION</span><span>DITAPAJA® / CUSTOMER EXPERIENCE</span></div>
+      <div className="dt-remember-main">
+        <div className="dt-remember-copy">
+          <p className="dt-remember-eyebrow">MAKE IT EASY TO BE REMEMBERED.</p>
+          <h2 id="dt-remember-title">Be the place<br/>they <em>remember.</em></h2>
+          <p className="dt-remember-description">Kesan baik tidak berhenti saat pelanggan pergi. Permudah mereka menemukan bisnismu lagi, mengingat pengalaman mereka, dan membagikannya.</p>
+          <div className="dt-remember-actions">
+            <a className="ed-button" href="/koleksi">Temukan kartu kamu <ArrowUpRight size={17}/></a>
+            <a className="dt-remember-secondary" href="#cara-kerja">Lihat cara kerja <span>↗</span></a>
+          </div>
+        </div>
+        <div className="dt-remember-art" aria-label="Ilustrasi kartu NFC yang menghubungkan pelanggan dengan halaman ulasan bisnis">
+          <div className="dt-remember-art-grid"/>
+          <div className="dt-remember-orbit dt-remember-orbit-one"/>
+          <div className="dt-remember-orbit dt-remember-orbit-two"/>
+          <div className="dt-remember-memory-node"><span>THE MOMENT</span><b>One tap.<br/><em>Stays with them.</em></b><small>AN EXPERIENCE WORTH REMEMBERING</small></div>
+          <div className="dt-remember-card">
+            <span className="dt-remember-card-brand"><i/><i/><i/> DiTapAja</span>
+            <b>YOUR BUSINESS.<br/><em>ONE TAP AWAY.</em></b>
+            <span className="dt-remember-card-foot"><Nfc size={15}/> NFC + QR READY</span>
+          </div>
+          <div className="dt-remember-review">
+            <span>YOUR EXPERIENCE</span>
+            <b>Worth sharing.</b>
+            <span className="dt-remember-stars">★★★★★</span>
+            <small>MAKE THE NEXT VISIT EASIER TO FIND</small>
+          </div>
+          <div className="dt-remember-connector"><i/><i/><i/></div>
+          <span className="dt-remember-art-caption"><i/> FROM FIRST TAP TO LASTING IMPRESSION</span>
+        </div>
       </div>
-      <div className="dt-closing-bottom"><span>ONE TAP CLOSER TO A GOOD REVIEW.</span><span>NFC AND QR READY</span></div>
+      <div className="dt-remember-bottom"><span>ONE TAP CLOSER TO A GOOD REVIEW.</span><span>NFC AND QR READY</span></div>
     </section>
 
     <footer className="dt-footer dt-footer-redesign">
