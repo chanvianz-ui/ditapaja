@@ -178,7 +178,6 @@ body{
 :where(.dt-workspace-page,.ci-page,.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4,
 .info-page,.ck-page,.dt-order-redesign,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,.dt-legal-v2){
   min-width:0;
-  overflow-wrap:anywhere;
 }
 @media(prefers-reduced-motion:reduce){
   :where(.dt-workspace-page,.ci-page,.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4) *,
