@@ -135,7 +135,7 @@ export default function ActivateCardPage() {
 
             <aside className={styles.sidePanel}>
               <div className={styles.sideVisual}>
-                <div className={styles.orbit orbitOne} /><div className={styles.orbit orbitTwo} />
+                <div className={`${styles.orbit} ${styles.orbitOne}`} aria-hidden="true" /><div className={`${styles.orbit} ${styles.orbitTwo}`} aria-hidden="true" />
                 <div className={styles.cardMock}>
                   <span className={styles.cardBrand}><i /><i /><i /> DiTapAja</span>
                   <div><small>YOUR BUSINESS</small><strong>ONE TAP<br /><em>AWAY.</em></strong></div>
