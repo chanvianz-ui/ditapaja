@@ -5138,3 +5138,158 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
   .dt-home-rebuild .ed-collection .dt-art-orbit,
   .dt-home-rebuild .ed-collection .dt-art-orbit-b{animation:none!important;transition:none!important}
 }
+
+
+
+/* Make It Easy to Be Remembered — closing brand moment */
+.dt-home-rebuild .dt-remember-section{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(24px,4vw,54px) clamp(24px,9vw,140px) 22px!important;
+  color:#eef8ff;
+  background:
+    radial-gradient(ellipse at 77% 48%,rgba(49,213,232,.13),transparent 38%),
+    radial-gradient(ellipse at 8% 100%,rgba(141,232,193,.07),transparent 34%),
+    linear-gradient(120deg,#07182b 0%,#0c2943 52%,#081b30 100%)!important;
+}
+.dt-home-rebuild .dt-remember-section:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.2;
+  background-image:linear-gradient(rgba(110,190,211,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(110,190,211,.12) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:linear-gradient(110deg,transparent 10%,black 75%);
+}
+.dt-home-rebuild .dt-remember-top,.dt-home-rebuild .dt-remember-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  color:#84a6bc;font-size:8px;font-weight:900;letter-spacing:.16em;
+}
+.dt-home-rebuild .dt-remember-top{padding-bottom:18px;border-bottom:1px solid rgba(117,190,212,.2)}
+.dt-home-rebuild .dt-remember-top>span:first-child{display:flex;align-items:center;gap:9px;color:#8de8c1}
+.dt-home-rebuild .dt-remember-top i,.dt-home-rebuild .dt-remember-art-caption i{
+  width:6px;height:6px;border-radius:50%;background:#31d5e8;box-shadow:0 0 12px rgba(49,213,232,.65)
+}
+.dt-home-rebuild .dt-remember-main{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:center;gap:clamp(32px,6vw,92px);padding:clamp(55px,7vw,96px) 0;
+}
+.dt-home-rebuild .dt-remember-copy{position:relative;z-index:2;max-width:570px}
+.dt-home-rebuild .dt-remember-eyebrow{
+  margin:0 0 22px;color:#31d5e8;font-size:8px;font-weight:900;letter-spacing:.2em;
+}
+.dt-home-rebuild .dt-remember-copy h2{
+  margin:0;color:#f1f8ff;font:800 clamp(54px,7.4vw,100px)/.88 Manrope,sans-serif;
+  letter-spacing:-.09em;
+}
+.dt-home-rebuild .dt-remember-copy h2 em{color:#8de8c1;font-style:normal}
+.dt-home-rebuild .dt-remember-description{
+  max-width:420px;margin:25px 0 0;color:#a9c0d1;font-size:12px;line-height:1.95;
+}
+.dt-home-rebuild .dt-remember-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:30px}
+.dt-home-rebuild .dt-remember-actions .ed-button{
+  min-height:49px;display:inline-flex;align-items:center;gap:15px;padding:0 18px;
+  border:1px solid #31d5e8;border-radius:7px;background:linear-gradient(100deg,#31d5e8,#8de8c1);
+  color:#062238;text-decoration:none;font-size:10px;font-weight:900;
+  box-shadow:0 10px 32px rgba(49,213,232,.14);transition:transform .22s,box-shadow .22s;
+}
+.dt-home-rebuild .dt-remember-actions .ed-button:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(49,213,232,.22)}
+.dt-home-rebuild .dt-remember-secondary{display:inline-flex;align-items:center;gap:9px;color:#b7ccda;text-decoration:none;font-size:10px;font-weight:800;transition:color .2s}
+.dt-home-rebuild .dt-remember-secondary:hover{color:#8de8c1}
+.dt-home-rebuild .dt-remember-art{
+  position:relative;isolation:isolate;min-height:440px;overflow:hidden;
+  border:1px solid rgba(49,213,232,.2);border-radius:19px;
+  background:radial-gradient(ellipse at 50% 48%,rgba(49,213,232,.12),transparent 52%),linear-gradient(145deg,rgba(15,47,70,.92),rgba(5,23,40,.96));
+  box-shadow:0 30px 80px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.dt-home-rebuild .dt-remember-art-grid{
+  position:absolute;inset:0;z-index:-2;opacity:.32;
+  background-image:linear-gradient(rgba(49,213,232,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(49,213,232,.12) 1px,transparent 1px);
+  background-size:32px 32px;mask-image:radial-gradient(ellipse at center,black,transparent 78%);
+}
+.dt-home-rebuild .dt-remember-orbit{
+  position:absolute;left:50%;top:48%;aspect-ratio:1;border:1px solid rgba(49,213,232,.16);border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 24px rgba(49,213,232,.025),0 0 0 52px rgba(141,232,193,.018);
+}
+.dt-home-rebuild .dt-remember-orbit-one{width:68%;animation:dtRememberOrbit 32s linear infinite}
+.dt-home-rebuild .dt-remember-orbit-two{width:88%;border-style:dashed;border-color:rgba(141,232,193,.12);animation:dtRememberOrbit 48s linear infinite reverse}
+.dt-home-rebuild .dt-remember-memory-node{
+  position:absolute;top:12%;left:8%;z-index:2;display:grid;gap:8px;
+  padding:14px 16px;border:1px solid rgba(49,213,232,.2);border-radius:10px;
+  background:rgba(6,25,43,.82);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.dt-home-rebuild .dt-remember-memory-node>span,.dt-home-rebuild .dt-remember-review>span:first-child{
+  color:#31d5e8;font-size:7px;font-weight:900;letter-spacing:.17em;
+}
+.dt-home-rebuild .dt-remember-memory-node>b{color:#f0f8ff;font-size:18px;line-height:1.08;letter-spacing:-.055em}
+.dt-home-rebuild .dt-remember-memory-node>b em{color:#8de8c1;font-style:normal}
+.dt-home-rebuild .dt-remember-memory-node>small{color:#829fb4;font-size:6px;font-weight:850;letter-spacing:.12em}
+.dt-home-rebuild .dt-remember-card{
+  position:absolute;left:14%;top:42%;z-index:3;width:49%;max-width:245px;aspect-ratio:1.58;
+  display:flex;flex-direction:column;justify-content:space-between;padding:19px;
+  border:1px solid rgba(111,217,230,.52);border-radius:13px;
+  color:#f1f8ff;background:linear-gradient(135deg,#071522,#164765 58%,#0a2238);
+  box-shadow:0 26px 48px rgba(0,0,0,.38),0 0 35px rgba(49,213,232,.1);
+  transform:rotate(-9deg);animation:dtRememberFloat 5.5s ease-in-out infinite;
+}
+.dt-home-rebuild .dt-remember-card-brand{display:flex;align-items:center;gap:3px;color:#d8f4f3;font-size:9px;font-weight:900;letter-spacing:-.03em}
+.dt-home-rebuild .dt-remember-card-brand i{width:3px;height:9px;border-radius:3px;background:#31d5e8;transform:skew(-15deg)}
+.dt-home-rebuild .dt-remember-card-brand i:nth-child(2){height:15px}.dt-home-rebuild .dt-remember-card-brand i:nth-child(3){height:11px;margin-right:5px}
+.dt-home-rebuild .dt-remember-card>b{font-size:clamp(14px,1.8vw,22px);line-height:.98;letter-spacing:-.065em}
+.dt-home-rebuild .dt-remember-card>b em{color:#8de8c1;font-style:normal}
+.dt-home-rebuild .dt-remember-card-foot{display:flex;align-items:center;gap:7px;color:#9bc3d2;font-size:6px;font-weight:900;letter-spacing:.14em}
+.dt-home-rebuild .dt-remember-review{
+  position:absolute;right:8%;top:40%;z-index:4;width:42%;max-width:205px;min-height:176px;
+  display:flex;flex-direction:column;justify-content:center;gap:11px;padding:17px;
+  border:1px solid rgba(141,232,193,.36);border-radius:12px;
+  background:linear-gradient(150deg,rgba(17,58,76,.97),rgba(7,29,47,.98));
+  box-shadow:0 22px 42px rgba(0,0,0,.34);animation:dtRememberReview 5s ease-in-out infinite;
+}
+.dt-home-rebuild .dt-remember-review>b{color:#eff9ff;font-size:clamp(17px,2.2vw,25px);line-height:1;letter-spacing:-.06em}
+.dt-home-rebuild .dt-remember-stars{color:#8de8c1;font-size:18px;letter-spacing:.1em}
+.dt-home-rebuild .dt-remember-review>small{color:#91adbd;font-size:6px;font-weight:850;letter-spacing:.1em;line-height:1.5}
+.dt-home-rebuild .dt-remember-connector{
+  position:absolute;left:49%;top:51%;z-index:5;display:flex;align-items:center;gap:5px;
+  width:48px;height:48px;justify-content:center;border:1px solid rgba(49,213,232,.52);border-radius:50%;
+  color:#8de8c1;background:#0b3047;box-shadow:0 0 0 8px rgba(49,213,232,.06),0 0 24px rgba(49,213,232,.14);
+  animation:dtRememberPulse 2.4s ease-in-out infinite;
+}
+.dt-home-rebuild .dt-remember-connector i{width:3px;height:3px;border-radius:50%;background:#31d5e8}
+.dt-home-rebuild .dt-remember-art-caption{
+  position:absolute;left:20px;right:20px;bottom:17px;display:flex;align-items:center;gap:9px;
+  padding-top:12px;border-top:1px solid rgba(117,190,212,.18);color:#9ab5c6;font-size:7px;font-weight:900;letter-spacing:.14em;
+}
+.dt-home-rebuild .dt-remember-bottom{padding-top:14px;border-top:1px solid rgba(117,190,212,.2)}
+.dt-home-rebuild .dt-remember-section a:focus-visible{outline:2px solid #31d5e8;outline-offset:4px}
+@keyframes dtRememberOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes dtRememberFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes dtRememberReview{0%,100%{translate:0 0}50%{translate:0 8px}}
+@keyframes dtRememberPulse{0%,100%{box-shadow:0 0 0 7px rgba(49,213,232,.05),0 0 20px rgba(49,213,232,.1)}50%{box-shadow:0 0 0 13px rgba(49,213,232,.025),0 0 30px rgba(49,213,232,.2)}}
+@media(max-width:900px){
+  .dt-home-rebuild .dt-remember-main{grid-template-columns:1fr;gap:36px;padding:58px 0}
+  .dt-home-rebuild .dt-remember-copy{max-width:680px}
+  .dt-home-rebuild .dt-remember-art{min-height:410px}
+}
+@media(max-width:560px){
+  .dt-home-rebuild .dt-remember-section{padding:20px 18px 18px!important}
+  .dt-home-rebuild .dt-remember-top,.dt-home-rebuild .dt-remember-bottom{font-size:6px;letter-spacing:.1em}
+  .dt-home-rebuild .dt-remember-top>span:last-child{max-width:45%;text-align:right}
+  .dt-home-rebuild .dt-remember-main{gap:29px;padding:50px 0}
+  .dt-home-rebuild .dt-remember-copy h2{font-size:clamp(51px,13vw,72px)}
+  .dt-home-rebuild .dt-remember-description{font-size:11px;line-height:1.85}
+  .dt-home-rebuild .dt-remember-actions{gap:17px;margin-top:24px}
+  .dt-home-rebuild .dt-remember-art{min-height:340px;border-radius:14px}
+  .dt-home-rebuild .dt-remember-memory-node{top:10%;left:5%;padding:10px 11px}
+  .dt-home-rebuild .dt-remember-memory-node>b{font-size:15px}
+  .dt-home-rebuild .dt-remember-card{left:7%;top:44%;width:53%;padding:13px}
+  .dt-home-rebuild .dt-remember-review{right:5%;top:42%;width:43%;min-height:145px;padding:12px;gap:8px}
+  .dt-home-rebuild .dt-remember-review>b{font-size:18px}
+  .dt-home-rebuild .dt-remember-stars{font-size:15px}
+  .dt-home-rebuild .dt-remember-connector{left:46%;top:52%;width:38px;height:38px}
+  .dt-home-rebuild .dt-remember-art-caption{left:12px;right:12px;bottom:12px;font-size:6px}
+}
+@media(max-width:360px){
+  .dt-home-rebuild .dt-remember-art{min-height:315px}
+  .dt-home-rebuild .dt-remember-memory-node>small{font-size:5px}
+  .dt-home-rebuild .dt-remember-review{min-height:132px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild .dt-remember-section *,
+  .dt-home-rebuild .dt-remember-section *:before,
+  .dt-home-rebuild .dt-remember-section *:after{animation:none!important;transition:none!important}
+}
