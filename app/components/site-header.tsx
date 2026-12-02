@@ -3,30 +3,59 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X, Nfc, LayoutDashboard, MessageCircle } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUpRight, Menu, X, Nfc, LayoutDashboard, MessageCircle, LogIn, LogOut } from "lucide-react";
+import { supabase } from "../../lib/supabase";
+import styles from "./site-header.module.css";
 
 const links = [
-  { label: "Beranda", href: "/" },
-  { label: "Koleksi", href: "/koleksi" },
-  { label: "Cara kerja", href: "/cara-kerja" },
-  { label: "Fitur", href: "/fitur" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Beranda", href: "/", icon: "home" },
+  { label: "Koleksi", href: "/koleksi", icon: "collection" },
+  { label: "Cara kerja", href: "/cara-kerja", icon: "steps" },
+  { label: "Fitur", href: "/fitur", icon: "features" },
+  { label: "FAQ", href: "/faq", icon: "faq" },
 ];
 
 function Brand() {
   return (
-    <Link href="/" className="dt-v3-brand" aria-label="DiTapAja — Beranda">
-      <span className="dt-v3-brand-mark" aria-hidden="true"><i/><i/><i/></span>
-      <span className="dt-v3-brand-word"><b>DiTap<span>Aja</span><i>.</i></b><small>MAKE EVERY TAP COUNT</small></span>
+    <Link href="/" className={styles.brand} aria-label="DiTapAja — Beranda">
+      <span className={styles.brandMark} aria-hidden="true"><i/><i/><i/></span>
+      <span className={styles.brandWord}><b>DiTap<span>Aja</span><i>.</i></b><small>MAKE EVERY TAP COUNT</small></span>
     </Link>
   );
 }
 
+function LinkIcon({ name }: { name: string }) {
+  if (name === "collection") return <Nfc size={17}/>;
+  if (name === "steps") return <ArrowUpRight size={17}/>;
+  if (name === "features") return <LayoutDashboard size={17}/>;
+  if (name === "faq") return <MessageCircle size={17}/>;
+  return <span aria-hidden="true">⌂</span>;
+}
+
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    let alive = true;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (alive) setAuthenticated(Boolean(data.session?.user));
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthenticated(Boolean(session?.user));
+    });
+    return () => {
+      alive = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -50,6 +79,18 @@ export default function SiteHeader() {
     };
   }, [open]);
 
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    const { error } = await supabase.auth.signOut();
+    setSigningOut(false);
+    if (error) return;
+    setAuthenticated(false);
+    setOpen(false);
+    router.replace("/");
+    router.refresh();
+  };
+
   return (
     <>
       <header className="dt-v3-header">
@@ -72,19 +113,45 @@ export default function SiteHeader() {
         </div>
       </header>
       {open && createPortal(
-        <div className="dt-v3-menu-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
-          <section ref={panelRef} id="dt-v3-mobile-menu" className="dt-v3-menu-panel" role="dialog" aria-modal="true" aria-label="Navigasi DiTapAja">
-            <div className="dt-v3-menu-head"><Brand/><button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label="Tutup navigasi"><X size={19}/></button></div>
-            <div className="dt-v3-menu-intro"><small>EXPLORE DITAPAJA</small><h2>Everything<br/><em>starts with a tap.</em></h2></div>
-            <nav className="dt-v3-menu-links" aria-label="Halaman utama">
-              {links.map((item)=><Link key={item.href} href={item.href} onClick={()=>setOpen(false)}><strong>{item.label}</strong><ArrowUpRight size={18}/></Link>)}
-            </nav>
-            <div className="dt-v3-menu-quick">
-              <Link href="/activate" onClick={()=>setOpen(false)}><Nfc size={18}/><span><small>SUDAH PUNYA KARTU?</small><b>Aktivasi kartu</b></span><ArrowUpRight size={16}/></Link>
-              <Link href="/dashboard" onClick={()=>setOpen(false)}><LayoutDashboard size={18}/><span><small>AREA PENGELOLAAN</small><b>Dashboard</b></span><ArrowUpRight size={16}/></Link>
-              <Link href="/login" onClick={()=>setOpen(false)}><LayoutDashboard size={18}/><span><small>AKSES AKUN</small><b>Login</b></span><ArrowUpRight size={16}/></Link>
+        <div className={styles.backdrop} onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+          <section ref={panelRef} id="dt-v3-mobile-menu" className={styles.panel} role="dialog" aria-modal="true" aria-label="Navigasi DiTapAja">
+            <div className={styles.top}>
+              <Brand/>
+              <button ref={closeRef} className={styles.close} type="button" onClick={() => setOpen(false)} aria-label="Tutup navigasi"><X size={19}/></button>
             </div>
-            <a className="dt-v3-menu-contact" href="https://wa.me/6281321778081" target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> Hubungi tim DiTapAja</a>
+
+            <div className={styles.intro}>
+              <span className={styles.kicker}>EXPLORE DITAPAJA</span>
+              <h2 className={styles.heading}>Explore<br/><em>what matters.</em></h2>
+            </div>
+
+            <nav className={styles.nav} aria-label="Halaman DiTapAja">
+              {links.map((item) => (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={pathname === item.href ? "page" : undefined} className={pathname === item.href ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink}>
+                  <strong>{item.label}</strong><ArrowUpRight size={17}/>
+                </Link>
+              ))}
+            </nav>
+
+            <div className={styles.actions}>
+              <Link className={styles.action} href="/activate" onClick={() => setOpen(false)}>
+                <span className={styles.actionIcon}><Nfc size={18}/></span><span className={styles.actionText}>Aktivasi kartu</span><ArrowUpRight size={15}/>
+              </Link>
+              {authenticated ? (
+                <Link className={`${styles.action} ${styles.loginAction}`} href="/dashboard" onClick={() => setOpen(false)}>
+                  <span className={styles.actionIcon}><LayoutDashboard size={17}/></span><span className={styles.actionText}>Dashboard</span><ArrowUpRight size={15}/>
+                </Link>
+              ) : (
+                <Link className={`${styles.action} ${styles.loginAction}`} href="/login" onClick={() => setOpen(false)}>
+                  <span className={styles.actionIcon}><LogIn size={17}/></span><span className={styles.actionText}>Login</span><ArrowUpRight size={15}/>
+                </Link>
+              )}
+            </div>
+
+            <div className={styles.footer}>
+              <span className={styles.footerMark}><i/> DITAPAJA®</span>
+              {authenticated && <button type="button" className={styles.signOut} onClick={handleSignOut} disabled={signingOut}><LogOut size={14}/>{signingOut ? "MEMPROSES…" : "SIGN OUT"}</button>}
+            </div>
           </section>
         </div>,
         document.body
