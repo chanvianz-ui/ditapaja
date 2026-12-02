@@ -1,0 +1,191 @@
+/* DiTapAja — cross-page visual consistency layer.
+   Presentation only: preserve page structure, data flow and interactions. */
+:root{
+  color-scheme:dark;
+  --dt-bg:#07131f;
+  --dt-bg-soft:#0b1b29;
+  --dt-surface:#102536;
+  --dt-surface-raised:#163247;
+  --dt-border:rgba(147,190,205,.16);
+  --dt-border-strong:rgba(147,190,205,.28);
+  --dt-text:#edf8fb;
+  --dt-muted:#9bb3bf;
+  --dt-muted-strong:#7893a1;
+  --dt-cyan:#39d3df;
+  --dt-mint:#79e3c1;
+  --dt-blue:#168f9e;
+}
+html{background:var(--dt-bg)!important;scroll-padding-top:88px}
+body{
+  color:var(--dt-text)!important;
+  background:
+    radial-gradient(ellipse at 82% -18%,rgba(57,211,223,.09),transparent 40rem),
+    var(--dt-bg)!important;
+}
+::selection{color:#04151b;background:var(--dt-mint)}
+:focus-visible{outline-color:var(--dt-cyan)!important}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+
+/* Public pages share the homepage's midnight canvas without flattening layouts. */
+:where(.info-page,.ck-page,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,
+.dt-legal-v2,.dt-order-redesign,.dt-customer-orders,.product-detail-page){
+  color:var(--dt-text);
+}
+:where(.info-page,.ck-page,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,
+.dt-legal-v2,.dt-customer-orders,.product-detail-page){
+  background-color:var(--dt-bg);
+}
+:where(.info-page,.ck-page,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,
+.dt-legal-v2,.dt-order-redesign,.dt-customer-orders,.product-detail-page) :where(h1,h2,h3,h4){
+  text-wrap:balance;
+}
+:where(.info-page,.ck-page,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,
+.dt-legal-v2,.dt-order-redesign,.dt-customer-orders,.product-detail-page) :where(a,button){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(.info-page,.ck-page,.dt-order-redesign,.product-detail-page) :where(article,[class*="panel"],[class*="card"]){
+  border-color:var(--dt-border);
+}
+.info-page :where(.info-content,.info-contact-strip,.info-content-body){
+  color:var(--dt-text);
+}
+.info-page :where(.info-content p,.info-content li){color:var(--dt-muted)}
+.info-page :where(.info-content h2,.info-content h3){color:var(--dt-text)}
+.info-page :where(.info-content a){color:var(--dt-mint)}
+.ck-page :where(.ck-eyebrow,.ck-hero-link){color:var(--dt-cyan)}
+.ck-page :where(.ck-step,.ck-feature,.ck-compatibility){
+  border-color:var(--dt-border)!important;
+  background:linear-gradient(145deg,rgba(16,37,54,.96),rgba(8,23,36,.98))!important;
+}
+.dt-activation-page{
+  background:
+    radial-gradient(ellipse at 82% 0,rgba(57,211,223,.11),transparent 34rem),
+    var(--dt-bg)!important;
+}
+.dt-activation-page :where(a:hover){color:var(--dt-mint)!important}
+.dt-recovery-v2{
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(57,211,223,.13),transparent 34rem),
+    linear-gradient(145deg,#071525 0%,#050b14 68%,#071b25 100%)!important;
+}
+.dt-legal-v2{
+  background:
+    radial-gradient(ellipse at 80% 0,rgba(57,211,223,.09),transparent 34rem),
+    var(--dt-bg)!important;
+}
+.dt-legal-v2-card{
+  border-color:var(--dt-border)!important;
+  background:linear-gradient(150deg,rgba(15,38,59,.97),rgba(7,18,31,.99))!important;
+  color:var(--dt-text)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.28)!important;
+}
+.dt-legal-v2-card :where(h1,h2,strong){color:var(--dt-text)!important}
+.dt-legal-v2-card :where(p,li){color:var(--dt-muted)!important}
+.dt-legal-v2-card a{color:var(--dt-mint)!important}
+
+/* Dashboard subpages: remove the remaining light workspace surfaces. */
+.dt-workspace-page{
+  min-height:100vh!important;
+  color:var(--dt-text)!important;
+  background:
+    radial-gradient(ellipse at 82% -10%,rgba(57,211,223,.09),transparent 34rem),
+    var(--dt-bg)!important;
+}
+.dt-workspace-page :where(header){
+  color:var(--dt-text)!important;
+  background:rgba(7,19,31,.92)!important;
+  border-color:var(--dt-border)!important;
+}
+.dt-workspace-page [class*="bg-white"],
+.dt-workspace-page [class*="bg-slate-50"],
+.dt-workspace-page [class*="bg-blue-50"],
+.dt-workspace-page [class*="bg-indigo-50"],
+.dt-workspace-page [class*="bg-[#edf4ec]"],
+.dt-workspace-page [class*="bg-[#f7f9fc]"],
+.dt-workspace-page [class*="bg-[#f8fafc]"]{
+  background:linear-gradient(145deg,rgba(16,37,54,.98),rgba(8,23,36,.98))!important;
+  color:var(--dt-text)!important;
+}
+.dt-workspace-page [class*="border-slate-"],
+.dt-workspace-page [class*="border-blue-"],
+.dt-workspace-page [class*="border-[#edf1eb]"],
+.dt-workspace-page [class*="border-[#dce7d9]"],
+.dt-workspace-page [class*="border-white"]{
+  border-color:var(--dt-border)!important;
+}
+.dt-workspace-page [class*="text-slate-900"],
+.dt-workspace-page [class*="text-slate-800"],
+.dt-workspace-page [class*="text-slate-700"],
+.dt-workspace-page [class*="text-[#17243b]"],
+.dt-workspace-page [class*="text-[#203329]"]{
+  color:var(--dt-text)!important;
+}
+.dt-workspace-page [class*="text-slate-600"],
+.dt-workspace-page [class*="text-slate-500"],
+.dt-workspace-page [class*="text-slate-400"]{
+  color:var(--dt-muted)!important;
+}
+.dt-workspace-page [class*="text-blue-600"],
+.dt-workspace-page [class*="text-indigo-600"],
+.dt-workspace-page [class*="text-[#557b62]"],
+.dt-workspace-page [class*="text-[#779078]"],
+.dt-workspace-page [class*="text-[#78917a]"]{
+  color:var(--dt-cyan)!important;
+}
+.dt-workspace-page :where(input,select,textarea){
+  color:var(--dt-text)!important;
+  background:#071725!important;
+  border-color:var(--dt-border-strong)!important;
+}
+.dt-workspace-page :where(input,textarea)::placeholder{color:var(--dt-muted-strong)!important}
+.dt-workspace-page [class*="bg-blue-600"],
+.dt-workspace-page [class*="bg-indigo-600"]{
+  color:#06131d!important;
+  background:linear-gradient(115deg,var(--dt-cyan),var(--dt-mint))!important;
+}
+.dt-workspace-page :where(button,a):focus-visible,
+.dt-workspace-page :where(input,select,textarea):focus-visible{
+  outline:2px solid var(--dt-cyan)!important;outline-offset:3px!important;
+}
+.dt-workspace-page [class*="hover:bg-blue-50"]:hover,
+.dt-workspace-page [class*="hover:bg-slate-50"]:hover,
+.dt-workspace-page [class*="hover:bg-red-50"]:hover{
+  background:rgba(57,211,223,.09)!important;
+}
+.dt-workspace-page [class*="hover:text-blue-700"]:hover,
+.dt-workspace-page [class*="hover:text-blue-600"]:hover{
+  color:var(--dt-mint)!important;
+}
+
+/* Customer analytics and the authenticated workspace retain their own information hierarchy. */
+.ci-page{
+  color:var(--dt-text)!important;
+  background:
+    radial-gradient(ellipse at 80% 0,rgba(57,211,223,.09),transparent 34rem),
+    var(--dt-bg)!important;
+}
+:where(.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4){
+  color:var(--dt-text);
+}
+:where(.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4) :where(button,a):focus-visible{
+  outline:2px solid var(--dt-cyan)!important;outline-offset:3px!important;
+}
+:where(.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4) :where(input,select,textarea){
+  accent-color:var(--dt-cyan);
+}
+
+/* Keep mobile layouts inside the viewport and prevent long labels from forcing overflow. */
+:where(.dt-workspace-page,.ci-page,.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4,
+.info-page,.ck-page,.dt-order-redesign,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,.dt-legal-v2){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.dt-workspace-page,.ci-page,.dt-reset-dashboard,.dt-v4,.dt-admin-shell,.dt-admin-v4) *,
+  :where(.info-page,.ck-page,.dt-order-redesign,.dt-activation-page,.dt-auth-v2,.dt-recovery-v2,.dt-legal-v2) *{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
