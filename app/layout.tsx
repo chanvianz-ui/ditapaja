@@ -11,6 +11,7 @@ import "./styles/card-surface-system.css";
 import "./styles/homepage-hybrid-hero.css";
 import "./styles/homepage-interactive-studio.css";
 import "./styles/homepage-final-fix.css";
+import "./styles/site-wide-consistency.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ditapaja.web.id"),
