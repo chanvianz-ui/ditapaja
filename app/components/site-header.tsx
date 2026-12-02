@@ -146,7 +146,7 @@ export default function SiteHeader() {
             </div>
 
             <nav className={styles.nav} aria-label="Halaman DiTapAja">
-              {links.map((item, index) => {
+              {links.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
                 return (
