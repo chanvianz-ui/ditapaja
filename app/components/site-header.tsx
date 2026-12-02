@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, Menu, X, Nfc, LayoutDashboard, MessageCircle, LogIn, LogOut } from "lucide-react";
+import { ArrowUpRight, Menu, X, Nfc, LayoutDashboard, LogIn, LogOut } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import styles from "./site-header.module.css";
 
@@ -23,14 +23,6 @@ function Brand() {
       <span className={styles.brandWord}><b>DiTap<span>Aja</span><i>.</i></b><small>MAKE EVERY TAP COUNT</small></span>
     </Link>
   );
-}
-
-function LinkIcon({ name }: { name: string }) {
-  if (name === "collection") return <Nfc size={17}/>;
-  if (name === "steps") return <ArrowUpRight size={17}/>;
-  if (name === "features") return <LayoutDashboard size={17}/>;
-  if (name === "faq") return <MessageCircle size={17}/>;
-  return <span aria-hidden="true">⌂</span>;
 }
 
 export default function SiteHeader() {
