@@ -12,6 +12,7 @@ import "./styles/homepage-hybrid-hero.css";
 import "./styles/homepage-interactive-studio.css";
 import "./styles/homepage-final-fix.css";
 import "./styles/site-wide-consistency.css";
+import "./styles/homepage-activation-upgrade.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ditapaja.web.id"),
