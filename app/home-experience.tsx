@@ -273,17 +273,11 @@ function HeroExperience() {
       <div className="dt-real-hero-shade" aria-hidden="true" />
       <div className="dt-motion-layout">
         <div className="dt-motion-copy">
-          <span className="dt-real-eyebrow"><i /> NFC REVIEW CARD <b /> DASHBOARD GRATIS</span>
           <h1 id="dt-real-title">Make every<br/>moment <em>count.</em></h1>
           <p>Berikan pelanggan cara yang lebih mudah untuk menemukan dan mengulas bisnismu. Cukup dekatkan ponsel ke kartu.</p>
           <div className="dt-real-actions">
             <a href="#koleksi" className="dt-real-primary">Pilih kartu kamu <ArrowUpRight size={17}/></a>
             <a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <span>↗</span></a>
-          </div>
-          <div className="dt-real-benefits">
-            <span><Nfc size={15}/> NFC + QR</span>
-            <span><Check size={15}/> Tanpa aplikasi</span>
-            <span><Smartphone size={15}/> Dashboard gratis</span>
           </div>
         </div>
 
