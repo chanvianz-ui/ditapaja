@@ -80,23 +80,32 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     '" id="reviewButton" type="button"' + (input.preview ? " disabled" : "") +
     '><span class="review-mark" aria-hidden="true">G</span><span class="review-copy"><b>Berikan ulasan</b><small>Bantu orang lain mengenal bisnis kami</small></span><span class="link-arrow" aria-hidden="true">↗</span></button>';
 
-  const content = (input.preview
+  const previewNote = input.preview
     ? '<div class="preview-note"><i></i> LIVE PREVIEW · HANYA TERLIHAT OLEH KAMU</div>'
-    : "") +
-    '<section class="profile">' +
+    : "";
+  const profileBlock = '<section class="profile">' +
       '<div class="avatar">' + logo + '</div>' +
       '<div class="profile-name"><h1>' + name + '</h1>' +
       (branch ? '<span class="branch">' + branch + '</span>' : '') +
       (address ? '<p class="address">' + address + '</p>' : '') +
       '</div>' +
       '<div class="profile-intro"><h2>' + headline + '</h2><p>' + description + '</p></div>' +
-    '</section>' +
-    '<section class="link-stack" aria-label="Tautan bisnis">' +
+    '</section>';
+  const linksBlock = '<section class="link-stack" aria-label="Tautan bisnis">' +
       '<p class="section-label">CONNECT WITH US</p>' +
       reviewAction + links +
       (!links ? '<div class="empty-links">Tautan bisnis akan tampil di sini.</div>' : '') +
-    '</section>' +
-    '<div class="profile-footer"><span>ONE TAP. ALL YOUR LINKS.</span><span>POWERED BY <b>DiTapAja</b></span></div>';
+    '</section>';
+  const content = theme === "midnight"
+    ? previewNote +
+      '<div class="spotlight-kicker"><span>DITAPAJA / YOUR DIGITAL SPACE</span><i></i></div>' +
+      '<section class="spotlight-hero"><div class="spotlight-copy"><span class="spotlight-label">LET’S CONNECT</span><h2>' + headline + '</h2><p>' + description + '</p></div>' +
+      '<div class="spotlight-profile">' + profileBlock + '</div></section>' +
+      '<section class="spotlight-actions"><p class="section-label">TAKE THE NEXT STEP</p>' + reviewAction + '</section>' +
+      '<section class="spotlight-links"><p class="section-label">FIND US ELSEWHERE</p>' + links + '</section>' +
+      '<div class="profile-footer"><span>BUILT FOR CONNECTION</span><span>POWERED BY <b>DiTapAja</b></span></div>'
+    : previewNote + profileBlock + linksBlock +
+      '<div class="profile-footer"><span>ONE TAP. ALL YOUR LINKS.</span><span>POWERED BY <b>DiTapAja</b></span></div>';
 
   const css = `
     :root{color-scheme:dark;--accent:${accent};--font:${font};--bg:#061522;--panel:#0b2236;--panel2:#102d45;--ink:#effaff;--muted:#91aebe;--line:rgba(133,208,220,.17);--mint:#91e8c2}
@@ -140,6 +149,29 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .profile-footer b{color:#b7dce1}
     .link-card:focus-visible,.review-link:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,white);outline-offset:3px}
     .theme-midnight .experience{border-radius:30px;background:linear-gradient(155deg,#091b2c,#061522)}
+    .theme-midnight .experience{padding:28px 24px 21px;border-color:rgba(85,219,232,.28);background:linear-gradient(145deg,#0a2032,#061522 72%)}
+    .spotlight-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px;color:#83aabd;font-size:8px;font-weight:900;letter-spacing:1.8px}
+    .spotlight-kicker i{width:34px;height:2px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    .spotlight-hero{position:relative;padding:23px 19px 19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(21,62,84,.72),rgba(8,29,47,.75))}
+    .spotlight-copy{position:relative;z-index:1}
+    .spotlight-label{color:var(--mint);font-size:8px;font-weight:900;letter-spacing:2px}
+    .spotlight-copy h2{margin:12px 0 8px;color:var(--ink);font-size:clamp(27px,7vw,37px);font-weight:900;line-height:1.04;letter-spacing:-1.5px;overflow-wrap:anywhere}
+    .spotlight-copy p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+    .spotlight-profile{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+    .spotlight-profile .profile{display:flex;align-items:center;gap:13px;text-align:left}
+    .spotlight-profile .avatar{width:58px;height:58px;flex:0 0 58px;margin:0;padding:3px;box-shadow:none}
+    .spotlight-profile .avatar-fallback{font-size:23px}
+    .spotlight-profile .profile-name{min-width:0}
+    .spotlight-profile .profile-name h1{font-size:16px;letter-spacing:-.4px}
+    .spotlight-profile .branch{margin-top:5px;padding:4px 7px;font-size:8px}
+    .spotlight-profile .address,.spotlight-profile .profile-intro{display:none}
+    .spotlight-actions{margin-top:22px}
+    .spotlight-links{display:grid;gap:10px;margin-top:18px}
+    .spotlight-links .link-card{min-height:58px;border-radius:11px}
+    .spotlight-actions .section-label,.spotlight-links .section-label{text-align:left}
+    .theme-midnight .review-link{min-height:70px;border-radius:12px}
+    .theme-midnight .review-link.is-outline{border-color:var(--accent)}
+    @media(max-width:430px){.theme-midnight .experience{padding:24px 17px 18px}.spotlight-hero{padding:19px 15px 16px}.spotlight-kicker{margin-bottom:22px}}
     .theme-rose .experience{border-radius:18px;background:linear-gradient(155deg,#10283b,#081a2b)}
     .theme-forest .experience{border-radius:36px 36px 18px 18px;background:linear-gradient(155deg,#0d2d36,#071e2a)}
     .theme-rose .link-card,.theme-rose .review-link{border-radius:9px}
