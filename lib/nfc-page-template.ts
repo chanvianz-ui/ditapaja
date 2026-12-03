@@ -1,4 +1,4 @@
-export type NfcTemplate = "ocean" | "midnight" | "rose" | "forest";
+export type NfcTemplate = "ocean" | "midnight";
 
 export type NfcPageVisual = {
   theme?: NfcTemplate;
@@ -25,7 +25,7 @@ const esc = (value: unknown) =>
   }[character] || character));
 
 const validTheme = (value: string | undefined): value is NfcTemplate =>
-  value === "ocean" || value === "midnight" || value === "rose" || value === "forest";
+  value === "ocean" || value === "midnight";
 
 const safeHttpsUrl = (value: string | undefined) => {
   if (!value) return "";
