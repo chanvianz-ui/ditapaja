@@ -20,6 +20,7 @@ export type NfcPageVisual = {
   whatsapp_url?: string;
   instagram_url?: string;
   website_url?: string;
+  custom_links?: Array<{ id?: string; title?: string; url?: string }>;
   preview?: boolean;
 };
 
@@ -86,8 +87,15 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
       '<span class="social-icon">' + socialIcons[label] + '</span></a>'
     ).join("");
   const socialLinks = links ? '<nav class="social-links" aria-label="Media sosial dan website">' + links + '</nav>' : "";
+  const customLinks = (Array.isArray(input.custom_links) ? input.custom_links : [])
+    .filter(item => item && typeof item.title === "string" && typeof item.url === "string")
+    .map(item => ({ title: item.title!.trim().slice(0, 80), url: safeHttpsUrl(item.url) }))
+    .filter(item => item.title && item.url)
+    .map(item => '<a class="link-card custom-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"><span class="link-copy"><b>' + esc(item.title) + '</b></span><span class="link-arrow" aria-hidden="true">↗</span></a>')
+    .join("");
+  const customLinksBlock = customLinks ? '<div class="custom-links" aria-label="Tautan tambahan">' + customLinks + '</div>' : "";
 
-  const googleMark = '<svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2l6.9-5.3Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3c1.6-4.7 6-8.1 11.2-8.1Z"/></svg>';;
+  const googleMark = '<svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/><path fill="#4285F4" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/><path fill="#4285F4" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2l6.9-5.3Z"/><path fill="#4285F4" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3c1.6-4.7 6-8.1 11.2-8.1Z"/></svg>';;
   const reviewAction = '<button class="review-link ' + (input.button_style === "outline" ? "is-outline" : "") +
     '" id="reviewButton" type="button"' + (input.preview ? " disabled" : "") +
     '><span class="review-mark" aria-hidden="true">' + googleMark + '</span><span class="review-copy"><b>Berikan ulasan</b><small>Bantu orang lain mengenal bisnis kami</small></span><span class="link-arrow" aria-hidden="true">↗</span></button>';
@@ -105,7 +113,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     '</section>';
   const linksBlock = '<section class="link-stack" aria-label="Tautan bisnis">' +
       '<p class="section-label">CONNECT WITH US</p>' +
-      reviewAction + socialLinks +
+      reviewAction + customLinksBlock +
     '</section>';
   const content = theme === "midnight"
     ? previewNote +
@@ -113,7 +121,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
       '<section class="spotlight-hero"><div class="spotlight-copy"><span class="spotlight-label">YOUR EXPERIENCE MATTERS</span><h2>' + headline + '</h2><p>' + description + '</p></div>' +
       '<div class="spotlight-primary-action">' + reviewAction + '<span class="spotlight-action-hint">Bagikan pengalamanmu melalui Google Review</span></div>' +
       '<div class="spotlight-profile">' + profileBlock + '</div></section>' +
-      '<section class="spotlight-links"><p class="section-label">TEMUKAN KAMI</p>' + socialLinks + '</section>' +
+      '<section class="spotlight-links"><p class="section-label">TEMUKAN KAMI</p>' + customLinksBlock + '</section>' +
       '<div class="profile-footer"><span>BUILT FOR CONNECTION</span><span>POWERED BY <b>DiTapAja</b></span></div>'
     : previewNote + profileBlock + linksBlock +
       '<div class="profile-footer"><span>ONE TAP. ALL YOUR LINKS.</span><span>POWERED BY <b>DiTapAja</b></span></div>';
@@ -140,6 +148,8 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .link-card,.review-link{font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:67px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,rgba(20,57,80,.95),rgba(10,36,56,.96));color:var(--ink);text-decoration:none;box-shadow:0 7px 20px #0002;transition:transform .18s ease,border-color .18s ease,background .18s ease}
     .link-card:hover,.review-link:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 65%,white);background:linear-gradient(110deg,#17445d,#102f49)}
     .link-icon,.review-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,#0b2236);color:var(--mint);font-size:19px;font-weight:850}
+    .custom-links{display:grid;gap:10px}
+    .custom-link{min-height:58px}
     .social-links{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
     .social-link{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--bg) 70%,#173b50);color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
     .social-link:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,white);background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
