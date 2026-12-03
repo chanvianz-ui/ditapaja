@@ -12,14 +12,14 @@ type Card = { id: string; card_name: string | null; public_code: string; active:
 type Settings = {
   id?: string; card_id: string; is_published: boolean; headline: string; description: string;
   theme: "ocean" | "midnight"; background_style: "solid" | "gradient" | "aurora"; background_color: string; text_color: string; muted_text_color: string; font_family: "Manrope" | "DM Sans" | "Arial" | "Georgia"; accent_color: string;
-  button_style: "solid" | "outline"; logo_url: string | null; logo_size: number; logo_position: "left" | "center" | "right"; whatsapp_url: string; instagram_url: string; website_url: string; custom_links: CustomLink[];
+  button_style: "solid" | "outline"; logo_url: string | null; logo_size: number; logo_position: "left" | "center" | "right"; whatsapp_url: string; instagram_url: string; website_url: string; tiktok_url: string; custom_links: CustomLink[];
 };
 const defaults = (cardId: string): Settings => ({
   card_id: cardId, is_published: false, headline: "Bagikan pengalaman kamu",
   description: "Terima kasih sudah berkunjung. Kami menghargai ulasan dan dukungan kamu.",
   theme: "ocean", background_style: "aurora", background_color: "#071b2b", text_color: "#effaff", muted_text_color: "#91aebe", font_family: "Manrope", accent_color: "#2878e8", button_style: "solid",
   logo_url: null, logo_size: 72, logo_position: "center",
-  whatsapp_url: "", instagram_url: "", website_url: "", custom_links: []
+  whatsapp_url: "", instagram_url: "", website_url: "", tiktok_url: "", custom_links: []
 });
 const themes = [
   { id: "ocean", label: "Profile", description: "Profil terpusat dengan daftar tautan vertikal.", bg: "#0b2236", ink: "#effaff" },
@@ -85,7 +85,7 @@ export default function LandingPageEditor() {
       setSettingsLoading(true);
       setError(""); setNotice("");
       const { data, error: readError } = await supabase.from("nfc_card_pages")
-        .select("id,card_id,is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,custom_links")
+        .select("id,card_id,is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,tiktok_url,custom_links")
         .eq("card_id", selectedCardId).eq("user_id", userId).maybeSingle();
       if (!alive) return;
       if (readError) {
@@ -94,7 +94,7 @@ export default function LandingPageEditor() {
           : "Pengaturan halaman gagal dimuat: " + readError.message);
         setSettings(defaults(selectedCardId));
       } else {
-        setSettings(data ? { ...defaults(selectedCardId), ...data, whatsapp_url: data.whatsapp_url || "", instagram_url: data.instagram_url || "", website_url: data.website_url || "", custom_links: Array.isArray(data.custom_links) ? data.custom_links : [] } as Settings : defaults(selectedCardId));
+        setSettings(data ? { ...defaults(selectedCardId), ...data, whatsapp_url: data.whatsapp_url || "", instagram_url: data.instagram_url || "", website_url: data.website_url || "", tiktok_url: data.tiktok_url || "", custom_links: Array.isArray(data.custom_links) ? data.custom_links : [] } as Settings : defaults(selectedCardId));
       }
       if (alive) setSettingsLoading(false);
     }
@@ -171,7 +171,7 @@ export default function LandingPageEditor() {
   async function save(event: React.FormEvent) {
     event.preventDefault(); setSaving(true); setError(""); setNotice("");
     if (!selectedCard || !selectedCard.active) { setError("Pilih kartu NFC yang aktif untuk menerbitkan halaman."); setSaving(false); return; }
-    if (!settings.custom_links.every(link => link.title.trim().length > 0 && link.title.length <= 80 && link.url.length <= 2048 && validOptionalUrl(link.url) && link.url.trim().length > 0)) {
+    if (![settings.whatsapp_url, settings.instagram_url, settings.website_url, settings.tiktok_url].every(validOptionalUrl) || !settings.custom_links.every(link => link.title.trim().length > 0 && link.title.length <= 80 && link.url.length <= 2048 && validOptionalUrl(link.url) && link.url.trim().length > 0)) {
       setError("Setiap tautan harus memiliki judul (maksimal 80 karakter) dan URL HTTPS yang valid."); setSaving(false); return;
     }
     if (![settings.accent_color, settings.background_color, settings.text_color, settings.muted_text_color].every(color => /^#[0-9a-fA-F]{6}$/.test(color))) {
@@ -185,7 +185,8 @@ export default function LandingPageEditor() {
       logo_url: settings.logo_url, logo_size: settings.logo_size, logo_position: settings.logo_position,
       whatsapp_url: settings.whatsapp_url.trim() || null,
       instagram_url: settings.instagram_url.trim() || null,
-      website_url: null,
+      website_url: settings.website_url.trim() || null,
+      tiktok_url: settings.tiktok_url.trim() || null,
       custom_links: settings.custom_links.map(link => ({ id: link.id, title: link.title.trim(), url: link.url.trim() })),
       updated_at: new Date().toISOString()
     };
@@ -222,6 +223,7 @@ export default function LandingPageEditor() {
     whatsapp_url: settings.whatsapp_url,
     instagram_url: settings.instagram_url,
     website_url: settings.website_url,
+    tiktok_url: settings.tiktok_url,
     custom_links: settings.custom_links,
     preview: true,
   }), [settings, businessName, branchName, branchAddress]);
@@ -292,17 +294,27 @@ export default function LandingPageEditor() {
                 </div>}
                 {editorSection === "links" && <div className="space-y-6">
                   <div className="studio-setting-group">
-                    <h3>Daftar tautan</h3>
-                    <p>Tambahkan tautan sebanyak yang kamu perlukan. Judul dan alamat setiap tautan bisa diubah bebas.</p>
+                    <h3>4 ikon utama</h3>
+                    <p>Empat ikon ini ditampilkan terpisah dari tombol tambahan.</p>
+                    <div className="space-y-3">
+                      <label className="studio-label">WhatsApp<input type="url" value={settings.whatsapp_url} onChange={e=>update("whatsapp_url",e.target.value)} className="studio-field" placeholder="https://wa.me/628..."/></label>
+                      <label className="studio-label">Instagram<input type="url" value={settings.instagram_url} onChange={e=>update("instagram_url",e.target.value)} className="studio-field" placeholder="https://instagram.com/username"/></label>
+                      <label className="studio-label">Website<input type="url" value={settings.website_url} onChange={e=>update("website_url",e.target.value)} className="studio-field" placeholder="https://website.com"/></label>
+                      <label className="studio-label">TikTok<input type="url" value={settings.tiktok_url} onChange={e=>update("tiktok_url",e.target.value)} className="studio-field" placeholder="https://tiktok.com/@username"/></label>
+                    </div>
+                  </div>
+                  <div className="studio-setting-group">
+                    <h3>Daftar tombol tambahan</h3>
+                    <p>Tambahkan tombol sebanyak yang kamu perlukan. Ikon menyesuaikan judul, misalnya Reservasi memakai ikon kalender dan Menu memakai ikon menu.</p>
                     <div className="space-y-3">
                       {settings.custom_links.map((link, index) => <div key={link.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
-                        <div className="flex items-center justify-between gap-3"><b className="text-sm">Tautan {index + 1}</b><button type="button" className="studio-quiet-button" onClick={() => update("custom_links", settings.custom_links.filter(item => item.id !== link.id))}>Hapus</button></div>
-                        <label className="studio-label">Teks tautan<input value={link.title} maxLength={80} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, title: e.target.value } : item))} className="studio-field" placeholder="Contoh: Menu, Reservasi, WhatsApp"/></label>
-                        <label className="studio-label">Alamat URL<input type="url" value={link.url} maxLength={2048} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, url: e.target.value } : item))} className="studio-field" placeholder="https://..."/></label>
+                        <div className="flex items-center justify-between gap-3"><b className="text-sm">Tombol {index + 1}</b><button type="button" className="studio-quiet-button" onClick={() => update("custom_links", settings.custom_links.filter(item => item.id !== link.id))}>Hapus</button></div>
+                        <label className="studio-label">Judul tombol<input value={link.title} maxLength={80} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, title: e.target.value } : item))} className="studio-field" placeholder="Contoh: Reservasi, Menu, Lokasi, Pesan Sekarang"/></label>
+                        <label className="studio-label">Alamat URL tombol<input type="url" value={link.url} maxLength={2048} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, url: e.target.value } : item))} className="studio-field" placeholder="https://..."/></label>
                         <div className="flex justify-end gap-2"><button type="button" className="studio-quiet-button" disabled={index === 0} onClick={() => { const next = [...settings.custom_links]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; update("custom_links", next); }}>Naik</button><button type="button" className="studio-quiet-button" disabled={index === settings.custom_links.length - 1} onClick={() => { const next = [...settings.custom_links]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; update("custom_links", next); }}>Turun</button></div>
                       </div>)}
-                      <button type="button" className="studio-primary-button" onClick={() => update("custom_links", [...settings.custom_links, { id: crypto.randomUUID(), title: "", url: "" }])}>+ Tambah tautan</button>
-                      {settings.custom_links.length === 0 && <p className="text-sm opacity-70">Belum ada tautan. Tambahkan tautan pertama kamu.</p>}
+                      <button type="button" className="studio-primary-button" onClick={() => update("custom_links", [...settings.custom_links, { id: crypto.randomUUID(), title: "", url: "" }])}>+ Tambah tombol</button>
+                      {settings.custom_links.length === 0 && <p className="text-sm opacity-70">Belum ada tautan. Tambahkan tombol pertama kamu.</p>}
                     </div>
                   </div>
                   <label className="studio-publish-toggle"><input type="checkbox" checked={settings.is_published} onChange={e=>update("is_published",e.target.checked)} disabled={!selectedCard?.active}/><span><b>Terbitkan halaman kustom</b><small>Pelanggan akan melihat halaman yang kamu atur. Jika dimatikan, halaman NFC menggunakan tampilan standar DiTapAja.</small></span></label>
