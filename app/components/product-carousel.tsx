@@ -123,6 +123,18 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     });
   }, [updateActiveSlide]);
 
+  const handleSpotlightMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
+  };
+
+  const resetSpotlight = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.removeProperty("--spotlight-x");
+    event.currentTarget.style.removeProperty("--spotlight-y");
+  };
+
   useEffect(() => {
     const initialFrame = window.requestAnimationFrame(updateActiveSlide);
     return () => {
@@ -134,7 +146,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
         clearTimeout(clickGuardTimerRef.current);
       }
     };
-  }, []);
+  }, [updateActiveSlide]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -286,7 +298,11 @@ export default function ProductCarousel({ products }: { products: readonly Produ
         onScroll={handleScroll}
         onWheel={handleWheel}
         onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
+        onPointerMove={(event) => {
+          handleSpotlightMove(event);
+          handlePointerMove(event);
+        }}
+        onPointerLeave={resetSpotlight}
         onPointerUp={finishPointer}
         onPointerCancel={finishPointer}
         onLostPointerCapture={() => { dragRef.current = null; }}
@@ -340,7 +356,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
         </div>
       </div>
 
-      <div className={styles.selectedRow} aria-live="polite" aria-atomic="true">
+      <div key={activeProduct.slug} className={styles.selectedRow} aria-live="polite" aria-atomic="true">
         <div className={styles.selectedCopy}>
           <span>DESAIN TERPILIH</span>
           <strong>{activeProduct.name}</strong>
