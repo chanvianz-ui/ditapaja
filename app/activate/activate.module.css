@@ -10,7 +10,7 @@
 .intro>p{max-width:520px;margin:0;color:#a7bdcb;font-size:14px;line-height:1.8}
 .workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);overflow:hidden;border:1px solid rgba(111,205,215,.19);border-radius:22px;background:linear-gradient(130deg,rgba(12,34,52,.97),rgba(7,25,41,.96));box-shadow:0 30px 90px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04)}
 .formPanel{min-width:0;padding:clamp(24px,4vw,48px);border-right:1px solid rgba(111,205,215,.14)}
-.panelTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panelTop{display:flex;align-items:center;justify-content:flex-start;gap:12px}
 .panelIcon{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(49,213,232,.24);border-radius:13px;color:#7be1df;background:rgba(49,213,232,.08)}
 .panelStatus{display:inline-flex;align-items:center;gap:8px;color:#7ea6b8;font-size:8px;font-weight:900;letter-spacing:.14em}
 .panelStatus i,.visualTag i{width:6px;height:6px;border-radius:50%;background:#8de8c1;box-shadow:0 0 12px rgba(141,232,193,.7)}
