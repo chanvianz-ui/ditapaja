@@ -21,6 +21,12 @@ export type NfcPageVisual = {
   instagram_url?: string;
   website_url?: string;
   tiktok_url?: string;
+  whatsapp_icon_color?: string;
+  whatsapp_icon_bg?: string;
+  instagram_icon_color?: string;
+  instagram_icon_bg?: string;
+  social_icon_size?: number;
+  social_icon_shape?: "rounded" | "circle" | "square";
   custom_links?: Array<{ id?: string; title?: string; url?: string }>;
   preview?: boolean;
 };
@@ -78,6 +84,12 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     Website: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
     TikTok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.1a4.1 4.1 0 1 1-3.5-4.05M14 3c.5 3.1 2.4 5 5.5 5.2"/></svg>'
   };
+  const socialIconSize = Math.min(36, Math.max(14, Number(input.social_icon_size) || 22));
+  const socialIconShape = input.social_icon_shape === "circle" ? "50%" : input.social_icon_shape === "square" ? "7px" : "15px";
+  const waColor = safeColor(input.whatsapp_icon_color, "#25D366");
+  const waBg = safeColor(input.whatsapp_icon_bg, "#102D45");
+  const igColor = safeColor(input.instagram_icon_color, "#E1306C");
+  const igBg = safeColor(input.instagram_icon_bg, "#102D45");
   const socialLinks = ([
     ["WhatsApp", safeHttpsUrl(input.whatsapp_url)],
     ["Instagram", safeHttpsUrl(input.instagram_url)],
@@ -86,7 +98,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
   ] as [string, string][])
     .filter(item => Boolean(item[1]))
     .map(([label, url]) =>
-      '<a class="social-link social-' + label.toLowerCase() + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
+      '<a class="social-link social-' + label.toLowerCase() + '" style="--social-color:' + (label === "WhatsApp" ? waColor : label === "Instagram" ? igColor : textColor) + ';--social-bg:' + (label === "WhatsApp" ? waBg : label === "Instagram" ? igBg : "#102D45") + ';--social-size:' + socialIconSize + 'px;--social-radius:' + socialIconShape + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
       '<span class="social-icon">' + socialIcons[label] + '</span></a>'
     ).join("");
   const socialLinksBlock = socialLinks ? '<nav class="social-links" aria-label="Tautan sosial utama">' + socialLinks + '</nav>' : "";
@@ -170,9 +182,9 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .custom-link-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .social-tiktok .social-icon svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
     .social-links{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
-    .social-link{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--bg) 70%,#173b50);color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .social-link{display:grid;place-items:center;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--social-color,var(--line)) 28%,var(--line));border-radius:var(--social-radius,15px);background:var(--social-bg,color-mix(in srgb,var(--bg) 70%,#173b50));color:var(--social-color,var(--ink));text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
     .social-link:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,white);background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
-    .social-icon,.social-icon svg{display:block;width:22px;height:22px}
+    .social-icon,.social-icon svg{display:block;width:var(--social-size,22px);height:var(--social-size,22px)}
     .social-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .social-whatsapp .social-icon svg{fill:currentColor;stroke:none}
     .social-instagram .social-icon svg{stroke-width:1.9}
