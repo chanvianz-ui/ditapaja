@@ -168,8 +168,8 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
         <section className="dt-auth-v2-panel" aria-label={mode === "login" ? "Masuk ke akun" : "Buat akun"}>
           <div className="dt-auth-v2-intro">
             <p className="dt-auth-v2-eyebrow">{mode === "login" ? "AKSES AKUN" : "AKUN BARU"}</p>
-            <h1>{mode === "login" ? "Selamat datang." : "Buat akun."}</h1>
-            <p>{mode === "login" ? "Masuk untuk melanjutkan." : "Isi detail berikut untuk memulai."}</p>
+            <h1>{mode === "login" ? "Lanjutkan dari sini." : "Buat akun."}</h1>
+            <p>{mode === "login" ? "Masuk untuk mengelola kartu dan aktivitas bisnismu." : "Isi detail berikut untuk memulai."}</p>
           </div>
 
           <nav className="dt-auth-v2-tabs" aria-label="Pilih masuk atau daftar">
