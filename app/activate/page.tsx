@@ -82,7 +82,7 @@ export default function ActivateCardPage() {
             <section className={styles.formPanel} aria-labelledby="activation-title">
               <div className={styles.panelTop}>
                 <span className={styles.panelIcon}><KeyRound size={20} /></span>
-                <span className={styles.panelStatus}><i /> SECURE ACTIVATION</span>
+                
               </div>
               <div className={styles.formHeading}>
                 <span>LANGKAH 01 / VERIFIKASI KARTU</span>
@@ -141,7 +141,7 @@ export default function ActivateCardPage() {
                   <div><small>YOUR BUSINESS</small><strong>ONE TAP<br /><em>AWAY.</em></strong></div>
                   <span className={styles.cardFoot}><span>NFC + QR READY</span><span>DTJ®</span></span>
                 </div>
-                <span className={styles.visualTag}><i /> READY TO CONNECT</span>
+                
               </div>
               <div className={styles.sideCopy}>
                 <span>HOW IT WORKS</span>
