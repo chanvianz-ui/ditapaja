@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, ClipboardList, Users, KeyRound, Bell, LogOut, Menu, X, ShieldCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -16,11 +17,14 @@ const items = [
 
 export default function AdminMenu() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -80,7 +84,7 @@ export default function AdminMenu() {
         aria-expanded={open} aria-haspopup="dialog" className={styles.trigger}>
         <Menu size={19} strokeWidth={2}/>
       </button>
-      {open && (
+      {open && mounted && createPortal(
         <div className={styles.overlay}>
           <button type="button" className={styles.backdrop} aria-label="Tutup menu admin" onClick={() => setOpen(false)}/>
           <section id="admin-navigation-dialog" ref={panelRef} role="dialog" aria-modal="true"
@@ -115,7 +119,8 @@ export default function AdminMenu() {
               {loggingOut ? "Keluar..." : "Keluar"}
             </button>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
