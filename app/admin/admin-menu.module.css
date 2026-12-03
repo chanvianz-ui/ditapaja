@@ -1,21 +1,25 @@
-.trigger{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--dt-line-strong);border-radius:13px;background:linear-gradient(145deg,#15344d,#0b1c2d);color:var(--dt-cyan);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:.18s}
+.trigger{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid rgba(126,215,227,.24);border-radius:12px;background:linear-gradient(145deg,#15344d,#0b1c2d);color:#8be5e8;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:border-color .18s,background .18s,transform .18s;touch-action:manipulation}
 .trigger:hover{border-color:rgba(57,216,232,.55);background:#173b53;transform:translateY(-1px)}
-.trigger:focus-visible,.close:focus-visible,.navLink:focus-visible,.logout:focus-visible{outline:2px solid var(--dt-cyan);outline-offset:3px}
-.overlay{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end;background:rgba(2,8,16,.78);backdrop-filter:blur(10px);overscroll-behavior:contain}
-.panel{display:flex;flex-direction:column;width:min(390px,92vw);height:100%;padding:26px;border-left:1px solid var(--dt-line-strong);background:radial-gradient(ellipse at 90% 0%,rgba(57,216,232,.14),transparent 34%),linear-gradient(160deg,#0c2035,#050b14 78%);color:var(--dt-ink);box-shadow:-28px 0 90px #0009;animation:enter .24s cubic-bezier(.2,.8,.2,1)}
-@keyframes enter{from{opacity:.7;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--dt-line)}
-.brand{display:flex;align-items:center;gap:12px}.brandMark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(57,216,232,.34);border-radius:14px;background:linear-gradient(145deg,#163b55,#0a1b2c);color:var(--dt-cyan)}
-.brandCopy{display:grid;gap:4px}.brandCopy b{color:var(--dt-ink);font-size:14px;font-weight:850;letter-spacing:-.03em}.brandCopy small{color:var(--dt-dim);font-size:8px;font-weight:850;letter-spacing:1.6px}
-.close{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--dt-line);border-radius:12px;background:var(--dt-panel);color:var(--dt-muted);cursor:pointer}
-.label{margin:29px 0 12px;padding:0 9px;color:var(--dt-mint);font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
-.nav{display:grid;gap:7px}.navLink{display:flex;align-items:center;gap:13px;min-height:50px;padding:0 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--dt-muted);text-align:left;font-size:12px;font-weight:720;cursor:pointer;transition:.16s}
-.navLink:hover{border-color:rgba(57,216,232,.2);background:rgba(57,216,232,.075);color:var(--dt-ink)}
-.navActive{border-color:rgba(57,216,232,.25);background:linear-gradient(100deg,rgba(57,216,232,.15),rgba(120,240,195,.05));color:var(--dt-ink);box-shadow:inset 3px 0 var(--dt-cyan)}
-.navActive .navIcon{color:var(--dt-cyan)}
-.navIcon{width:18px;height:18px;color:var(--dt-dim)}
-.spacer{flex:1}.access{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--dt-line);border-radius:15px;background:rgba(16,38,61,.72)}
-.accessIcon{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(120,240,195,.22);border-radius:11px;background:var(--dt-mint-soft);color:var(--dt-mint)}
-.accessCopy{display:grid;gap:4px}.accessCopy b{color:var(--dt-ink);font-size:11px}.accessCopy small{color:var(--dt-muted);font-size:9px;line-height:1.55}
-.logout{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:10px;padding:0 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--dt-muted);font-size:11px;font-weight:800;text-align:left;cursor:pointer}.logout:hover{background:rgba(255,130,149,.09);color:#ffc0ca}
-@media(prefers-reduced-motion:reduce){.panel{animation:none}.trigger,.navLink{transition:none}}
+.trigger:focus-visible,.close:focus-visible,.navLink:focus-visible,.logout:focus-visible{outline:2px solid #39d8e8;outline-offset:3px}
+.overlay{position:fixed;inset:0;z-index:10000;display:flex;justify-content:flex-end;overflow:hidden;background:rgba(2,8,16,.68);backdrop-filter:blur(5px);overscroll-behavior:contain}
+.backdrop{position:absolute;inset:0;z-index:0;width:100%;height:100%;border:0;background:transparent;cursor:default;touch-action:manipulation}
+.panel{position:relative;z-index:1;display:flex;flex-direction:column;width:min(390px,100%);height:100%;height:100dvh;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:calc(22px + env(safe-area-inset-top)) 24px calc(18px + env(safe-area-inset-bottom));border-left:1px solid rgba(126,215,227,.2);background:radial-gradient(ellipse at 90% 0%,rgba(57,216,232,.14),transparent 34%),linear-gradient(160deg,#0c2035,#050b14 78%);color:#edf7ff;box-shadow:-28px 0 90px #0009;animation:enter .22s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+@keyframes enter{from{opacity:.7;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.top{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding-bottom:21px;border-bottom:1px solid rgba(153,184,215,.14)}
+.brand{display:flex;align-items:center;gap:12px}.brandMark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(57,216,232,.34);border-radius:14px;background:linear-gradient(145deg,#163b55,#0a1b2c);color:#39d8e8}
+.brandCopy{display:grid;gap:4px}.brandCopy b{color:#edf7ff;font-size:14px;font-weight:850;letter-spacing:-.03em}.brandCopy small{color:#7896b0;font-size:8px;font-weight:850;letter-spacing:1.6px}
+.close{display:grid;flex:none;place-items:center;width:42px;height:42px;border:1px solid rgba(153,184,215,.17);border-radius:12px;background:#10263c;color:#b7cadd;cursor:pointer;touch-action:manipulation}
+.label{margin:27px 0 12px;padding:0 8px;color:#81dbba;font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.nav{display:grid;flex:none;gap:7px}.navLink{display:flex;width:100%;min-height:50px;align-items:center;gap:13px;padding:0 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:#9bb2c7;text-align:left;font-size:12px;font-weight:720;cursor:pointer;transition:background .16s,border-color .16s,color .16s;touch-action:manipulation}
+.navLink:hover{border-color:rgba(57,216,232,.2);background:rgba(57,216,232,.075);color:#edf7ff}
+.navActive{border-color:rgba(57,216,232,.25);background:linear-gradient(100deg,rgba(57,216,232,.15),rgba(120,240,195,.05));color:#edf7ff;box-shadow:inset 3px 0 #39d8e8}
+.navActive .navIcon{color:#39d8e8}.navIcon{width:18px;height:18px;flex:none;color:#7896b0}
+.spacer{flex:1;min-height:22px}.access{display:flex;flex:none;align-items:center;gap:12px;padding:15px;border:1px solid rgba(153,184,215,.15);border-radius:15px;background:rgba(16,38,61,.72)}
+.accessIcon{display:grid;flex:none;place-items:center;width:36px;height:36px;border:1px solid rgba(120,240,195,.22);border-radius:11px;background:rgba(120,240,195,.09);color:#78f0c3}
+.accessCopy{display:grid;gap:4px}.accessCopy b{color:#edf7ff;font-size:11px}.accessCopy small{color:#9bb2c7;font-size:9px;line-height:1.55}
+.logout{display:flex;flex:none;align-items:center;gap:10px;width:100%;min-height:46px;margin-top:10px;padding:0 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9bb2c7;font-size:11px;font-weight:800;text-align:left;cursor:pointer;touch-action:manipulation}.logout:hover{background:rgba(255,130,149,.09);color:#ffc0ca}.logout:disabled{opacity:.55;cursor:wait}
+.logoutSpinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){.panel{width:min(360px,100%);padding-left:19px;padding-right:19px;border-left:0;border-radius:18px 0 0 18px}.trigger{width:40px;height:40px}}
+@media(max-height:560px){.panel{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}.label{margin-top:15px}.top{padding-bottom:13px}.nav{gap:4px}.navLink{min-height:43px}.spacer{min-height:10px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.trigger,.navLink{transition:none}.logoutSpinner{animation:none}}
