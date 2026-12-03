@@ -286,7 +286,6 @@ function HeroExperience() {
         <div className={"dt-motion-stage dt-motion-stage-v2" + (connected ? " is-connected" : "")}>
           <div className="dt-motion-stage-top">
             <span>DITAPAJA / PRODUCT EXPERIENCE</span>
-            <span><i/> {connected ? "NFC CONNECTED" : "INTERACTIVE PREVIEW"}</span>
           </div>
           <div className="dt-motion-ambient dt-motion-ambient-one" aria-hidden="true"/>
           <div className="dt-motion-ambient dt-motion-ambient-two" aria-hidden="true"/>
