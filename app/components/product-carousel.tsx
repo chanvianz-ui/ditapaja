@@ -96,9 +96,15 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     let closestIndex = 0;
     let closestDistance = Number.POSITIVE_INFINITY;
 
+    const halfWidth = Math.max(viewport.clientWidth / 2, 1);
     slides.forEach((slide) => {
       const rect = slide.getBoundingClientRect();
-      const distance = Math.abs(rect.left + rect.width / 2 - viewportCenter);
+      const signedDistance = (rect.left + rect.width / 2 - viewportCenter) / halfWidth;
+      const normalized = Math.max(-1.35, Math.min(1.35, signedDistance));
+      const distance = Math.abs(signedDistance);
+      slide.style.setProperty("--slide-offset", normalized.toFixed(3));
+      slide.style.setProperty("--slide-depth", `${Math.max(0, 1 - Math.min(distance, 1)) * 22}px`);
+      slide.style.setProperty("--slide-scale", String(1 - Math.min(distance, 1) * 0.045));
       if (distance < closestDistance) {
         closestDistance = distance;
         closestIndex = Number(slide.dataset.slideIndex ?? 0);
@@ -187,9 +193,10 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     const viewport = viewportRef.current;
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
 
-    const dominantDelta = Math.abs(event.deltaY) > Math.abs(event.deltaX)
-      ? event.deltaY
-      : event.deltaX;
+    // Preserve normal page scrolling; only horizontal trackpad input or Shift+wheel moves the catalog.
+    const isHorizontalGesture = Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey;
+    if (!isHorizontalGesture) return;
+    const dominantDelta = event.shiftKey && Math.abs(event.deltaX) < 1 ? event.deltaY : event.deltaX;
     if (Math.abs(dominantDelta) < 1) return;
 
     event.preventDefault();
