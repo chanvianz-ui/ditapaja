@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { renderNfcPageDocument } from "@/lib/nfc-page-template";
 import "./page-studio.css";
 
-type CustomLink = { id: string; title: string; url: string };
+type CustomLink = { id: string; title: string; note?: string; url: string };
 type Card = { id: string; card_name: string | null; public_code: string; active: boolean; location_id?: string | null };
 type Settings = {
   id?: string; card_id: string; is_published: boolean; headline: string; description: string;
@@ -345,11 +345,12 @@ export default function LandingPageEditor() {
                       {settings.custom_links.map((link, index) => <div key={link.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
                         <div className="flex items-center justify-between gap-3"><b className="text-sm">Tombol {index + 1}</b><button type="button" className="studio-quiet-button" onClick={() => update("custom_links", settings.custom_links.filter(item => item.id !== link.id))}>Hapus</button></div>
                         {(() => { const { label, Icon } = customLinkIcon(link.title); return <div className="studio-custom-icon-preview" aria-live="polite"><span><Icon size={19} strokeWidth={2}/></span><div><b>Ikon otomatis</b><small>{label} · berubah mengikuti judul tombol</small></div></div>; })()}
-                        <label className="studio-label">Judul tombol <small className="studio-inline-note">• Ikon otomatis mengikuti judul</small><input value={link.title} maxLength={80} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, title: e.target.value } : item))} className="studio-field" placeholder="Contoh: Reservasi, Menu, Lokasi, Pesan Sekarang"/></label>
+                        <label className="studio-label">Judul tautan<input value={link.title} maxLength={80} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, title: e.target.value } : item))} className="studio-field" placeholder="Contoh: Reservasi, Menu, Lokasi, Pesan Sekarang"/></label>
+                        <label className="studio-label">Catatan singkat (opsional)<input value={link.note || ""} maxLength={100} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, note: e.target.value } : item))} className="studio-field" placeholder="Contoh: Klik di sini untuk lihat menu"/></label>
                         <label className="studio-label">Alamat URL tombol<input type="url" value={link.url} maxLength={2048} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, url: e.target.value } : item))} className="studio-field" placeholder="https://..."/></label>
                         <div className="flex justify-end gap-2"><button type="button" className="studio-quiet-button" disabled={index === 0} onClick={() => { const next = [...settings.custom_links]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; update("custom_links", next); }}>Naik</button><button type="button" className="studio-quiet-button" disabled={index === settings.custom_links.length - 1} onClick={() => { const next = [...settings.custom_links]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; update("custom_links", next); }}>Turun</button></div>
                       </div>)}
-                      <button type="button" className="studio-primary-button" onClick={() => update("custom_links", [...settings.custom_links, { id: crypto.randomUUID(), title: "", url: "" }])}>+ Tambah tombol</button>
+                      <button type="button" className="studio-primary-button" onClick={() => update("custom_links", [...settings.custom_links, { id: crypto.randomUUID(), title: "", note: "", url: "" }])}>+ Tambah tombol</button>
                       {settings.custom_links.length === 0 && <p className="text-sm opacity-70">Belum ada tautan. Tambahkan tombol pertama kamu.</p>}
                     </div>
                   </div>
