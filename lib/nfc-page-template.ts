@@ -193,7 +193,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .social-link:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,white);outline-offset:3px}
     .link-copy,.review-copy{display:grid;gap:4px;min-width:0;text-align:left}
     .link-copy b,.review-copy b{color:var(--ink);font-size:12px;font-weight:850}
-    .link-copy small{color:var(--muted)}.review-copy small{color:var(--muted);font-size:9px;line-height:1.35}
+    .link-copy small{color:var(--muted);font-size:10px;line-height:1.4;font-weight:500}.review-copy small{color:var(--muted);font-size:9px;line-height:1.35}
     .link-arrow{margin-left:auto;color:var(--accent);font-size:17px;font-weight:800}
     .review-link{min-height:76px;border:1px solid rgba(145,232,194,.42);border-radius:18px;background:linear-gradient(112deg,#f8fcff 0%,#eaf5fa 58%,#dff6ee 100%);color:#102b40;box-shadow:0 14px 34px rgba(0,0,0,.2),0 0 0 1px rgba(255,255,255,.12) inset;overflow:hidden}
     .review-link:before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.72) 48%,transparent 76%);transform:translateX(-110%);transition:transform .65s ease}
