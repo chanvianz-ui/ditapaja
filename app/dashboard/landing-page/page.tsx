@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Eye, Loader2, Save, Smartphone, Monitor, ImagePlus } from "lucide-react";
+import { ArrowLeft, Eye, Loader2, Save, Smartphone, Monitor, ImagePlus, CalendarDays, Utensils, MapPin, ShoppingBag, Truck, Phone, Instagram, MessageCircle, Music2, Youtube, Ticket, Link2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { renderNfcPageDocument } from "@/lib/nfc-page-template";
 import "./page-studio.css";
@@ -35,6 +35,22 @@ function escapePreviewHtml(value: string) {
 function validOptionalUrl(value: string) {
   if (!value.trim()) return true;
   try { const url = new URL(value); return url.protocol === "https:"; } catch { return false; }
+}
+
+function customLinkIcon(title: string) {
+  const value = title.toLowerCase();
+  if (/reserv|booking|appointment|jadwal/.test(value)) return { label: "Reservasi", Icon: CalendarDays };
+  if (/menu|makanan|food|drink|minuman/.test(value)) return { label: "Menu", Icon: Utensils };
+  if (/maps|lokasi|alamat|direction|arah/.test(value)) return { label: "Lokasi", Icon: MapPin };
+  if (/order|pesan|belanja|shop|produk|catalog|katalog/.test(value)) return { label: "Pesanan / Produk", Icon: ShoppingBag };
+  if (/delivery|kurir|antar|kirim/.test(value)) return { label: "Pengiriman", Icon: Truck };
+  if (/telp|telepon|call|hubungi|contact|kontak/.test(value)) return { label: "Kontak", Icon: Phone };
+  if (/instagram/.test(value)) return { label: "Instagram", Icon: Instagram };
+  if (/whatsapp/.test(value)) return { label: "WhatsApp", Icon: MessageCircle };
+  if (/tiktok/.test(value)) return { label: "TikTok", Icon: Music2 };
+  if (/youtube|video/.test(value)) return { label: "Video", Icon: Youtube };
+  if (/ticket|promo|voucher|diskon/.test(value)) return { label: "Promo", Icon: Ticket };
+  return { label: "Tautan umum", Icon: Link2 };
 }
 
 export default function LandingPageEditor() {
@@ -89,9 +105,14 @@ export default function LandingPageEditor() {
         .eq("card_id", selectedCardId).eq("user_id", userId).maybeSingle();
       if (!alive) return;
       if (readError) {
-        setError(readError.message.includes("nfc_card_pages")
-          ? "Tabel pengaturan belum tersedia. Jalankan file migration custom NFC landing page di Supabase SQL Editor."
-          : "Pengaturan halaman gagal dimuat: " + readError.message);
+        const missingTable = readError.code === "PGRST205" || readError.code === "42P01";
+        const permissionError = readError.code === "42501" || readError.code === "PGRST301";
+        const message = missingTable
+          ? "Tabel nfc_card_pages belum tersedia pada database yang digunakan aplikasi."
+          : permissionError
+            ? "Akses ke pengaturan halaman ditolak. Periksa policy RLS dan hak akses tabel nfc_card_pages."
+            : "Pengaturan halaman gagal dimuat (" + (readError.code || "tanpa kode") + "): " + readError.message;
+        setError(message);
         setSettings(defaults(selectedCardId));
       } else {
         setSettings(data ? { ...defaults(selectedCardId), ...data, whatsapp_url: data.whatsapp_url || "", instagram_url: data.instagram_url || "", website_url: data.website_url || "", tiktok_url: data.tiktok_url || "", whatsapp_icon_color: data.whatsapp_icon_color || "#25D366", whatsapp_icon_bg: data.whatsapp_icon_bg || "#102D45", instagram_icon_color: data.instagram_icon_color || "#E1306C", instagram_icon_bg: data.instagram_icon_bg || "#102D45", social_icon_size: data.social_icon_size || 22, social_icon_shape: data.social_icon_shape || "rounded", custom_links: Array.isArray(data.custom_links) ? data.custom_links : [] } as Settings : defaults(selectedCardId));
@@ -235,7 +256,7 @@ export default function LandingPageEditor() {
   }), [settings, businessName, branchName, branchAddress]);
 
 
-  if (loading) return <div className="flex min-h-screen items-center justify-center bg-[#090a0c] text-[#bd8057]"><Loader2 className="animate-spin" /></div>;
+  if (loading) return <div className="flex min-h-screen items-center justify-center bg-[#061522] text-[#55dbe8]"><Loader2 className="animate-spin" /></div>;
 
   return <main className="ditapaja-studio-page">
     <div className="studio-shell">
@@ -323,6 +344,7 @@ export default function LandingPageEditor() {
                     <div className="space-y-3">
                       {settings.custom_links.map((link, index) => <div key={link.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
                         <div className="flex items-center justify-between gap-3"><b className="text-sm">Tombol {index + 1}</b><button type="button" className="studio-quiet-button" onClick={() => update("custom_links", settings.custom_links.filter(item => item.id !== link.id))}>Hapus</button></div>
+                        {(() => { const { label, Icon } = customLinkIcon(link.title); return <div className="studio-custom-icon-preview" aria-live="polite"><span><Icon size={19} strokeWidth={2}/></span><div><b>Ikon otomatis</b><small>{label} · berubah mengikuti judul tombol</small></div></div>; })()}
                         <label className="studio-label">Judul tombol<input value={link.title} maxLength={80} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, title: e.target.value } : item))} className="studio-field" placeholder="Contoh: Reservasi, Menu, Lokasi, Pesan Sekarang"/></label>
                         <label className="studio-label">Alamat URL tombol<input type="url" value={link.url} maxLength={2048} onChange={e => update("custom_links", settings.custom_links.map(item => item.id === link.id ? { ...item, url: e.target.value } : item))} className="studio-field" placeholder="https://..."/></label>
                         <div className="flex justify-end gap-2"><button type="button" className="studio-quiet-button" disabled={index === 0} onClick={() => { const next = [...settings.custom_links]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; update("custom_links", next); }}>Naik</button><button type="button" className="studio-quiet-button" disabled={index === settings.custom_links.length - 1} onClick={() => { const next = [...settings.custom_links]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; update("custom_links", next); }}>Turun</button></div>
