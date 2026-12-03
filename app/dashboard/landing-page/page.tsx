@@ -10,7 +10,7 @@ import "./page-studio.css";
 type Card = { id: string; card_name: string | null; public_code: string; active: boolean; location_id?: string | null };
 type Settings = {
   id?: string; card_id: string; is_published: boolean; headline: string; description: string;
-  theme: "ocean" | "midnight" | "rose" | "forest"; font_family: "Manrope" | "DM Sans" | "Arial" | "Georgia"; accent_color: string;
+  theme: "ocean" | "midnight"; font_family: "Manrope" | "DM Sans" | "Arial" | "Georgia"; accent_color: string;
   button_style: "solid" | "outline"; logo_url: string | null; logo_size: number; logo_position: "left" | "center" | "right"; whatsapp_url: string; instagram_url: string; website_url: string;
 };
 const defaults = (cardId: string): Settings => ({
@@ -21,10 +21,8 @@ const defaults = (cardId: string): Settings => ({
   whatsapp_url: "", instagram_url: "", website_url: ""
 });
 const themes = [
-  { id: "ocean", label: "Atelier", bg: "#171719", ink: "#f0eee8" },
-  { id: "midnight", label: "Obsidian", bg: "#111316", ink: "#f0eee8" },
-  { id: "rose", label: "Playform", bg: "#171a1c", ink: "#f0eee8" },
-  { id: "forest", label: "Solace", bg: "#171d19", ink: "#f0eee8" }
+  { id: "ocean", label: "Profile", description: "Profil terpusat dengan daftar tautan vertikal.", bg: "#0b2236", ink: "#effaff" },
+  { id: "midnight", label: "Spotlight", description: "Headline dan tombol aksi utama lebih dominan.", bg: "#071522", ink: "#effaff" }
 ] as const;
 
 function escapePreviewHtml(value: string) {
@@ -271,7 +269,7 @@ export default function LandingPageEditor() {
                 </div>}
                 {editorSection === "design" && <div className="space-y-7">
                   <div className="studio-setting-group"><h3>Tipografi</h3><p>Pilih karakter huruf yang paling sesuai dengan brand kamu.</p><select value={settings.font_family} onChange={e=>update("font_family",e.target.value as Settings["font_family"])} className="studio-field"><option value="Manrope">Manrope — modern & tegas</option><option value="DM Sans">DM Sans — bersih & ramah</option><option value="Arial">Arial — sederhana</option><option value="Georgia">Georgia — editorial & elegan</option></select></div>
-                  <div className="studio-setting-group"><h3>Template halaman</h3><p>Struktur halaman sudah disiapkan. Kamu hanya perlu memilih karakter visualnya.</p><div className="studio-template-grid">{themes.map(item=><button key={item.id} type="button" onClick={()=>update("theme",item.id)} className={"studio-template-card "+(settings.theme===item.id?"is-active":"")}><span className={"studio-template-art theme-"+item.id} style={{background:item.bg}}><i style={{background:settings.accent_color}}/><i/><i/></span><b>{item.label}</b><small>{settings.theme===item.id?"Sedang dipilih":"Pilih template"}</small></button>)}</div></div>
+                  <div className="studio-setting-group"><h3>Template halaman</h3><p>Struktur halaman sudah disiapkan. Kamu hanya perlu memilih karakter visualnya.</p><div className="studio-template-grid">{themes.map(item=><button key={item.id} type="button" onClick={()=>update("theme",item.id)} aria-pressed={settings.theme===item.id} className={"studio-template-card "+(settings.theme===item.id?"is-active":"")}><span className={"studio-template-art theme-"+item.id} style={{background:item.bg}}><i style={{background:settings.accent_color}}/><i/><i/></span><b>{item.label}</b><small>{item.description}</small><em>{settings.theme===item.id?"Sedang dipilih":"Pilih template"}</em></button>)}</div></div>
                   <div className="studio-field-grid">
                     <label>Warna aksen<span className="studio-color-field"><input type="color" className="studio-color-input" value={settings.accent_color} onChange={e=>update("accent_color",e.target.value)}/><b>{settings.accent_color.toUpperCase()}</b></span></label>
                     <label>Gaya tombol<select value={settings.button_style} onChange={e=>update("button_style",e.target.value as Settings["button_style"])} className="studio-field"><option value="solid">Solid — terisi</option><option value="outline">Outline — garis tepi</option></select></label>
