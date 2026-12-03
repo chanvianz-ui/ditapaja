@@ -2,11 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Bell, Check, CheckCheck, CircleAlert, Info, Loader2, RefreshCw, ShieldAlert, Smartphone } from "lucide-react";
+import {
+  AlertCircle, Bell, Check, CheckCheck, CircleAlert, Info, Loader2,
+  RefreshCw, ShieldAlert, Smartphone, ArrowUpRight, Inbox, Search,
+} from "lucide-react";
 import AdminMenu from "@/app/admin/admin-menu";
 import AdminSidebar from "@/app/admin/admin-sidebar";
-import AdminNotificationBell from "@/app/admin/admin-notification-bell";
 import { supabase } from "@/lib/supabase";
+import styles from "./notifications.module.css";
 
 type Notification = {
   id: string;
@@ -25,40 +28,27 @@ type Notification = {
   whatsapp_sent_at: string | null;
   whatsapp_delivered_at: string | null;
 };
-
 type Filter = "all" | "unread" | "critical";
 
 const eventLabels: Record<string, string> = {
-  account_created: "Akun baru",
-  account_suspended: "Akun ditangguhkan",
-  account_activated: "Akun diaktifkan",
-  order_created: "Pesanan baru",
-  payment_proof_submitted: "Bukti pembayaran",
-  payment_approved: "Pembayaran disetujui",
-  payment_rejected: "Pembayaran ditolak",
-  payment_refunded: "Refund",
-  order_cancelled: "Pesanan dibatalkan",
-  order_status_changed: "Status pesanan",
+  account_created: "Akun baru", account_suspended: "Akun ditangguhkan",
+  account_activated: "Akun diaktifkan", order_created: "Pesanan baru",
+  payment_proof_submitted: "Bukti pembayaran", payment_approved: "Pembayaran disetujui",
+  payment_rejected: "Pembayaran ditolak", payment_refunded: "Refund",
+  order_cancelled: "Pesanan dibatalkan", order_status_changed: "Status pesanan",
   shipping_updated: "Pengiriman",
 };
-
 const whatsappLabels: Record<string, string> = {
-  skipped: "Tidak dikirim",
-  pending: "Menunggu pengiriman",
-  processing: "Sedang dikirim",
-  sent: "Terkirim ke WhatsApp",
-  delivered: "Diterima",
-  read: "Dibaca",
-  failed: "Gagal dikirim",
+  skipped: "Tidak dikirim", pending: "Menunggu", processing: "Diproses",
+  sent: "Terkirim", delivered: "Diterima", read: "Dibaca", failed: "Gagal",
 };
-
 function dateLabel(value: string) {
-  return new Date(value).toLocaleString("id-ID", {
-    day: "2-digit", month: "long", year: "numeric",
-    hour: "2-digit", minute: "2-digit",
-  });
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Waktu tidak tersedia";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+  }).format(date);
 }
-
 function safeHref(value: string | null) {
   return value && /^\/admin(?:\/|$)/.test(value) ? value : "/admin/orders";
 }
@@ -79,10 +69,7 @@ export default function AdminNotificationsPage() {
     setError("");
     try {
       const { data, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError || !data.session) {
-        router.replace("/login");
-        return;
-      }
+      if (sessionError || !data.session) { router.replace("/login"); return; }
       const response = await fetch("/api/admin/notifications?limit=50", {
         headers: { Authorization: "Bearer " + data.session.access_token },
         cache: "no-store",
@@ -114,18 +101,13 @@ export default function AdminNotificationsPage() {
       if (!active || !session || session.user.app_metadata?.role !== "superadmin") return;
       channel = supabase.channel("superadmin-notification-center-" + session.user.id)
         .on("postgres_changes", {
-          event: "*",
-          schema: "public",
-          table: "superadmin_notifications",
+          event: "*", schema: "public", table: "superadmin_notifications",
           filter: "recipient_id=eq." + session.user.id,
-        }, () => { void load(); })
+        }, () => { if (active) void load(); })
         .subscribe();
     };
     void connect();
-    return () => {
-      active = false;
-      if (channel) void supabase.removeChannel(channel);
-    };
+    return () => { active = false; if (channel) void supabase.removeChannel(channel); };
   }, [load]);
 
   const visible = useMemo(() => notifications.filter(item => {
@@ -134,11 +116,6 @@ export default function AdminNotificationsPage() {
     return true;
   }), [notifications, filter]);
 
-  async function openNotification(item: Notification) {
-    if (!item.read_at) await mutate("mark_read", item.id);
-    router.push(safeHref(item.action_url));
-  }
-
   async function mutate(action: string, id?: string) {
     setBusyId(id || action);
     try {
@@ -146,10 +123,7 @@ export default function AdminNotificationsPage() {
       if (!data.session) { router.replace("/login"); return; }
       const response = await fetch("/api/admin/notifications", {
         method: "PATCH",
-        headers: {
-          Authorization: "Bearer " + data.session.access_token,
-          "Content-Type": "application/json",
-        },
+        headers: { Authorization: "Bearer " + data.session.access_token, "Content-Type": "application/json" },
         body: JSON.stringify({ action, ...(id ? { id } : {}) }),
       });
       const result = await response.json();
@@ -157,65 +131,77 @@ export default function AdminNotificationsPage() {
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Aksi gagal diproses.");
-    } finally {
-      setBusyId("");
-    }
+    } finally { setBusyId(""); }
+  }
+
+  async function openNotification(item: Notification) {
+    if (!item.read_at) await mutate("mark_read", item.id);
+    router.push(safeHref(item.action_url));
   }
 
   return (
-    <main className="dt-admin-shell dt-admin-v4 min-h-screen bg-[#15181b] text-[#efede7]">
-      <AdminSidebar active="notifications"/>
-      <section className="min-h-screen lg:ml-[264px]">
-        <header className="sticky top-0 z-20 border-b border-[#34383a] bg-[#15181b]/90 backdrop-blur-xl">
-          <div className="flex items-center justify-between px-4 py-4 sm:px-8 lg:px-10">
-            <div><p className="text-[11px] text-[#a0a3a2]">DiTapAja / Workspace</p><h1 className="mt-1 text-base font-semibold sm:text-lg">Pusat notifikasi</h1></div>
-            <div className="flex items-center gap-2"><AdminNotificationBell/><button type="button" onClick={() => { setRefreshing(true); void load(); }} disabled={loading || refreshing} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#34383a] px-3 text-xs font-semibold text-[#dedbd4] hover:bg-[#22272a] disabled:opacity-50"><RefreshCw size={14} className={refreshing ? "animate-spin" : ""}/><span className="hidden sm:inline">Perbarui</span></button><div className="lg:hidden"><AdminMenu/></div></div>
+    <main className={styles.shell}>
+      <AdminSidebar active="notifications" />
+      <section className={styles.main}>
+        <header className={styles.header}>
+          <div className={styles.headerLeft}>
+            <div className={styles.mobileMenu}><AdminMenu /></div>
+            <div><p className={styles.breadcrumb}>DiTapAja <span>/</span> Superadmin</p><h1>Pusat notifikasi</h1></div>
           </div>
+          <button type="button" className={styles.refresh} onClick={() => { setRefreshing(true); void load(); }} disabled={loading || refreshing}>
+            <RefreshCw size={15} className={refreshing ? styles.spin : ""}/><span>Perbarui</span>
+          </button>
         </header>
 
-        <div className="mx-auto max-w-[1280px] px-4 py-7 sm:px-8 sm:py-9 lg:px-10">
-          <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#b88b6b]">Superadmin only</p><h2 className="mt-2 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Aktivitas yang perlu perhatian.</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a0a3a2]">Satu tempat untuk akun baru, pesanan, pembayaran, dan perubahan operasional DiTapAja.</p></div>
-            <button type="button" onClick={() => void mutate("mark_all_read")} disabled={unreadCount === 0 || !!busyId} className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#34383a] px-4 text-xs font-semibold text-[#dedbd4] hover:bg-[#22272a] disabled:opacity-40"><CheckCheck size={15}/> Tandai semua dibaca</button>
-          </div>
-
-          {error && <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#63383e] bg-[#2b1b1d] p-4 text-sm text-[#e5a4a4]"><AlertCircle size={17} className="mt-0.5 shrink-0"/>{error}</div>}
-
-          <section className="mb-6 grid gap-3 sm:grid-cols-3">
-            <article className="rounded-2xl border border-[#34383a] bg-[#1b1f22] p-5"><p className="text-xs text-[#a0a3a2]">Belum dibaca</p><strong className="mt-3 block text-3xl font-semibold">{unreadCount}</strong><span className="mt-1 block text-[10px] text-[#8e9695]">Notifikasi baru dan belum ditinjau</span></article>
-            <article className="rounded-2xl border border-[#34383a] bg-[#1b1f22] p-5"><p className="text-xs text-[#a0a3a2]">Bukti pembayaran menunggu</p><strong className="mt-3 block text-3xl font-semibold">{pendingPaymentReviewCount}</strong><span className="mt-1 block text-[10px] text-[#8e9695]">Perlu pemeriksaan manual</span></article>
-            <article className="rounded-2xl border border-[#34383a] bg-[#1b1f22] p-5"><div className="flex items-center gap-2 text-xs text-[#a0a3a2]"><Smartphone size={14}/> WhatsApp admin</div><strong className="mt-3 block text-lg font-semibold">{whatsappConfigured ? "Terhubung" : "Belum dikonfigurasi"}</strong><span className="mt-1 block text-[10px] text-[#8e9695]">{whatsappConfigured ? "Notifikasi penting siap diproses." : "Notifikasi tetap tersimpan di dashboard."}</span></article>
+        <div className={styles.content}>
+          <section className={styles.intro}>
+            <div><span className={styles.eyebrow}>PUSAT AKTIVITAS</span><h2>Semua hal penting,<br className={styles.desktopBreak}/> dalam satu tempat.</h2><p>Pantau akun, pesanan, dan pembayaran yang membutuhkan perhatian.</p></div>
+            <div className={styles.introIcon}><Bell size={34}/><i /></div>
           </section>
 
-          {!whatsappConfigured && <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#51412e] bg-[#211d18] p-4 sm:flex-row sm:items-center"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#3b3024] text-[#d8b67c]"><Smartphone size={17}/></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold">Aktifkan WhatsApp setelah Meta siap</p><p className="mt-1 text-xs leading-relaxed text-[#b9bfbe]">Tambahkan kredensial Cloud API dan nomor pribadi admin ke Environment Variables Vercel. Jangan masukkan token ke kode atau chat.</p></div><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview" target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#d2a17d] hover:text-white">Panduan Meta ↗</a></div>}
+          {error && <div className={styles.error}><AlertCircle size={17}/><span>{error}</span><button type="button" onClick={() => setError("")} aria-label="Tutup pesan">×</button></div>}
 
-          <section className="overflow-hidden rounded-2xl border border-[#34383a] bg-[#1b1f22]">
-            <div className="flex flex-col justify-between gap-3 border-b border-[#34383a] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-              <div><h3 className="text-sm font-semibold">Riwayat aktivitas</h3><p className="mt-1 text-[10px] text-[#8e9695]">Notifikasi terbaru, maksimal 50 item per tampilan.</p></div>
-              <div className="flex flex-wrap gap-1.5">{([{id:"all",label:"Semua"},{id:"unread",label:"Belum dibaca"},{id:"critical",label:"Prioritas tinggi"}] as const).map(item=><button key={item.id} type="button" onClick={() => setFilter(item.id)} className={"rounded-lg px-3 py-2 text-[10px] font-semibold transition " + (filter===item.id ? "bg-[#493326] text-white" : "bg-[#252a2e] text-[#a0a3a2] hover:text-white")}>{item.label}</button>)}</div>
+          <section className={styles.stats} aria-label="Ringkasan notifikasi">
+            <article className={styles.statCard}><span className={styles.statIcon}><Bell size={17}/></span><div><small>Belum dibaca</small><strong>{unreadCount}</strong><p>Perlu ditinjau</p></div></article>
+            <article className={styles.statCard}><span className={styles.statIcon + " " + styles.mint}><CheckCheck size={17}/></span><div><small>Bukti pembayaran</small><strong>{pendingPaymentReviewCount}</strong><p>Menunggu pemeriksaan</p></div></article>
+            <article className={styles.statCard}><span className={styles.statIcon + " " + styles.blue}><Smartphone size={17}/></span><div><small>WhatsApp admin</small><strong className={styles.statusValue}>{whatsappConfigured ? "Aktif" : "Belum aktif"}</strong><p>{whatsappConfigured ? "Pengiriman dikonfigurasi" : "Notifikasi tersimpan di dashboard"}</p></div></article>
+          </section>
+
+          {!whatsappConfigured && <aside className={styles.whatsappNotice}><span><Smartphone size={18}/></span><div><b>Integrasi WhatsApp belum aktif</b><p>Tambahkan kredensial WhatsApp Cloud API dan nomor admin melalui Environment Variables Vercel. Simpan token hanya di environment, jangan di kode.</p><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview" target="_blank" rel="noreferrer">Dokumentasi Meta <ArrowUpRight size={12}/></a></div></aside>}
+
+          <section className={styles.activity}>
+            <div className={styles.activityHead}>
+              <div><span className={styles.eyebrow}>INBOX OPERASIONAL</span><h3>Aktivitas terbaru</h3><p>Menampilkan hingga 50 notifikasi terbaru.</p></div>
+              <button type="button" className={styles.markAll} onClick={() => void mutate("mark_all_read")} disabled={unreadCount === 0 || !!busyId}><CheckCheck size={15}/><span>Tandai semua dibaca</span></button>
+            </div>
+            <div className={styles.filters} role="tablist" aria-label="Filter notifikasi">
+              {([{id:"all",label:"Semua",count:notifications.length},{id:"unread",label:"Belum dibaca",count:unreadCount},{id:"critical",label:"Prioritas tinggi",count:notifications.filter(n=>n.severity==="critical").length}] as const).map(item =>
+                <button key={item.id} type="button" role="tab" aria-selected={filter===item.id} className={filter===item.id ? styles.filterActive : ""} onClick={() => setFilter(item.id)}>{item.label}<span>{item.count}</span></button>
+              )}
             </div>
 
-            {loading ? <div className="flex items-center justify-center gap-2 px-5 py-16 text-xs text-[#a0a3a2]"><Loader2 size={16} className="animate-spin"/> Memuat riwayat notifikasi</div>
-              : visible.length === 0 ? <div className="px-5 py-16 text-center"><Bell size={25} className="mx-auto text-[#8e9695]"/><p className="mt-3 text-sm font-semibold">Tidak ada notifikasi di filter ini</p><p className="mt-1 text-xs text-[#8e9695]">Aktivitas baru akan muncul otomatis di sini.</p></div>
-              : <div className="divide-y divide-[#34383a]">{visible.map(item => {
+            {loading ? <div className={styles.state}><Loader2 className={styles.spin} size={20}/><span>Memuat aktivitas...</span></div>
+              : visible.length === 0 ? <div className={styles.empty}><span><Inbox size={25}/></span><b>{filter==="all" ? "Belum ada aktivitas" : "Tidak ada notifikasi di filter ini"}</b><p>Aktivitas baru akan muncul otomatis di sini.</p></div>
+              : <div className={styles.list}>{visible.map(item => {
                 const Icon = item.severity === "critical" ? ShieldAlert : item.severity === "important" ? CircleAlert : Info;
+                const severity = item.severity === "critical" ? styles.critical : item.severity === "important" ? styles.important : styles.normal;
                 const isBusy = busyId === item.id;
-                return <article key={item.id} className={"flex flex-col gap-4 px-5 py-5 transition sm:flex-row sm:items-start sm:px-6 " + (!item.read_at ? "bg-[#202529]" : "")}>
-                  <span className={"flex h-10 w-10 shrink-0 items-center justify-center rounded-xl " + (item.severity==="critical" ? "bg-[#40272a] text-[#e5a4a4]" : item.severity==="important" ? "bg-[#3b3024] text-[#d8b67c]" : "bg-[#252a2e] text-[#b8c0c5]")}><Icon size={18}/></span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold">{item.title}</span>{!item.read_at && <span className="rounded-full bg-[#493326] px-2 py-1 text-[9px] font-bold text-[#f0d5c2]">BARU</span>}<span className="rounded-full bg-[#252a2e] px-2 py-1 text-[9px] text-[#a0a3a2]">{eventLabels[item.event_type] || "Aktivitas"}</span></div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#b9bfbe]">{item.message}</p>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] text-[#8e9695]"><span>{dateLabel(item.created_at)}</span><span>·</span><span>WhatsApp: {whatsappLabels[item.whatsapp_status] || item.whatsapp_status}</span>{item.whatsapp_last_error && <span className="max-w-full truncate text-[#e5a4a4]">{item.whatsapp_last_error}</span>}</div>
-                  </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
-                    <button type="button" onClick={() => void openNotification(item)} className="inline-flex h-9 items-center justify-center rounded-lg bg-[#493326] px-3 text-[10px] font-semibold text-white hover:bg-[#5a4030]">Buka detail</button>
-                    {!item.read_at && <button type="button" onClick={() => void mutate("mark_read", item.id)} disabled={!!busyId} aria-label="Tandai sudah dibaca" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#34383a] text-[#a0a3a2] hover:text-white disabled:opacity-40"><Check size={14}/></button>}
-                    {item.whatsapp_status==="failed" && item.whatsapp_eligible && <button type="button" onClick={() => void mutate("retry_whatsapp", item.id)} disabled={!whatsappConfigured || !!busyId} className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#51412e] px-3 text-[10px] font-semibold text-[#d8b67c] disabled:opacity-40">{isBusy ? <Loader2 size={12} className="animate-spin"/> : <RefreshCw size={12}/>} Coba lagi</button>}
+                return <article key={item.id} className={styles.item + (!item.read_at ? " " + styles.unread : "")}>
+                  <span className={styles.itemIcon + " " + severity}><Icon size={18}/></span>
+                  <div className={styles.itemBody}>
+                    <div className={styles.itemTitle}><b>{item.title}</b>{!item.read_at && <span className={styles.newTag}>BARU</span>}<span className={styles.eventTag}>{eventLabels[item.event_type] || "Aktivitas"}</span></div>
+                    <p>{item.message}</p>
+                    <div className={styles.meta}><time dateTime={item.created_at}>{dateLabel(item.created_at)}</time><span className={styles.metaDot}>·</span><span>WhatsApp: {whatsappLabels[item.whatsapp_status] || item.whatsapp_status}</span>{item.whatsapp_last_error && <span className={styles.waError}>{item.whatsapp_last_error}</span>}</div>
+                    <div className={styles.itemActions}>
+                      <button type="button" className={styles.openAction} onClick={() => void openNotification(item)}>Buka detail <ArrowUpRight size={13}/></button>
+                      {!item.read_at && <button type="button" className={styles.readAction} onClick={() => void mutate("mark_read", item.id)} disabled={!!busyId}><Check size={14}/> Tandai dibaca</button>}
+                      {item.whatsapp_status==="failed" && item.whatsapp_eligible && <button type="button" className={styles.retryAction} onClick={() => void mutate("retry_whatsapp", item.id)} disabled={!whatsappConfigured || !!busyId}>{isBusy ? <Loader2 size={13} className={styles.spin}/> : <RefreshCw size={13}/>} Coba lagi</button>}
+                    </div>
                   </div>
                 </article>;
               })}</div>}
           </section>
-          <footer className="mt-8 border-t border-[#34383a] py-5 text-[10px] text-[#8e9695]">DiTapAja · Notifikasi operasional khusus Superadmin</footer>
+          <footer className={styles.footer}>DiTapAja <span>·</span> Kontrol operasional Superadmin</footer>
         </div>
       </section>
     </main>
