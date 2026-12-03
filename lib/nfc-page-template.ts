@@ -106,10 +106,10 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
   const content = theme === "midnight"
     ? previewNote +
       '<div class="spotlight-kicker"><span>DITAPAJA / YOUR DIGITAL SPACE</span><i></i></div>' +
-      '<section class="spotlight-hero"><div class="spotlight-copy"><span class="spotlight-label">LET’S CONNECT</span><h2>' + headline + '</h2><p>' + description + '</p></div>' +
+      '<section class="spotlight-hero"><div class="spotlight-copy"><span class="spotlight-label">YOUR EXPERIENCE MATTERS</span><h2>' + headline + '</h2><p>' + description + '</p></div>' +
+      '<div class="spotlight-primary-action">' + reviewAction + '<span class="spotlight-action-hint">Bagikan pengalamanmu melalui Google Review</span></div>' +
       '<div class="spotlight-profile">' + profileBlock + '</div></section>' +
-      '<section class="spotlight-actions"><p class="section-label">TAKE THE NEXT STEP</p>' + reviewAction + '</section>' +
-      '<section class="spotlight-links"><p class="section-label">FIND US ELSEWHERE</p>' + links + '</section>' +
+      '<section class="spotlight-links"><p class="section-label">HUBUNGI KAMI</p>' + links + '</section>' +
       '<div class="profile-footer"><span>BUILT FOR CONNECTION</span><span>POWERED BY <b>DiTapAja</b></span></div>'
     : previewNote + profileBlock + linksBlock +
       '<div class="profile-footer"><span>ONE TAP. ALL YOUR LINKS.</span><span>POWERED BY <b>DiTapAja</b></span></div>';
@@ -132,13 +132,13 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .profile-intro h2{margin:0;color:var(--ink);font-size:18px;font-weight:800;letter-spacing:-.45px;line-height:1.3}
     .profile-intro p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.7;overflow-wrap:anywhere}
     .link-stack{position:relative;display:grid;gap:10px;margin-top:27px}
-    .section-label{margin:0 0 2px;color:#81a9bb;font-size:8px;font-weight:900;letter-spacing:2px;text-align:center}
+    .section-label{margin:0 0 2px;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:2px;text-align:center}
     .link-card,.review-link{font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:67px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,rgba(20,57,80,.95),rgba(10,36,56,.96));color:var(--ink);text-decoration:none;box-shadow:0 7px 20px #0002;transition:transform .18s ease,border-color .18s ease,background .18s ease}
     .link-card:hover,.review-link:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 65%,white);background:linear-gradient(110deg,#17445d,#102f49)}
     .link-icon,.review-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,#0b2236);color:var(--mint);font-size:19px;font-weight:850}
     .link-copy,.review-copy{display:grid;gap:4px;min-width:0;text-align:left}
     .link-copy b,.review-copy b{color:var(--ink);font-size:12px;font-weight:850}
-    .link-copy small,.review-copy small{color:#9ab8c7;font-size:9px;line-height:1.35}
+    .link-copy small{color:var(--muted)}.review-copy small{color:var(--muted);font-size:9px;line-height:1.35}
     .link-arrow{margin-left:auto;color:var(--accent);font-size:17px;font-weight:800}
     .review-link{border-color:color-mix(in srgb,var(--accent) 70%,white);background:linear-gradient(110deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--mint)));color:#062438}
     .review-link .review-mark{border-color:#ffffff66;background:#ffffffd9;color:#2878a2;font-family:Arial,sans-serif}
@@ -152,11 +152,11 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .action-status{min-height:0;margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}.action-status:empty{display:none}.empty-links{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:10px;text-align:center}
     .preview-note{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 23px;padding:8px;border:1px solid var(--line);border-radius:99px;background:#0a2033;color:#9dbac8;font-size:8px;font-weight:850;letter-spacing:.7px}
     .preview-note i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
-    .profile-footer{display:flex;justify-content:space-between;gap:8px;margin-top:25px;padding-top:14px;border-top:1px solid var(--line);color:#7293a5;font-size:7px;font-weight:850;letter-spacing:1px}
+    .profile-footer{display:flex;justify-content:space-between;gap:8px;margin-top:25px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:7px;font-weight:850;letter-spacing:1px}
     .profile-footer b{color:#b7dce1}
     .link-card:focus-visible,.review-link:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,white);outline-offset:3px}
-    .theme-midnight .experience{border-radius:30px;background:linear-gradient(155deg,color-mix(in srgb,var(--bg) 86%,#17445d),var(--bg))}
-    .theme-midnight .experience{padding:28px 24px 21px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--bg) 88%,#17445d),var(--bg) 72%)}
+    
+    .experience.theme-midnight{padding:28px 24px 21px;border-radius:30px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--bg) 88%,#17445d),var(--bg) 72%)}
     .spotlight-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px;color:#83aabd;font-size:8px;font-weight:900;letter-spacing:1.8px}
     .spotlight-kicker i{width:34px;height:2px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
     .spotlight-hero{position:relative;padding:23px 19px 19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(21,62,84,.72),rgba(8,29,47,.75))}
@@ -172,13 +172,16 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .spotlight-profile .profile-name h1{font-size:16px;letter-spacing:-.4px}
     .spotlight-profile .branch{margin-top:5px;padding:4px 7px;font-size:8px}
     .spotlight-profile .address,.spotlight-profile .profile-intro{display:none}
-    .spotlight-actions{margin-top:22px}
-    .spotlight-links{display:grid;gap:10px;margin-top:18px}
+    .spotlight-primary-action{display:grid;gap:9px;margin-top:22px}
+    .spotlight-primary-action .review-link{width:100%;min-height:76px;padding:13px 15px;border-radius:15px;box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 25%,transparent),0 5px 14px #0003}
+    .spotlight-primary-action .review-copy b{font-size:14px}
+    .spotlight-primary-action .review-copy small{font-size:10px}
+    .spotlight-action-hint{color:var(--muted);font-size:9px;line-height:1.5;text-align:center}
+    .spotlight-links{display:grid;gap:10px;margin-top:22px}
     .spotlight-links .link-card{min-height:58px;border-radius:11px}
-    .spotlight-actions .section-label,.spotlight-links .section-label{text-align:left}
-    .theme-midnight .review-link{min-height:70px;border-radius:12px}
-    .theme-midnight .review-link.is-outline{border-color:var(--accent)}
-    @media(max-width:430px){.theme-midnight .experience{padding:24px 17px 18px}.spotlight-hero{padding:19px 15px 16px}.spotlight-kicker{margin-bottom:22px}}
+    .spotlight-links .section-label{text-align:left}
+    .experience.theme-midnight .review-link.is-outline{border-color:var(--accent)}
+    @media(max-width:430px){.experience.theme-midnight{padding:24px 17px 18px}.spotlight-hero{padding:19px 15px 16px}.spotlight-kicker{margin-bottom:22px}.spotlight-primary-action .review-link{min-height:70px}}
         @media(max-width:430px){body{padding:14px 11px;align-items:flex-start}.experience{padding:29px 17px 17px;border-radius:23px}.avatar{width:104px;height:104px}.profile-intro{margin-top:21px}.link-stack{margin-top:23px}.link-card,.review-link{min-height:64px;padding:10px 12px}}
     @media(prefers-reduced-motion:reduce){.link-card,.review-link{transition:none}.link-card:hover,.review-link:hover{transform:none}}
   `;
