@@ -27,7 +27,7 @@ export type NfcPageVisual = {
   instagram_icon_bg?: string;
   social_icon_size?: number;
   social_icon_shape?: "rounded" | "circle" | "square";
-  custom_links?: Array<{ id?: string; title?: string; url?: string }>;
+  custom_links?: Array<{ id?: string; title?: string; note?: string; url?: string }>;
   preview?: boolean;
 };
 
@@ -119,9 +119,9 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
   };
   const customLinks = (Array.isArray(input.custom_links) ? input.custom_links : [])
     .filter(item => item && typeof item.title === "string" && typeof item.url === "string")
-    .map(item => ({ title: item.title!.trim().slice(0, 80), url: safeHttpsUrl(item.url) }))
+    .map(item => ({ title: item.title!.trim().slice(0, 80), note: typeof item.note === "string" ? item.note.trim().slice(0, 100) : "", url: safeHttpsUrl(item.url) }))
     .filter(item => item.title && item.url)
-    .map(item => '<a class="link-card custom-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"><span class="link-icon custom-link-icon">' + customIcon(item.title) + '</span><span class="link-copy"><b>' + esc(item.title) + '</b></span><span class="link-arrow" aria-hidden="true">↗</span></a>')
+    .map(item => '<a class="link-card custom-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"><span class="link-icon custom-link-icon">' + customIcon(item.title) + '</span><span class="link-copy"><b>' + esc(item.title) + '</b>' + (item.note ? '<small>' + esc(item.note) + '</small>' : '') + '</span><span class="link-arrow" aria-hidden="true">↗</span></a>')
     .join("");
   const customLinksBlock = customLinks ? '<div class="custom-links" aria-label="Tombol tambahan">' + customLinks + '</div>' : "";
   const googleMark = '<svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/><path fill="#4285F4" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44Z"/><path fill="#4285F4" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2l6.9-5.3Z"/><path fill="#4285F4" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3c1.6-4.7 6-8.1 11.2-8.1Z"/></svg>';;
