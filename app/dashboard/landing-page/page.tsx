@@ -10,13 +10,13 @@ import "./page-studio.css";
 type Card = { id: string; card_name: string | null; public_code: string; active: boolean; location_id?: string | null };
 type Settings = {
   id?: string; card_id: string; is_published: boolean; headline: string; description: string;
-  theme: "ocean" | "midnight"; font_family: "Manrope" | "DM Sans" | "Arial" | "Georgia"; accent_color: string;
+  theme: "ocean" | "midnight"; background_style: "solid" | "gradient" | "aurora"; background_color: string; text_color: string; muted_text_color: string; font_family: "Manrope" | "DM Sans" | "Arial" | "Georgia"; accent_color: string;
   button_style: "solid" | "outline"; logo_url: string | null; logo_size: number; logo_position: "left" | "center" | "right"; whatsapp_url: string; instagram_url: string; website_url: string;
 };
 const defaults = (cardId: string): Settings => ({
   card_id: cardId, is_published: false, headline: "Bagikan pengalaman kamu",
   description: "Terima kasih sudah berkunjung. Kami menghargai ulasan dan dukungan kamu.",
-  theme: "ocean", font_family: "Manrope", accent_color: "#2878e8", button_style: "solid",
+  theme: "ocean", background_style: "aurora", background_color: "#071b2b", text_color: "#effaff", muted_text_color: "#91aebe", font_family: "Manrope", accent_color: "#2878e8", button_style: "solid",
   logo_url: null, logo_size: 72, logo_position: "center",
   whatsapp_url: "", instagram_url: "", website_url: ""
 });
@@ -84,7 +84,7 @@ export default function LandingPageEditor() {
       setSettingsLoading(true);
       setError(""); setNotice("");
       const { data, error: readError } = await supabase.from("nfc_card_pages")
-        .select("id,card_id,is_published,headline,description,theme,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url")
+        .select("id,card_id,is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url")
         .eq("card_id", selectedCardId).eq("user_id", userId).maybeSingle();
       if (!alive) return;
       if (readError) {
@@ -173,13 +173,13 @@ export default function LandingPageEditor() {
     if (![settings.whatsapp_url, settings.instagram_url, settings.website_url].every(validOptionalUrl)) {
       setError("Semua tautan tambahan harus menggunakan URL HTTPS yang valid."); setSaving(false); return;
     }
-    if (!/^#[0-9a-fA-F]{6}$/.test(settings.accent_color)) {
-      setError("Warna aksen harus menggunakan format HEX, contoh #2563eb."); setSaving(false); return;
+    if (![settings.accent_color, settings.background_color, settings.text_color, settings.muted_text_color].every(color => /^#[0-9a-fA-F]{6}$/.test(color))) {
+      setError("Semua warna harus menggunakan format HEX yang valid."); setSaving(false); return;
     }
     const payload = {
       user_id: userId, card_id: selectedCardId, is_published: settings.is_published,
       headline: settings.headline.trim(), description: settings.description.trim(),
-      theme: settings.theme, font_family: settings.font_family, accent_color: settings.accent_color,
+      theme: settings.theme, background_style: settings.background_style, background_color: settings.background_color, text_color: settings.text_color, muted_text_color: settings.muted_text_color, font_family: settings.font_family, accent_color: settings.accent_color,
       button_style: settings.button_style,
       logo_url: settings.logo_url, logo_size: settings.logo_size, logo_position: settings.logo_position,
       whatsapp_url: settings.whatsapp_url.trim() || null,
@@ -202,6 +202,10 @@ export default function LandingPageEditor() {
   const activeSection = sections.find(section => section.id === editorSection)!;
   const previewDocument = useMemo(() => renderNfcPageDocument({
     theme: settings.theme,
+    background_style: settings.background_style,
+    background_color: settings.background_color,
+    text_color: settings.text_color,
+    muted_text_color: settings.muted_text_color,
     font_family: settings.font_family,
     accent_color: settings.accent_color,
     button_style: settings.button_style,
@@ -270,9 +274,17 @@ export default function LandingPageEditor() {
                 {editorSection === "design" && <div className="space-y-7">
                   <div className="studio-setting-group"><h3>Tipografi</h3><p>Pilih karakter huruf yang paling sesuai dengan brand kamu.</p><select value={settings.font_family} onChange={e=>update("font_family",e.target.value as Settings["font_family"])} className="studio-field"><option value="Manrope">Manrope — modern & tegas</option><option value="DM Sans">DM Sans — bersih & ramah</option><option value="Arial">Arial — sederhana</option><option value="Georgia">Georgia — editorial & elegan</option></select></div>
                   <div className="studio-setting-group"><h3>Template halaman</h3><p>Struktur halaman sudah disiapkan. Kamu hanya perlu memilih karakter visualnya.</p><div className="studio-template-grid">{themes.map(item=><button key={item.id} type="button" onClick={()=>update("theme",item.id)} aria-pressed={settings.theme===item.id} className={"studio-template-card "+(settings.theme===item.id?"is-active":"")}><span className={"studio-template-art theme-"+item.id} style={{background:item.bg}}><i style={{background:settings.accent_color}}/><i/><i/></span><b>{item.label}</b><small>{item.description}</small><em>{settings.theme===item.id?"Sedang dipilih":"Pilih template"}</em></button>)}</div></div>
+                  <div className="studio-setting-group"><h3>Warna brand</h3><p>Atur warna teks, latar, dan tombol review secara terpisah.</p>
+                    <div className="studio-color-grid">
+                      <label>Warna teks utama<span className="studio-color-field"><input aria-label="Warna teks utama" type="color" className="studio-color-input" value={settings.text_color} onChange={e=>update("text_color",e.target.value)}/><b>{settings.text_color.toUpperCase()}</b></span></label>
+                      <label>Warna teks sekunder<span className="studio-color-field"><input aria-label="Warna teks sekunder" type="color" className="studio-color-input" value={settings.muted_text_color} onChange={e=>update("muted_text_color",e.target.value)}/><b>{settings.muted_text_color.toUpperCase()}</b></span></label>
+                      <label>Warna background<span className="studio-color-field"><input aria-label="Warna background" type="color" className="studio-color-input" value={settings.background_color} onChange={e=>update("background_color",e.target.value)}/><b>{settings.background_color.toUpperCase()}</b></span></label>
+                      <label>Warna tombol review<span className="studio-color-field"><input aria-label="Warna tombol review" type="color" className="studio-color-input" value={settings.accent_color} onChange={e=>update("accent_color",e.target.value)}/><b>{settings.accent_color.toUpperCase()}</b></span></label>
+                    </div>
+                  </div>
                   <div className="studio-field-grid">
-                    <label>Warna aksen<span className="studio-color-field"><input type="color" className="studio-color-input" value={settings.accent_color} onChange={e=>update("accent_color",e.target.value)}/><b>{settings.accent_color.toUpperCase()}</b></span></label>
-                    <label>Gaya tombol<select value={settings.button_style} onChange={e=>update("button_style",e.target.value as Settings["button_style"])} className="studio-field"><option value="solid">Solid — terisi</option><option value="outline">Outline — garis tepi</option></select></label>
+                    <label>Gaya background<select value={settings.background_style} onChange={e=>update("background_style",e.target.value as Settings["background_style"])} className="studio-field"><option value="solid">Solid — minimal</option><option value="gradient">Gradient — gradasi halus</option><option value="aurora">Aurora — cahaya lembut</option></select></label>
+                    <label>Gaya tombol review<select value={settings.button_style} onChange={e=>update("button_style",e.target.value as Settings["button_style"])} className="studio-field"><option value="solid">Solid — terisi</option><option value="outline">Outline — garis tepi</option></select></label>
                   </div>
                 </div>}
                 {editorSection === "links" && <div className="space-y-6">
