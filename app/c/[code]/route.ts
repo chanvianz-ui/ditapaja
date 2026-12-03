@@ -115,7 +115,7 @@ export async function GET(
         : Promise.resolve({ data: null, error: null }),
       supabase
         .from("nfc_card_pages")
-        .select("is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,tiktok_url,custom_links")
+        .select("is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,tiktok_url,whatsapp_icon_color,whatsapp_icon_bg,instagram_icon_color,instagram_icon_bg,social_icon_size,social_icon_shape,custom_links")
         .eq("card_id", card.id)
         .eq("user_id", card.user_id)
         .maybeSingle(),
@@ -157,6 +157,12 @@ export async function GET(
       instagram_url: customPage?.instagram_url || "",
       website_url: customPage?.website_url || "",
       tiktok_url: customPage?.tiktok_url || "",
+      whatsapp_icon_color: customPage?.whatsapp_icon_color || "#25D366",
+      whatsapp_icon_bg: customPage?.whatsapp_icon_bg || "#102D45",
+      instagram_icon_color: customPage?.instagram_icon_color || "#E1306C",
+      instagram_icon_bg: customPage?.instagram_icon_bg || "#102D45",
+      social_icon_size: Number(customPage?.social_icon_size) || 22,
+      social_icon_shape: customPage?.social_icon_shape || "rounded",
       custom_links: Array.isArray(customPage?.custom_links) ? customPage.custom_links : [],
       preview: previewMode,
     });
