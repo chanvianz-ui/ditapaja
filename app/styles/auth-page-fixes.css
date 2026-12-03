@@ -188,3 +188,35 @@
 .dt-auth-v2-method-switch button.is-active{border-color:rgba(77,208,201,.25)!important;background:linear-gradient(110deg,rgba(32,174,190,.18),rgba(91,215,177,.12))!important;color:#bff8ed!important}
 .dt-auth-v2-method-switch button:focus-visible{outline:2px solid #55d6cd!important;outline-offset:2px!important}
 .dt-auth-v2-field small{color:#7f98a9!important;font-size:10px!important;font-weight:500!important;line-height:1.5!important}
+
+
+/* Minimal auth header — brand-led, no security badge */
+.dt-auth-v2-frame{width:min(100%,430px)!important;gap:12px!important}
+.dt-auth-v2-topbar{
+  min-height:34px!important;justify-content:space-between!important;
+  align-items:center!important;padding:0 3px 2px!important;border:0!important;
+}
+.dt-auth-v2-wordmark{
+  color:#edf8fb!important;text-decoration:none!important;
+  font:800 17px/1 Manrope,"DM Sans",sans-serif!important;
+  letter-spacing:-.065em!important;
+}
+.dt-auth-v2-wordmark span{color:#72d9c6!important}
+.dt-auth-v2-status{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  color:#7896a6!important;font:750 8px/1 "DM Sans",sans-serif!important;
+  letter-spacing:.14em!important;
+}
+.dt-auth-v2-status i{
+  width:6px!important;height:6px!important;border-radius:50%!important;
+  background:#78d9bd!important;box-shadow:0 0 0 4px rgba(120,217,189,.08)!important;
+}
+.dt-auth-v2-panel{
+  border-radius:18px!important;
+  background:linear-gradient(155deg,rgba(13,31,47,.96),rgba(7,17,28,.99))!important;
+  box-shadow:0 22px 64px rgba(0,0,0,.26)!important;
+}
+@media(max-width:520px){
+  .dt-auth-v2-frame{gap:10px!important}
+  .dt-auth-v2-panel{border-radius:16px!important}
+}
