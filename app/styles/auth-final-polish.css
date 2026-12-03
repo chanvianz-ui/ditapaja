@@ -1,0 +1,28 @@
+/* Final auth surface refinement — distinctive without decorative status chips */
+.dt-auth-v2-frame{width:min(100%,438px)!important;gap:15px!important}
+.dt-auth-v2-topbar{min-height:31px!important;padding-inline:4px!important}
+.dt-auth-v2-wordmark{font-size:18px!important;letter-spacing:-.075em!important}
+.dt-auth-v2-panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border-radius:19px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(55,187,197,.09),transparent 19rem),
+    linear-gradient(155deg,rgba(13,31,47,.98),rgba(7,17,28,.99))!important;
+}
+.dt-auth-v2-panel:before{
+  content:"";position:absolute;z-index:-1;top:0;left:clamp(25px,5vw,38px);right:clamp(25px,5vw,38px);
+  height:1px;background:linear-gradient(90deg,transparent,rgba(109,222,211,.72),transparent);
+}
+.dt-auth-v2-intro h1{max-width:360px;font-size:clamp(31px,5.5vw,38px)!important;letter-spacing:-.067em!important}
+.dt-auth-v2-intro>p:last-child{max-width:300px;line-height:1.7!important}
+.dt-auth-v2-tabs{border-radius:10px!important}
+.dt-auth-v2-field input,.dt-auth-v2-password input{border-radius:10px!important}
+.dt-auth-v2-submit{min-height:51px!important;border-radius:10px!important;letter-spacing:.005em}
+.dt-auth-v2-submit>span:last-child{transition:transform .2s ease}
+.dt-auth-v2-submit:hover:not(:disabled)>span:last-child{transform:translate(2px,-2px)}
+.dt-auth-v2-switch{line-height:1.6!important}
+@media(max-width:520px){
+ .dt-auth-v2{padding-top:26px!important}
+ .dt-auth-v2-panel{border-radius:16px!important}
+ .dt-auth-v2-panel:before{left:20px;right:20px}
+}
