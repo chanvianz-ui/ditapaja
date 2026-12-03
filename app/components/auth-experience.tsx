@@ -163,7 +163,6 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
       <div className="dt-auth-v2-frame">
         <header className="dt-auth-v2-topbar" aria-label="DiTapAja">
           <Link href="/" className="dt-auth-v2-wordmark" aria-label="DiTapAja — beranda">DiTap<span>Aja</span></Link>
-          <span className="dt-auth-v2-status"><i aria-hidden="true" /> ACCOUNT ACCESS</span>
         </header>
 
         <section className="dt-auth-v2-panel" aria-label={mode === "login" ? "Masuk ke akun" : "Buat akun"}>
