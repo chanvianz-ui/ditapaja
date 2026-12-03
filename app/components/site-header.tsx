@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -23,19 +23,21 @@ function Brand() {
   return (
     <Link href="/" className={styles.brand} aria-label="DiTapAja — Beranda">
       <span className={styles.brandMark} aria-hidden="true"><i/><i/><i/></span>
-      <span className={styles.brandWord}><b>DiTap<span>Aja</span><i>.</i></b><small>MAKE EVERY TAP COUNT</small></span>
+      <span className={styles.brandWord}><b>DiTap<span>Aja</span><i>.</i></b></span>
     </Link>
   );
 }
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -55,13 +57,33 @@ export default function SiteHeader() {
     };
   }, []);
 
+  const openDrawer = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setClosing(false);
+    setOpen(true);
+  };
+
+  const closeDrawer = useCallback(() => {
+    if (!open || closing) return;
+    setClosing(true);
+    closeTimerRef.current = setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+      closeTimerRef.current = null;
+    }, 260);
+  }, [open, closing]);
+
+  useEffect(() => () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
+        closeDrawer();
         return;
       }
       if (event.key !== "Tab") return;
@@ -87,7 +109,7 @@ export default function SiteHeader() {
       window.removeEventListener("keydown", onKey);
       triggerRef.current?.focus();
     };
-  }, [open]);
+  }, [open, closeDrawer]);
 
   const isActive = (href: string) => href === "/"
     ? pathname === "/"
@@ -101,7 +123,7 @@ export default function SiteHeader() {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       setAuthenticated(false);
-      setOpen(false);
+      closeDrawer();
       router.replace("/");
       router.refresh();
     } catch {
@@ -110,6 +132,8 @@ export default function SiteHeader() {
       setSigningOut(false);
     }
   };
+
+  const closeOnNavigate = () => closeDrawer();
 
   return (
     <>
@@ -128,61 +152,77 @@ export default function SiteHeader() {
           </div>
           <div className="dt-v3-mobile-actions">
             <Link href="/koleksi" className="dt-v3-mobile-shop">Koleksi <ArrowUpRight size={14}/></Link>
-            <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-label="Buka navigasi" aria-expanded={open} aria-controls="dt-v3-mobile-menu"><Menu size={20}/></button>
+            <button ref={triggerRef} type="button" onClick={openDrawer} aria-label="Buka navigasi" aria-expanded={open} aria-controls="dt-v3-mobile-menu"><Menu size={20}/></button>
           </div>
         </div>
       </header>
       {open && createPortal(
-        <div className={styles.backdrop} onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
-          <section ref={panelRef} id="dt-v3-mobile-menu" className={styles.panel} role="dialog" aria-modal="true" aria-label="Navigasi DiTapAja">
+        <div
+          className={closing ? `${styles.backdrop} ${styles.backdropClosing}` : styles.backdrop}
+          onClick={event => { if (event.target === event.currentTarget) closeDrawer(); }}
+        >
+          <section
+            ref={panelRef}
+            id="dt-v3-mobile-menu"
+            className={closing ? `${styles.panel} ${styles.panelClosing}` : styles.panel}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigasi DiTapAja"
+          >
             <div className={styles.top}>
               <Brand />
-              <button ref={closeRef} className={styles.close} type="button" onClick={() => setOpen(false)} aria-label="Tutup navigasi"><X size={19}/></button>
-            </div>
-
-            <div className={styles.intro}>
-              <span className={styles.kicker}>EXPLORE DITAPAJA</span>
-              <span className={styles.introLine} aria-hidden="true"/>
+              <button ref={closeRef} className={styles.close} type="button" onClick={closeDrawer} aria-label="Tutup navigasi"><X size={19}/></button>
             </div>
 
             <nav className={styles.nav} aria-label="Halaman DiTapAja">
-              {links.map((item) => {
+              {links.map((item, index) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
                 return (
-                  <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={active ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink}>
-                    <span className={styles.navIcon}><Icon size={17}/></span>
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeOnNavigate}
+                    aria-current={active ? "page" : undefined}
+                    className={active ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink}
+                    style={{ "--item-index": index } as CSSProperties}
+                  >
+                    <span className={styles.navIcon}><Icon size={18}/></span>
                     <strong>{item.label}</strong>
-                    <ArrowUpRight className={styles.navArrow} size={17}/>
+                    <ArrowUpRight className={styles.navArrow} size={18}/>
                   </Link>
                 );
               })}
             </nav>
 
-            <div className={styles.actions}>
-              <Link className={styles.action} href="/activate" onClick={() => setOpen(false)}>
-                <span className={styles.actionIcon}><Nfc size={19}/></span>
-                <span className={styles.actionText}>Aktivasi kartu</span>
-                <ArrowUpRight size={15}/>
+            <div className={styles.quickActions}>
+              <Link className={styles.activateAction} href="/activate" onClick={closeOnNavigate}>
+                <span className={styles.actionIcon}><Nfc size={21}/></span>
+                <span className={styles.actionCopy}><small>SUDAH PUNYA KARTU?</small><strong>Aktivasi kartu</strong></span>
+                <ArrowUpRight size={18}/>
               </Link>
               {authenticated ? (
-                <Link className={`${styles.action} ${styles.loginAction}`} href="/dashboard" onClick={() => setOpen(false)}>
-                  <span className={styles.actionIcon}><LayoutDashboard size={17}/></span>
-                  <span className={styles.actionText}>Dashboard</span>
-                  <ArrowUpRight size={15}/>
+                <Link className={styles.loginAction} href="/dashboard" onClick={closeOnNavigate}>
+                  <span className={styles.actionIcon}><LayoutDashboard size={19}/></span>
+                  <span className={styles.actionCopy}><small>AREA PERSONAL</small><strong>Dashboard</strong></span>
+                  <ArrowUpRight size={17}/>
                 </Link>
               ) : (
-                <Link className={`${styles.action} ${styles.loginAction}`} href="/login" onClick={() => setOpen(false)}>
-                  <span className={styles.actionIcon}><LogIn size={17}/></span>
-                  <span className={styles.actionText}>Login</span>
-                  <ArrowUpRight size={15}/>
+                <Link className={styles.loginAction} href="/login" onClick={closeOnNavigate}>
+                  <span className={styles.actionIcon}><LogIn size={19}/></span>
+                  <span className={styles.actionCopy}><small>SUDAH TERDAFTAR?</small><strong>Masuk akun</strong></span>
+                  <ArrowUpRight size={17}/>
                 </Link>
               )}
             </div>
 
             <div className={styles.footer}>
               <span className={styles.footerMark}><i/> DITAPAJA®</span>
-              {authenticated && <button type="button" className={styles.signOut} onClick={handleSignOut} disabled={signingOut}><LogOut size={14}/>{signingOut ? "MEMPROSES…" : "SIGN OUT"}</button>}
+              {authenticated && (
+                <button type="button" className={styles.signOut} onClick={handleSignOut} disabled={signingOut}>
+                  <LogOut size={15}/>{signingOut ? "Memproses…" : "Keluar"}
+                </button>
+              )}
             </div>
             {signOutError && <p className={styles.error} role="alert">{signOutError}</p>}
           </section>
