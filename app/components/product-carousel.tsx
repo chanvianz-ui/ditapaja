@@ -104,6 +104,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
       const distance = Math.abs(signedDistance);
       slide.style.setProperty("--slide-offset", normalized.toFixed(3));
       slide.style.setProperty("--slide-depth", `${Math.max(0, 1 - Math.min(distance, 1)) * 22}px`);
+      slide.style.setProperty("--slide-lift", `${Math.min(distance, 1) * 5}px`);
       slide.style.setProperty("--slide-scale", String(1 - Math.min(distance, 1) * 0.045));
       if (distance < closestDistance) {
         closestDistance = distance;
@@ -123,7 +124,9 @@ export default function ProductCarousel({ products }: { products: readonly Produ
   }, [updateActiveSlide]);
 
   useEffect(() => {
+    const initialFrame = window.requestAnimationFrame(updateActiveSlide);
     return () => {
+      window.cancelAnimationFrame(initialFrame);
       if (scrollFrameRef.current !== null) {
         window.cancelAnimationFrame(scrollFrameRef.current);
       }
