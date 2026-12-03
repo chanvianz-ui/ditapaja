@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, ShoppingBag, Users, KeyRound, ShieldCheck, LogOut } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, Users, KeyRound, Bell, ShieldCheck, LogOut } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const items = [
@@ -10,6 +10,7 @@ const items = [
   { id: "orders", label: "Manajemen pesanan", href: "/admin/orders", icon: ShoppingBag },
   { id: "users", label: "Manajemen pengguna", href: "/admin/users", icon: Users },
   { id: "pins", label: "PIN aktivasi", href: "/admin/pins", icon: KeyRound },
+  { id: "notifications", label: "Notifikasi", href: "/admin/notifications", icon: Bell },
 ] as const;
 
 export default function AdminSidebar({ active }: { active: "overview" | "orders" | "users" | "pins" | "notifications" }) {
