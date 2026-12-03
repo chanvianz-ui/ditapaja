@@ -140,9 +140,26 @@ function HomeMotionController() {
     if (!root) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targets = Array.from(root.querySelectorAll<HTMLElement>("section, .dt-home-object-stage, .dt-collection-stage, .dt-behind-panel, .dt-closing-main"));
-    const updateProgress = () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollSections = Array.from(root.querySelectorAll<HTMLElement>(":scope > section"));
+    let frame = 0;
+
+    const updateScrollScene = () => {
+      frame = 0;
+      const viewport = window.innerHeight || 1;
+      const maxScroll = document.documentElement.scrollHeight - viewport;
       root.style.setProperty("--home-scroll-progress", maxScroll > 0 ? String(window.scrollY / maxScroll * 100) + "%" : "0%");
+      if (reduced) return;
+
+      scrollSections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
+        section.style.setProperty("--section-scroll-progress", progress.toFixed(4));
+        const centerDistance = Math.abs((rect.top + rect.height / 2) - viewport / 2);
+        section.classList.toggle("is-scroll-active", centerDistance < viewport * 0.48 && rect.bottom > 0 && rect.top < viewport);
+      });
+    };
+    const requestScrollScene = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrollScene);
     };
     const updatePointer = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || reduced) return;
@@ -150,13 +167,17 @@ function HomeMotionController() {
       root.style.setProperty("--home-pointer-x", String(event.clientX - bounds.left) + "px");
       root.style.setProperty("--home-pointer-y", String(event.clientY - bounds.top) + "px");
     };
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    requestScrollScene();
+    window.addEventListener("scroll", requestScrollScene, { passive: true });
+    window.addEventListener("resize", requestScrollScene, { passive: true });
     root.addEventListener("pointermove", updatePointer, { passive: true });
     if (reduced || !("IntersectionObserver" in window)) {
       targets.forEach((element) => element.classList.add("is-in-view"));
       return () => {
-        window.removeEventListener("scroll", updateProgress);
+        if (frame) window.cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", requestScrollScene);
+        window.removeEventListener("resize", requestScrollScene);
         root.removeEventListener("pointermove", updatePointer);
       };
     }
@@ -174,7 +195,9 @@ function HomeMotionController() {
     });
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", updateProgress);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestScrollScene);
+      window.removeEventListener("resize", requestScrollScene);
       root.removeEventListener("pointermove", updatePointer);
     };
   }, []);
