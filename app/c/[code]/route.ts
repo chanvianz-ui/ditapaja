@@ -115,7 +115,7 @@ export async function GET(
         : Promise.resolve({ data: null, error: null }),
       supabase
         .from("nfc_card_pages")
-        .select("is_published,headline,description,theme,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url")
+        .select("is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url")
         .eq("card_id", card.id)
         .eq("user_id", card.user_id)
         .maybeSingle(),
@@ -140,6 +140,10 @@ export async function GET(
       theme: customPage?.theme || "ocean",
       font_family: customPage?.font_family || "Manrope",
       accent_color: accentColor,
+      background_style: customPage?.background_style || "aurora",
+      background_color: customPage?.background_color || "#071b2b",
+      text_color: customPage?.text_color || "#effaff",
+      muted_text_color: customPage?.muted_text_color || "#91aebe",
       button_style: customPage?.button_style || "solid",
       logo_url: logoUrl,
       logo_size: Number.isInteger(customPage?.logo_size) ? Math.min(128, Math.max(40, customPage!.logo_size)) : 72,
