@@ -154,7 +154,6 @@ export default function ActivateCardPage() {
               </div>
             </aside>
           </div>
-          <footer className={styles.footer}><span>DITAPAJA® / CARD ACTIVATION</span><span>SECURE · SIMPLE · READY</span></footer>
         </div>
       </main>
     </>
