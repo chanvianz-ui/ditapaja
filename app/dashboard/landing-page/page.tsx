@@ -295,10 +295,24 @@ export default function LandingPageEditor() {
           <aside className="studio-canvas-panel">
             <div className="studio-canvas-heading"><div><span>LIVE PREVIEW</span><h2>Tampilan pelanggan</h2><p>Preview terisolasi dari style dashboard.</p></div><div className="studio-view-switch"><button type="button" onClick={()=>setPreviewMode("mobile")} aria-pressed={previewMode==="mobile"}><Smartphone size={15}/></button><button type="button" onClick={()=>setPreviewMode("desktop")} aria-pressed={previewMode==="desktop"}><Monitor size={15}/></button></div></div>
             <div className={"studio-canvas-stage "+(previewMode==="mobile"?"is-mobile":"is-desktop")}>
-              <div className="studio-device-frame">
-                <div className="studio-device-camera" aria-hidden="true"/>
-                <iframe key={selectedCardId+"-"+previewMode} title="Preview halaman NFC" srcDoc={previewDocument} sandbox="" loading="eager" className="studio-preview-iframe"/>
-              </div>
+              {previewMode === "mobile" ? (
+                <div className="studio-phone-wrap">
+                  <div className="dt-motion-phone-v2 studio-phone-device">
+                    <div className="studio-phone-island" aria-hidden="true"/>
+                    <div className="dt-motion-phone-status"><span>09:41</span><span>●●● ▰</span></div>
+                    <div className="studio-phone-screen">
+                      <iframe key={selectedCardId+"-mobile"} title="Preview halaman NFC dalam mockup iPhone" srcDoc={previewDocument} sandbox="" loading="eager" className="studio-preview-iframe"/>
+                    </div>
+                    <div className="studio-phone-home" aria-hidden="true"/>
+                  </div>
+                  <span className="studio-phone-caption">LIVE CUSTOMER PREVIEW</span>
+                </div>
+              ) : (
+                <div className="studio-desktop-frame">
+                  <div className="studio-desktop-bar"><i/><i/><i/><span>PREVIEW · HALAMAN PELANGGAN</span></div>
+                  <iframe key={selectedCardId+"-desktop"} title="Preview halaman NFC desktop" srcDoc={previewDocument} sandbox="" loading="eager" className="studio-preview-iframe"/>
+                </div>
+              )}
             </div>
             <div className="studio-canvas-meta"><span><i/>{settings.is_published?"Halaman diterbitkan":"Mode draft"}</span><button type="button" onClick={()=>void openPreview()} disabled={!selectedCard}>Buka preview asli <Eye size={14}/></button></div>
           </aside>
