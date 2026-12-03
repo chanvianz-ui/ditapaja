@@ -98,7 +98,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
   ] as [string, string][])
     .filter(item => Boolean(item[1]))
     .map(([label, url]) =>
-      '<a class="social-link social-' + label.toLowerCase() + '" style="--social-color:' + (label === "WhatsApp" ? waColor : label === "Instagram" ? igColor : textColor) + ';--social-bg:' + (label === "WhatsApp" ? waBg : label === "Instagram" ? igBg : "#102D45") + ';--social-size:' + socialIconSize + 'px;--social-radius:' + socialIconShape + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
+      '<a class="social-link social-' + label.toLowerCase() + '" style="--social-color:' + (label === "WhatsApp" ? waColor : label === "Instagram" ? igColor : textColor) + ';--social-size:' + socialIconSize + 'px;--social-radius:' + socialIconShape + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
       '<span class="social-icon">' + socialIcons[label] + '</span></a>'
     ).join("");
   const socialLinksBlock = socialLinks ? '<nav class="social-links" aria-label="Tautan sosial utama">' + socialLinks + '</nav>' : "";
@@ -182,8 +182,8 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .custom-link-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .social-tiktok .social-icon svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
     .social-links{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
-    .social-link{display:grid;place-items:center;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--social-color,var(--line)) 28%,var(--line));border-radius:var(--social-radius,15px);background:var(--social-bg,color-mix(in srgb,var(--bg) 70%,#173b50));color:var(--social-color,var(--ink));text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
-    .social-link:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,white);background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+    .social-link{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(145,232,194,.2);border-radius:var(--social-radius,15px);background:linear-gradient(145deg,rgba(20,58,79,.96),rgba(8,31,49,.98));color:var(--social-color,var(--ink));text-decoration:none;box-shadow:0 7px 20px #0002;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .social-link:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,white);background:linear-gradient(145deg,#17445d,#102f49)}
     .social-icon,.social-icon svg{display:block;width:var(--social-size,22px);height:var(--social-size,22px)}
     .social-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .social-whatsapp .social-icon svg{fill:currentColor;stroke:none}
@@ -195,14 +195,21 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .link-copy b,.review-copy b{color:var(--ink);font-size:12px;font-weight:850}
     .link-copy small{color:var(--muted)}.review-copy small{color:var(--muted);font-size:9px;line-height:1.35}
     .link-arrow{margin-left:auto;color:var(--accent);font-size:17px;font-weight:800}
-    .review-link{border-color:color-mix(in srgb,var(--accent) 70%,white);background:linear-gradient(110deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--mint)));color:#062438}
-    .review-link .review-mark{border-color:#ffffff66;background:#ffffffd9;color:#2878a2;font-family:Arial,sans-serif}
-    .review-link .review-copy b{color:#062438}
-    .review-link .review-copy small{color:#123e50}
-    .review-link .link-arrow{color:#062438}
-    .review-link.is-outline{background:transparent;color:var(--ink)}
-    .review-link.is-outline .review-copy b,.review-link.is-outline .review-copy small,.review-link.is-outline .link-arrow{color:var(--ink)}
-    .review-link.is-outline .review-mark{background:#fff;color:#2878a2}
+    .review-link{min-height:76px;border:1px solid rgba(145,232,194,.42);border-radius:18px;background:linear-gradient(112deg,#f8fcff 0%,#eaf5fa 58%,#dff6ee 100%);color:#102b40;box-shadow:0 14px 34px rgba(0,0,0,.2),0 0 0 1px rgba(255,255,255,.12) inset;overflow:hidden}
+    .review-link:before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.72) 48%,transparent 76%);transform:translateX(-110%);transition:transform .65s ease}
+    .review-link:hover:before{transform:translateX(110%)}
+    .review-link .review-mark{width:44px;height:44px;flex-basis:44px;border:1px solid #d9e6ee;border-radius:14px;background:#fff;color:#2878a2;font-family:Arial,sans-serif;box-shadow:0 3px 10px #18364b14}
+    .review-link .google-g{width:25px;height:25px}
+    .review-link .review-copy{gap:5px}
+    .review-link .review-copy b{color:#102b40;font-size:14px;letter-spacing:-.2px}
+    .review-link .review-copy small{color:#536b7a;font-size:10px}
+    .review-link .link-arrow{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;margin-left:auto;border-radius:50%;background:#102b40;color:#fff;font-size:16px;transition:transform .2s ease}
+    .review-link:hover .link-arrow{transform:translate(2px,-2px)}
+    .review-link.is-outline{border-color:rgba(145,232,194,.35);background:linear-gradient(145deg,rgba(18,51,70,.98),rgba(8,31,49,.98));color:var(--ink)}
+    .review-link.is-outline .review-mark{border-color:#fff;background:#fff}
+    .review-link.is-outline .review-copy b{color:#effaff}
+    .review-link.is-outline .review-copy small{color:#a9c2cf}
+    .review-link.is-outline .link-arrow{background:var(--accent);color:#062438}
     .review-link:disabled{cursor:default;opacity:.72;transform:none}.review-link[aria-disabled=true]{cursor:default}
     .action-status{min-height:0;margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}.action-status:empty{display:none}.empty-links{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:10px;text-align:center}
     .preview-note{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 23px;padding:8px;border:1px solid var(--line);border-radius:99px;background:#0a2033;color:#9dbac8;font-size:8px;font-weight:850;letter-spacing:.7px}
@@ -228,9 +235,10 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .spotlight-profile .branch{margin-top:5px;padding:4px 7px;font-size:8px}
     .spotlight-profile .address,.spotlight-profile .profile-intro{display:none}
     .spotlight-primary-action{display:grid;gap:9px;margin-top:22px}
-    .spotlight-primary-action .review-link{width:100%;min-height:76px;padding:13px 15px;border-radius:15px;box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 25%,transparent),0 5px 14px #0003}
-    .spotlight-primary-action .review-copy b{font-size:14px}
+    .spotlight-primary-action .review-link{width:100%;min-height:82px;padding:14px 16px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.08) inset}
+    .spotlight-primary-action .review-copy b{font-size:15px}
     .spotlight-primary-action .review-copy small{font-size:10px}
+    .spotlight-primary-action .review-mark{width:46px;height:46px;flex-basis:46px}
     .spotlight-action-hint{color:var(--muted);font-size:9px;line-height:1.5;text-align:center}
     .spotlight-links{display:grid;gap:10px;margin-top:22px}.spotlight-links .social-links{justify-content:flex-start;margin-top:2px}.spotlight-links .social-link{width:44px;height:44px;border-radius:13px}
     .spotlight-links .link-card{min-height:58px;border-radius:11px}
