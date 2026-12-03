@@ -88,7 +88,9 @@
   transform:translate(70px,-50%);
 }
 .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
-  transform:translate(8%,-50%) scale(.86);
+  left:50%;
+  right:auto;
+  transform:translate(-50%,-50%) scale(.86);
 }
 .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-instruction{
   min-height:62px;
@@ -111,7 +113,9 @@
     transform:translate(48px,-50%);
   }
   .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
-    transform:translate(5%,-50%) scale(.82);
+    left:50%;
+    right:auto;
+    transform:translate(-50%,-50%) scale(.82);
   }
 }
 @media(max-width:560px){
@@ -152,7 +156,9 @@
     transform:translate(28px,-50%) scale(.68);
   }
   .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
-    transform:translate(3%,-50%) scale(.7);
+    left:50%;
+    right:auto;
+    transform:translate(-50%,-50%) scale(.7);
   }
   .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-instruction{
     right:9px;
@@ -191,7 +197,9 @@
     transform:translate(18px,-50%) scale(.62);
   }
   .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
-    transform:translate(1%,-50%) scale(.62);
+    left:50%;
+    right:auto;
+    transform:translate(-50%,-50%) scale(.62);
   }
 }
 @media(prefers-reduced-motion:reduce){
