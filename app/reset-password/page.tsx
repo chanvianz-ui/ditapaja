@@ -65,17 +65,19 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="dt-recovery-v2">
-      <section className="dt-recovery-v2-card">
-        <Link href="/login" className="dt-recovery-v2-brand"><span>d.</span> ditapaja</Link>
-        <p className="dt-recovery-v2-kicker">SECURE YOUR ACCOUNT</p>
-        <h1>Buat password baru</h1>
+      <section className="dt-recovery-v2-card" aria-labelledby="reset-title">
+        <Link href="/" className="dt-recovery-v2-brand" aria-label="DiTapAja — beranda">DiTap<span>Aja</span></Link>
+        <p className="dt-recovery-v2-kicker">PEMBARUAN PASSWORD</p>
+        <h1 id="reset-title">Buat password baru</h1>
         {!ready && <p className="dt-recovery-v2-copy" role="status">{message}</p>}
         {ready && !done && (
           <form onSubmit={submit}>
-            <label>Password baru<input required minLength={8} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} /></label>
-            <label>Ulangi password<input required minLength={8} type="password" autoComplete="new-password" value={confirm} onChange={event => setConfirm(event.target.value)} /></label>
+            <label htmlFor="new-password">Password baru</label>
+            <input id="new-password" required minLength={8} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Minimal 8 karakter" />
+            <label htmlFor="confirm-password">Ulangi password</label>
+            <input id="confirm-password" required minLength={8} type="password" autoComplete="new-password" value={confirm} onChange={event => setConfirm(event.target.value)} placeholder="Masukkan ulang password baru" />
             {message && <p className="dt-recovery-v2-error" role="alert">{message}</p>}
-            <button disabled={loading}>{loading ? "Menyimpan..." : "Simpan password baru"}</button>
+            <button type="submit" disabled={loading || password.length < 8 || confirm.length < 8}>{loading ? "Menyimpan..." : "Simpan password baru"}</button>
           </form>
         )}
         {done && <p className="dt-recovery-v2-success" role="status">{message}</p>}
