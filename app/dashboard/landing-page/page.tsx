@@ -310,14 +310,8 @@ export default function LandingPageEditor() {
                     </div>
                     <div className="studio-setting-group" style={{marginTop:18}}>
                       <h3>Personalisasi ikon sosial</h3>
-                      <p>Atur warna ikon dan latar WhatsApp serta Instagram. Ukuran dan bentuk berlaku untuk keempat ikon.</p>
-                      <div className="studio-color-grid">
-                        <label>Warna ikon WhatsApp<span className="studio-color-field"><input aria-label="Warna ikon WhatsApp" type="color" className="studio-color-input" value={settings.whatsapp_icon_color} onChange={e=>update("whatsapp_icon_color",e.target.value)}/><b>{settings.whatsapp_icon_color.toUpperCase()}</b></span></label>
-                        <label>Latar WhatsApp<span className="studio-color-field"><input aria-label="Latar WhatsApp" type="color" className="studio-color-input" value={settings.whatsapp_icon_bg} onChange={e=>update("whatsapp_icon_bg",e.target.value)}/><b>{settings.whatsapp_icon_bg.toUpperCase()}</b></span></label>
-                        <label>Warna ikon Instagram<span className="studio-color-field"><input aria-label="Warna ikon Instagram" type="color" className="studio-color-input" value={settings.instagram_icon_color} onChange={e=>update("instagram_icon_color",e.target.value)}/><b>{settings.instagram_icon_color.toUpperCase()}</b></span></label>
-                        <label>Latar Instagram<span className="studio-color-field"><input aria-label="Latar Instagram" type="color" className="studio-color-input" value={settings.instagram_icon_bg} onChange={e=>update("instagram_icon_bg",e.target.value)}/><b>{settings.instagram_icon_bg.toUpperCase()}</b></span></label>
-                      </div>
-                      <div className="studio-field-grid" style={{marginTop:12}}>
+                      <p>Warna logo mengikuti identitas resmi masing-masing platform. Kamu tetap bisa mengatur ukuran dan bentuk ikon.</p>
+                      <div className="studio-field-grid">
                         <label>Ukuran ikon<select value={settings.social_icon_size} onChange={e=>update("social_icon_size",Number(e.target.value))} className="studio-field"><option value={16}>Kecil</option><option value={20}>Sedang kecil</option><option value={22}>Normal</option><option value={26}>Besar</option><option value={30}>Ekstra besar</option><option value={34}>Maksimal</option></select></label>
                         <label>Bentuk ikon<select value={settings.social_icon_shape} onChange={e=>update("social_icon_shape",e.target.value as Settings["social_icon_shape"])} className="studio-field"><option value="rounded">Rounded</option><option value="circle">Lingkaran</option><option value="square">Kotak</option></select></label>
                       </div>
