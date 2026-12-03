@@ -76,10 +76,9 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
       '<span class="link-arrow" aria-hidden="true">↗</span></a>'
     ).join("");
 
-  const reviewAction = '<a class="review-link ' + (input.button_style === "outline" ? "is-outline" : "") +
-    '" href="' + (input.preview ? "#" : "https://search.google.com/local/writereview") + '"' +
-    (input.preview ? ' aria-disabled="true" tabindex="-1"' : ' target="_blank" rel="noopener noreferrer"') +
-    '><span class="review-mark" aria-hidden="true">G</span><span class="review-copy"><b>Berikan ulasan</b><small>Bantu orang lain mengenal bisnis kami</small></span><span class="link-arrow" aria-hidden="true">↗</span></a>';
+  const reviewAction = '<button class="review-link ' + (input.button_style === "outline" ? "is-outline" : "") +
+    '" id="reviewButton" type="button"' + (input.preview ? " disabled" : "") +
+    '><span class="review-mark" aria-hidden="true">G</span><span class="review-copy"><b>Berikan ulasan</b><small>Bantu orang lain mengenal bisnis kami</small></span><span class="link-arrow" aria-hidden="true">↗</span></button>';
 
   const content = (input.preview
     ? '<div class="preview-note"><i></i> LIVE PREVIEW · HANYA TERLIHAT OLEH KAMU</div>'
