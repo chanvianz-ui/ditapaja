@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { setAuthStorageMode, supabase } from "../../lib/supabase";
+import { supabase } from "../../lib/supabase";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -14,9 +14,9 @@ export default function ForgotPasswordPage() {
     event.preventDefault();
     setLoading(true);
     setError("");
-    setAuthStorageMode(true);
     try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      const normalizedEmail = email.trim().toLowerCase();
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       if (resetError) throw resetError;
@@ -30,21 +30,23 @@ export default function ForgotPasswordPage() {
 
   return (
     <main className="dt-recovery-v2">
-      <section className="dt-recovery-v2-card">
-        <Link href="/login" className="dt-recovery-v2-brand"><span>d.</span> ditapaja</Link>
-        <p className="dt-recovery-v2-kicker">ACCOUNT RECOVERY</p>
-        <h1>Lupa password?</h1>
-        <p className="dt-recovery-v2-copy">Masukkan email yang terhubung dengan akunmu. Jika terdaftar, kami akan mengirim tautan untuk membuat password baru.</p>
+      <section className="dt-recovery-v2-card" aria-labelledby="recovery-title">
+        <Link href="/" className="dt-recovery-v2-brand" aria-label="DiTapAja — beranda">DiTap<span>Aja</span></Link>
+        <p className="dt-recovery-v2-kicker">PEMULIHAN AKUN</p>
+        <h1 id="recovery-title">Lupa password?</h1>
+        <p className="dt-recovery-v2-copy">Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru jika alamat tersebut terdaftar.</p>
         {sent ? (
-          <p className="dt-recovery-v2-success" role="status">Jika email terdaftar, tautan pemulihan akan dikirim. Periksa inbox dan folder spam.</p>
+          <div className="dt-recovery-v2-success" role="status"><strong>Periksa emailmu</strong><p>Jika alamat tersebut terdaftar, tautan pemulihan sudah dikirim. Periksa inbox dan folder spam.</p></div>
         ) : (
           <form onSubmit={submit}>
-            <label>Email akun<input type="email" required autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="nama@email.com" /></label>
-            {error && <p className="dt-recovery-v2-error" role="alert">{error}</p>}
-            <button disabled={loading}>{loading ? "Mengirim tautan..." : "Kirim tautan reset"}</button>
+            <label htmlFor="recovery-email">Email akun</label>
+            <input id="recovery-email" type="email" required autoComplete="email" inputMode="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="nama@email.com" aria-invalid={Boolean(error)} aria-describedby={error ? "recovery-error" : "recovery-hint"} />
+            <small id="recovery-hint">Gunakan email yang dipakai saat membuat akun.</small>
+            {error && <p id="recovery-error" className="dt-recovery-v2-error" role="alert">{error}</p>}
+            <button type="submit" disabled={loading || !email.trim()}>{loading ? "Mengirim tautan..." : "Kirim tautan reset"}</button>
           </form>
         )}
-        <Link href="/login" className="dt-recovery-v2-back">← Kembali ke login</Link>
+        <Link href="/login" className="dt-recovery-v2-back"><span aria-hidden="true">←</span> Kembali ke login</Link>
       </section>
     </main>
   );
