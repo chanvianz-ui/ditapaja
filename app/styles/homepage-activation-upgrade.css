@@ -399,3 +399,96 @@
 @media(prefers-reduced-motion:reduce){
   .dt-home-rebuild #iphone-x.device-iphone-x .device-header{transition:none}
 }
+
+
+/* Homepage section-flow system — connected transitions without hijacking scroll. */
+.dt-home-rebuild > section:not(.dt-motion-hero){
+  position:relative;
+  isolation:isolate;
+  scroll-margin-top:84px;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero)::before,
+.dt-home-rebuild > section:not(.dt-motion-hero)::after{
+  position:absolute;
+  z-index:0;
+  right:0;
+  left:0;
+  height:clamp(90px,12vw,170px);
+  content:"";
+  pointer-events:none;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero)::before{
+  top:0;
+  background:linear-gradient(180deg,rgba(7,24,39,.72),transparent 92%);
+  opacity:.72;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero)::after{
+  bottom:0;
+  height:clamp(120px,16vw,210px);
+  background:radial-gradient(ellipse at 50% 100%,rgba(49,213,232,.075),transparent 68%);
+  opacity:.9;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero) > *{
+  position:relative;
+  z-index:1;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal > *{
+  opacity:0;
+  transform:translate3d(0,34px,0) scale(.992);
+  filter:blur(5px);
+  transition:
+    opacity .72s cubic-bezier(.2,.72,.2,1),
+    transform .82s cubic-bezier(.2,.72,.2,1),
+    filter .72s ease;
+  will-change:opacity,transform;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  filter:blur(0);
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *:nth-child(2){transition-delay:90ms}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *:nth-child(3){transition-delay:170ms}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *:nth-child(4){transition-delay:240ms}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *:nth-child(5){transition-delay:300ms}
+.dt-home-rebuild > section:not(.dt-motion-hero):not(.is-in-view)::after{
+  opacity:.25;
+  transform:scaleX(.78);
+  transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).is-in-view::after{
+  opacity:1;
+  transform:scaleX(1);
+}
+.dt-home-rebuild .ed-collection::after{
+  background:radial-gradient(ellipse at 50% 100%,rgba(49,213,232,.12),transparent 66%);
+}
+.dt-home-rebuild .dt-how-section::after{
+  background:radial-gradient(ellipse at 18% 100%,rgba(141,232,193,.085),transparent 65%);
+}
+.dt-home-rebuild .dt-behind::after{
+  background:radial-gradient(ellipse at 82% 100%,rgba(49,213,232,.11),transparent 65%);
+}
+.dt-home-rebuild .dt-remember-section::after{
+  background:radial-gradient(ellipse at 50% 100%,rgba(141,232,193,.1),transparent 64%);
+}
+@media(max-width:700px){
+  .dt-home-rebuild > section:not(.dt-motion-hero){scroll-margin-top:68px}
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal > *{
+    transform:translate3d(0,22px,0) scale(.996);
+    filter:blur(3px);
+    transition-duration:.62s,.7s,.62s;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal > *,
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *{
+    opacity:1!important;
+    transform:none!important;
+    filter:none!important;
+    transition:none!important;
+    will-change:auto;
+  }
+  .dt-home-rebuild > section:not(.dt-motion-hero)::before,
+  .dt-home-rebuild > section:not(.dt-motion-hero)::after{transition:none!important}
+}
