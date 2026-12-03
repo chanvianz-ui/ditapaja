@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, ClipboardList, Users, KeyRound, LogOut, Menu, X, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, ClipboardList, Users, KeyRound, Bell, LogOut, Menu, X, ShieldCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import styles from "./admin-menu.module.css";
 
@@ -11,6 +11,7 @@ const items = [
   { href: "/admin/orders", label: "Manajemen pesanan", icon: ClipboardList },
   { href: "/admin/users", label: "Manajemen pengguna", icon: Users },
   { href: "/admin/pins", label: "PIN aktivasi", icon: KeyRound },
+  { href: "/admin/notifications", label: "Notifikasi", icon: Bell },
 ];
 
 export default function AdminMenu() {
