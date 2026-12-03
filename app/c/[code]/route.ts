@@ -115,7 +115,7 @@ export async function GET(
         : Promise.resolve({ data: null, error: null }),
       supabase
         .from("nfc_card_pages")
-        .select("is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,custom_links")
+        .select("is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,tiktok_url,custom_links")
         .eq("card_id", card.id)
         .eq("user_id", card.user_id)
         .maybeSingle(),
@@ -156,6 +156,7 @@ export async function GET(
       whatsapp_url: customPage?.whatsapp_url || "",
       instagram_url: customPage?.instagram_url || "",
       website_url: customPage?.website_url || "",
+      tiktok_url: customPage?.tiktok_url || "",
       custom_links: Array.isArray(customPage?.custom_links) ? customPage.custom_links : [],
       preview: previewMode,
     });
