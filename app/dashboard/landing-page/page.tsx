@@ -211,7 +211,7 @@ export default function LandingPageEditor() {
       whatsapp_icon_color: settings.whatsapp_icon_color, whatsapp_icon_bg: settings.whatsapp_icon_bg,
       instagram_icon_color: settings.instagram_icon_color, instagram_icon_bg: settings.instagram_icon_bg,
       social_icon_size: settings.social_icon_size, social_icon_shape: settings.social_icon_shape,
-      custom_links: settings.custom_links.map(link => ({ id: link.id, title: link.title.trim(), url: link.url.trim() })),
+      custom_links: settings.custom_links.map(link => ({ id: link.id, title: link.title.trim(), note: (link.note || "").trim().slice(0, 100), url: link.url.trim() })),
       updated_at: new Date().toISOString()
     };
     const { error: saveError } = await supabase.from("nfc_card_pages").upsert(payload, { onConflict: "card_id" });
