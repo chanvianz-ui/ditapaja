@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   AlertCircle, Bell, Check, CheckCheck, CircleAlert, Info, Loader2,
   RefreshCw, ShieldAlert, Smartphone, ArrowUpRight, Inbox, Search,
-  X, ChevronRight, Clock3, ExternalLink, SlidersHorizontal,
+  X, ChevronRight, Clock3, ExternalLink,
 } from "lucide-react";
 import AdminMenu from "@/app/admin/admin-menu";
 import AdminSidebar from "@/app/admin/admin-sidebar";
