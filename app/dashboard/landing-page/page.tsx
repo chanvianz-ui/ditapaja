@@ -12,14 +12,14 @@ type Card = { id: string; card_name: string | null; public_code: string; active:
 type Settings = {
   id?: string; card_id: string; is_published: boolean; headline: string; description: string;
   theme: "ocean" | "midnight"; background_style: "solid" | "gradient" | "aurora"; background_color: string; text_color: string; muted_text_color: string; font_family: "Manrope" | "DM Sans" | "Arial" | "Georgia"; accent_color: string;
-  button_style: "solid" | "outline"; logo_url: string | null; logo_size: number; logo_position: "left" | "center" | "right"; whatsapp_url: string; instagram_url: string; website_url: string; tiktok_url: string; custom_links: CustomLink[];
+  button_style: "solid" | "outline"; logo_url: string | null; logo_size: number; logo_position: "left" | "center" | "right"; whatsapp_url: string; instagram_url: string; website_url: string; tiktok_url: string; whatsapp_icon_color: string; whatsapp_icon_bg: string; instagram_icon_color: string; instagram_icon_bg: string; social_icon_size: number; social_icon_shape: "rounded" | "circle" | "square"; custom_links: CustomLink[];
 };
 const defaults = (cardId: string): Settings => ({
   card_id: cardId, is_published: false, headline: "Bagikan pengalaman kamu",
   description: "Terima kasih sudah berkunjung. Kami menghargai ulasan dan dukungan kamu.",
   theme: "ocean", background_style: "aurora", background_color: "#071b2b", text_color: "#effaff", muted_text_color: "#91aebe", font_family: "Manrope", accent_color: "#2878e8", button_style: "solid",
   logo_url: null, logo_size: 72, logo_position: "center",
-  whatsapp_url: "", instagram_url: "", website_url: "", tiktok_url: "", custom_links: []
+  whatsapp_url: "", instagram_url: "", website_url: "", tiktok_url: "", whatsapp_icon_color: "#25D366", whatsapp_icon_bg: "#102D45", instagram_icon_color: "#E1306C", instagram_icon_bg: "#102D45", social_icon_size: 22, social_icon_shape: "rounded", custom_links: []
 });
 const themes = [
   { id: "ocean", label: "Profile", description: "Profil terpusat dengan daftar tautan vertikal.", bg: "#0b2236", ink: "#effaff" },
@@ -85,7 +85,7 @@ export default function LandingPageEditor() {
       setSettingsLoading(true);
       setError(""); setNotice("");
       const { data, error: readError } = await supabase.from("nfc_card_pages")
-        .select("id,card_id,is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,tiktok_url,custom_links")
+        .select("id,card_id,is_published,headline,description,theme,background_style,background_color,text_color,muted_text_color,font_family,accent_color,button_style,logo_url,logo_size,logo_position,whatsapp_url,instagram_url,website_url,tiktok_url,whatsapp_icon_color,whatsapp_icon_bg,instagram_icon_color,instagram_icon_bg,social_icon_size,social_icon_shape,custom_links")
         .eq("card_id", selectedCardId).eq("user_id", userId).maybeSingle();
       if (!alive) return;
       if (readError) {
@@ -94,7 +94,7 @@ export default function LandingPageEditor() {
           : "Pengaturan halaman gagal dimuat: " + readError.message);
         setSettings(defaults(selectedCardId));
       } else {
-        setSettings(data ? { ...defaults(selectedCardId), ...data, whatsapp_url: data.whatsapp_url || "", instagram_url: data.instagram_url || "", website_url: data.website_url || "", tiktok_url: data.tiktok_url || "", custom_links: Array.isArray(data.custom_links) ? data.custom_links : [] } as Settings : defaults(selectedCardId));
+        setSettings(data ? { ...defaults(selectedCardId), ...data, whatsapp_url: data.whatsapp_url || "", instagram_url: data.instagram_url || "", website_url: data.website_url || "", tiktok_url: data.tiktok_url || "", whatsapp_icon_color: data.whatsapp_icon_color || "#25D366", whatsapp_icon_bg: data.whatsapp_icon_bg || "#102D45", instagram_icon_color: data.instagram_icon_color || "#E1306C", instagram_icon_bg: data.instagram_icon_bg || "#102D45", social_icon_size: data.social_icon_size || 22, social_icon_shape: data.social_icon_shape || "rounded", custom_links: Array.isArray(data.custom_links) ? data.custom_links : [] } as Settings : defaults(selectedCardId));
       }
       if (alive) setSettingsLoading(false);
     }
@@ -187,6 +187,9 @@ export default function LandingPageEditor() {
       instagram_url: settings.instagram_url.trim() || null,
       website_url: settings.website_url.trim() || null,
       tiktok_url: settings.tiktok_url.trim() || null,
+      whatsapp_icon_color: settings.whatsapp_icon_color, whatsapp_icon_bg: settings.whatsapp_icon_bg,
+      instagram_icon_color: settings.instagram_icon_color, instagram_icon_bg: settings.instagram_icon_bg,
+      social_icon_size: settings.social_icon_size, social_icon_shape: settings.social_icon_shape,
       custom_links: settings.custom_links.map(link => ({ id: link.id, title: link.title.trim(), url: link.url.trim() })),
       updated_at: new Date().toISOString()
     };
@@ -224,6 +227,9 @@ export default function LandingPageEditor() {
     instagram_url: settings.instagram_url,
     website_url: settings.website_url,
     tiktok_url: settings.tiktok_url,
+    whatsapp_icon_color: settings.whatsapp_icon_color, whatsapp_icon_bg: settings.whatsapp_icon_bg,
+    instagram_icon_color: settings.instagram_icon_color, instagram_icon_bg: settings.instagram_icon_bg,
+    social_icon_size: settings.social_icon_size, social_icon_shape: settings.social_icon_shape,
     custom_links: settings.custom_links,
     preview: true,
   }), [settings, businessName, branchName, branchAddress]);
@@ -301,6 +307,20 @@ export default function LandingPageEditor() {
                       <label className="studio-label">Instagram<input type="url" value={settings.instagram_url} onChange={e=>update("instagram_url",e.target.value)} className="studio-field" placeholder="https://instagram.com/username"/></label>
                       <label className="studio-label">Website<input type="url" value={settings.website_url} onChange={e=>update("website_url",e.target.value)} className="studio-field" placeholder="https://website.com"/></label>
                       <label className="studio-label">TikTok<input type="url" value={settings.tiktok_url} onChange={e=>update("tiktok_url",e.target.value)} className="studio-field" placeholder="https://tiktok.com/@username"/></label>
+                    </div>
+                    <div className="studio-setting-group" style={{marginTop:18}}>
+                      <h3>Personalisasi ikon sosial</h3>
+                      <p>Atur warna ikon dan latar WhatsApp serta Instagram. Ukuran dan bentuk berlaku untuk keempat ikon.</p>
+                      <div className="studio-color-grid">
+                        <label>Warna ikon WhatsApp<span className="studio-color-field"><input aria-label="Warna ikon WhatsApp" type="color" className="studio-color-input" value={settings.whatsapp_icon_color} onChange={e=>update("whatsapp_icon_color",e.target.value)}/><b>{settings.whatsapp_icon_color.toUpperCase()}</b></span></label>
+                        <label>Latar WhatsApp<span className="studio-color-field"><input aria-label="Latar WhatsApp" type="color" className="studio-color-input" value={settings.whatsapp_icon_bg} onChange={e=>update("whatsapp_icon_bg",e.target.value)}/><b>{settings.whatsapp_icon_bg.toUpperCase()}</b></span></label>
+                        <label>Warna ikon Instagram<span className="studio-color-field"><input aria-label="Warna ikon Instagram" type="color" className="studio-color-input" value={settings.instagram_icon_color} onChange={e=>update("instagram_icon_color",e.target.value)}/><b>{settings.instagram_icon_color.toUpperCase()}</b></span></label>
+                        <label>Latar Instagram<span className="studio-color-field"><input aria-label="Latar Instagram" type="color" className="studio-color-input" value={settings.instagram_icon_bg} onChange={e=>update("instagram_icon_bg",e.target.value)}/><b>{settings.instagram_icon_bg.toUpperCase()}</b></span></label>
+                      </div>
+                      <div className="studio-field-grid" style={{marginTop:12}}>
+                        <label>Ukuran ikon<select value={settings.social_icon_size} onChange={e=>update("social_icon_size",Number(e.target.value))} className="studio-field"><option value={16}>Kecil</option><option value={20}>Sedang kecil</option><option value={22}>Normal</option><option value={26}>Besar</option><option value={30}>Ekstra besar</option><option value={34}>Maksimal</option></select></label>
+                        <label>Bentuk ikon<select value={settings.social_icon_shape} onChange={e=>update("social_icon_shape",e.target.value as Settings["social_icon_shape"])} className="studio-field"><option value="rounded">Rounded</option><option value="circle">Lingkaran</option><option value="square">Kotak</option></select></label>
+                      </div>
                     </div>
                   </div>
                   <div className="studio-setting-group">
