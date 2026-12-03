@@ -201,3 +201,180 @@
     will-change:auto;
   }
 }
+
+
+/* Product experience v5 — centered composition, larger card, readable phone mockup. */
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2{
+  min-height:660px!important;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(49,213,232,.15),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,rgba(141,232,193,.08),transparent 42%),
+    linear-gradient(155deg,rgba(12,42,62,.9),rgba(5,21,36,.96))!important;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:43%;
+  width:min(76%,430px);
+  aspect-ratio:1;
+  border:1px solid rgba(111,205,215,.11);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 34px rgba(111,205,215,.025),0 0 0 68px rgba(111,205,215,.018);
+  pointer-events:none;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-phone-wrap{
+  z-index:3!important;
+  top:43%!important;
+  left:50%!important;
+  right:auto!important;
+  width:clamp(220px,24vw,260px)!important;
+  transform:translate(-50%,-50%) scale(1)!important;
+  transform-origin:center!important;
+  filter:drop-shadow(0 30px 28px rgba(0,0,0,.42));
+}
+.dt-home-rebuild .dt-motion-hero-v2 #iphone-x.device-iphone-x{
+  width:100%!important;
+  max-width:none!important;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-wrap{
+  z-index:5!important;
+  top:66%!important;
+  left:50%!important;
+  right:auto!important;
+  width:clamp(285px,34vw,365px)!important;
+  transform:translate(-50%,-50%)!important;
+  transform-origin:center!important;
+  filter:drop-shadow(0 28px 24px rgba(0,0,0,.36));
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-v2{
+  width:100%;
+  aspect-ratio:1.586;
+  padding:clamp(18px,2.2vw,26px)!important;
+  border-radius:17px!important;
+  transform:translate3d(var(--drag-x,0px),0,0) perspective(1000px) rotateX(5deg) rotateY(-8deg) rotateZ(-3deg)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(0,0,0,.2),0 25px 55px rgba(0,0,0,.42),0 0 42px rgba(49,213,232,.12)!important;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-center b{
+  font-size:clamp(27px,3vw,38px);
+  line-height:.94;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-caption{
+  margin-top:12px;
+  text-align:center;
+  font-size:8px;
+  letter-spacing:.13em;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-phone-caption{
+  display:none;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-nfc-wave{
+  left:50%!important;
+  top:55%!important;
+  z-index:4;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-card-wrap{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translate(-50%,-42%) scale(.68) rotate(-8deg)!important;
+  filter:blur(8px);
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
+  top:49%!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translate(-50%,-50%) scale(1.08)!important;
+}
+.dt-home-rebuild .dt-motion-hero-v2 .dt-motion-instruction{
+  z-index:8;
+  max-width:440px;
+}
+@media(max-width:980px){
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2{min-height:630px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-phone-wrap{
+    top:42%!important;
+    width:clamp(220px,30vw,250px)!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-wrap{
+    top:66%!important;
+    width:clamp(290px,43vw,350px)!important;
+  }
+}
+@media(max-width:560px){
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2{
+    min-height:590px!important;
+    border-radius:18px!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-top{
+    padding:13px 15px!important;
+    font-size:7px!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-phone-wrap{
+    top:40%!important;
+    left:50%!important;
+    width:clamp(208px,62vw,238px)!important;
+    transform:translate(-50%,-50%) scale(1)!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-wrap{
+    top:66%!important;
+    left:50%!important;
+    width:clamp(250px,79vw,292px)!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-v2{
+    padding:17px 16px!important;
+    border-radius:14px!important;
+    transform:translate3d(var(--drag-x,0px),0,0) perspective(900px) rotateX(3deg) rotateY(-5deg) rotateZ(-2deg)!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-top{font-size:10px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-top small{font-size:6px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-center small{font-size:7px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-center b{font-size:clamp(28px,8vw,35px)!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-bottom{font-size:6px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-caption{
+    margin-top:11px!important;
+    font-size:7px!important;
+    letter-spacing:.09em!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2:after{
+    top:40%;
+    width:88%;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-nfc-wave{
+    top:52%!important;
+    width:70px;
+    height:70px;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2.is-connected .dt-motion-phone-wrap{
+    top:47%!important;
+    transform:translate(-50%,-50%) scale(1.04)!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-instruction{
+    right:10px!important;
+    bottom:10px!important;
+    left:10px!important;
+    min-height:58px!important;
+    padding:9px 10px!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-instruction b{font-size:9px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-instruction small{font-size:7px!important}
+}
+@media(max-width:380px){
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2{min-height:565px!important}
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-phone-wrap{
+    top:39%!important;
+    width:205px!important;
+  }
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-card-wrap{
+    top:65%!important;
+    width:250px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild .dt-motion-hero-v2 .dt-motion-stage-v2:after{display:none}
+}
