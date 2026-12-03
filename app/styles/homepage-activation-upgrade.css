@@ -492,3 +492,59 @@
   .dt-home-rebuild > section:not(.dt-motion-hero)::before,
   .dt-home-rebuild > section:not(.dt-motion-hero)::after{transition:none!important}
 }
+
+
+/* Scroll-linked scene transitions: depth shifts with scroll instead of one-shot reveal only. */
+.dt-home-rebuild > section:not(.dt-motion-hero){
+  --section-scroll-progress:0;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero)::before{
+  transform:translate3d(0,calc((.5 - var(--section-scroll-progress,0))*76px),0) scale(1.12);
+  transition:opacity .35s ease;
+  will-change:transform;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero)::after{
+  transform:translate3d(0,calc((.5 - var(--section-scroll-progress,0))*-54px),0) scaleX(.86);
+  opacity:calc(.38 + var(--section-scroll-progress,0)*.62);
+  will-change:transform,opacity;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).is-scroll-active::after{
+  opacity:1;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal > *{
+  translate:0 calc((.5 - var(--section-scroll-progress,0))*16px);
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *{
+  translate:0 calc((.5 - var(--section-scroll-progress,0))*9px);
+}
+.dt-home-rebuild > section:not(.dt-motion-hero).is-scroll-active{
+  --scene-accent-alpha:.16;
+}
+.dt-home-rebuild > section:not(.dt-motion-hero)::marker{content:none}
+.dt-home-rebuild > section:not(.dt-motion-hero) .ed-section-heading,
+.dt-home-rebuild > section:not(.dt-motion-hero) .dt-behind-copy,
+.dt-home-rebuild > section:not(.dt-motion-hero) .dt-remember-copy{
+  transition:letter-spacing .5s ease;
+}
+@media(max-width:700px){
+  .dt-home-rebuild > section:not(.dt-motion-hero)::before{
+    transform:translate3d(0,calc((.5 - var(--section-scroll-progress,0))*34px),0) scale(1.08);
+  }
+  .dt-home-rebuild > section:not(.dt-motion-hero)::after{
+    transform:translate3d(0,calc((.5 - var(--section-scroll-progress,0))*-24px),0) scaleX(.92);
+  }
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal > *,
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *{
+    translate:0 calc((.5 - var(--section-scroll-progress,0))*7px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild > section:not(.dt-motion-hero)::before,
+  .dt-home-rebuild > section:not(.dt-motion-hero)::after,
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal > *,
+  .dt-home-rebuild > section:not(.dt-motion-hero).dt-reveal.is-in-view > *{
+    translate:none!important;
+    transform:none!important;
+    will-change:auto!important;
+  }
+}
