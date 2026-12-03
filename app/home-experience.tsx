@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Link2, MessageCircle, Nfc, QrCode, Smartphone } from "lucide-react";
+import { ArrowUpRight, Check, Link2, MessageCircle, Nfc, Smartphone } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
 import { PRODUCT_LIST } from "./lib/product-catalog";
@@ -234,7 +234,9 @@ function HeroExperience() {
   };
 
   const cancelDrag = () => {
-    if (dragProgress.current > 8) suppressCardClick.current = true;
+    // A cancelled pointer gesture does not produce a reliable click event.
+    // Do not leave the next intentional tap suppressed.
+    suppressCardClick.current = false;
     dragStart.current = null;
     dragProgress.current = 0;
     setDragX(0);
@@ -260,7 +262,9 @@ function HeroExperience() {
     setRating(0);
     setReviewText("");
     setReviewSubmitted(false);
+    setSavedPlace(false);
     setDragX(0);
+    suppressCardClick.current = false;
   };
 
   return (
@@ -285,7 +289,7 @@ function HeroExperience() {
 
         <div className={"dt-motion-stage dt-motion-stage-v2" + (connected ? " is-connected" : "")}>
           <div className="dt-motion-stage-top">
-            <span>DITAPAJA / PRODUCT EXPERIENCE</span>
+            <span>TRY THE NFC EXPERIENCE</span>
           </div>
           <div className="dt-motion-ambient dt-motion-ambient-one" aria-hidden="true"/>
           <div className="dt-motion-ambient dt-motion-ambient-two" aria-hidden="true"/>
