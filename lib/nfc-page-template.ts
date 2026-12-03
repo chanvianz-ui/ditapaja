@@ -119,7 +119,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     *{box-sizing:border-box}
     html{min-height:100%;background:var(--bg)}
     body{min-height:100vh;margin:0;padding:30px 16px;display:flex;align-items:center;justify-content:center;background:${backgroundStyle === "solid" ? "var(--bg)" : backgroundStyle === "gradient" ? "linear-gradient(145deg,color-mix(in srgb,var(--bg) 72%,#17445d),var(--bg) 72%,color-mix(in srgb,var(--bg) 82%,#0b354b))" : "radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 42rem),linear-gradient(155deg,var(--bg),color-mix(in srgb,var(--bg) 82%,#0b354b) 60%,var(--bg))"};color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
-    .experience{position:relative;width:min(100%,440px);overflow:hidden;padding:34px 25px 20px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(155deg,rgba(13,42,63,.97),rgba(7,25,41,.98));box-shadow:0 30px 100px #0008}
+    .experience{position:relative;width:min(100%,440px);overflow:hidden;padding:34px 25px 20px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(155deg,color-mix(in srgb,var(--bg) 86%,#17445d),var(--bg));box-shadow:0 30px 100px #0008}
     .experience:before{position:absolute;inset:0 0 auto;height:180px;content:"";pointer-events:none;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 72%)}
     .profile{position:relative;display:grid;justify-items:center;text-align:center}
     .avatar{display:grid;place-items:center;width:116px;height:116px;margin-bottom:18px;padding:5px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:50%;background:linear-gradient(145deg,#173c54,#071a2b);box-shadow:0 12px 36px #0005,0 0 0 6px color-mix(in srgb,var(--accent) 8%,transparent)}
@@ -149,14 +149,14 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .review-link.is-outline .review-copy b,.review-link.is-outline .review-copy small,.review-link.is-outline .link-arrow{color:var(--ink)}
     .review-link.is-outline .review-mark{background:#fff;color:#2878a2}
     .review-link:disabled{cursor:default;opacity:.72;transform:none}.review-link[aria-disabled=true]{cursor:default}
-    .empty-links{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:10px;text-align:center}
+    .action-status{min-height:0;margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}.action-status:empty{display:none}.empty-links{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:10px;text-align:center}
     .preview-note{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 23px;padding:8px;border:1px solid var(--line);border-radius:99px;background:#0a2033;color:#9dbac8;font-size:8px;font-weight:850;letter-spacing:.7px}
     .preview-note i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
     .profile-footer{display:flex;justify-content:space-between;gap:8px;margin-top:25px;padding-top:14px;border-top:1px solid var(--line);color:#7293a5;font-size:7px;font-weight:850;letter-spacing:1px}
     .profile-footer b{color:#b7dce1}
     .link-card:focus-visible,.review-link:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,white);outline-offset:3px}
-    .theme-midnight .experience{border-radius:30px;background:linear-gradient(155deg,#091b2c,#061522)}
-    .theme-midnight .experience{padding:28px 24px 21px;border-color:rgba(85,219,232,.28);background:linear-gradient(145deg,#0a2032,#061522 72%)}
+    .theme-midnight .experience{border-radius:30px;background:linear-gradient(155deg,color-mix(in srgb,var(--bg) 86%,#17445d),var(--bg))}
+    .theme-midnight .experience{padding:28px 24px 21px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--bg) 88%,#17445d),var(--bg) 72%)}
     .spotlight-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px;color:#83aabd;font-size:8px;font-weight:900;letter-spacing:1.8px}
     .spotlight-kicker i{width:34px;height:2px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
     .spotlight-hero{position:relative;padding:23px 19px 19px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(21,62,84,.72),rgba(8,29,47,.75))}
@@ -188,5 +188,5 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">' +
     '<style>' + css + '</style></head><body class="page-' + theme + '">' +
-    '<main class="experience theme-' + theme + '">' + content + '</main></body></html>';
+    '<main class="experience theme-' + theme + '">' + content + '<p id="status" class="action-status" role="status" aria-live="polite"></p></main></body></html>';
 }
