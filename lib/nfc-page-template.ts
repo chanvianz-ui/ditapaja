@@ -70,18 +70,22 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     ? '<img class="avatar-image" src="' + esc(logoUrl) + '" alt="Logo ' + name + '" style="width:' + logoSize + 'px;height:' + logoSize + 'px">'
     : '<span class="avatar-fallback" aria-hidden="true">' + esc((input.business_name || "D").trim().charAt(0).toUpperCase()) + '</span>';
 
+  const socialIcons: Record<string, string> = {
+    WhatsApp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.09.55 4.13 1.6 5.93L.12 24l6.35-1.66a11.9 11.9 0 0 0 5.63 1.43h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.41ZM12.1 21.75a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.82 9.82 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.87-9.9 9.87Zm5.43-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>',
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="instagram-dot"/></svg>',
+    Website: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
+  };
   const links = ([
-    ["WhatsApp", safeHttpsUrl(input.whatsapp_url), "Chat langsung dengan kami", "◉"],
-    ["Instagram", safeHttpsUrl(input.instagram_url), "Ikuti aktivitas terbaru", "◎"],
-    ["Website", safeHttpsUrl(input.website_url), "Kunjungi website resmi", "↗"],
-  ] as [string, string, string, string][])
+    ["WhatsApp", safeHttpsUrl(input.whatsapp_url)],
+    ["Instagram", safeHttpsUrl(input.instagram_url)],
+    ["Website", safeHttpsUrl(input.website_url)],
+  ] as [string, string][])
     .filter(item => Boolean(item[1]))
-    .map(([label, url, hint, icon]) =>
-      '<a class="link-card" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
-      '<span class="link-icon" aria-hidden="true">' + icon + '</span>' +
-      '<span class="link-copy"><b>' + label + '</b><small>' + hint + '</small></span>' +
-      '<span class="link-arrow" aria-hidden="true">↗</span></a>'
+    .map(([label, url]) =>
+      '<a class="social-link social-' + label.toLowerCase() + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
+      '<span class="social-icon">' + socialIcons[label] + '</span></a>'
     ).join("");
+  const socialLinks = links ? '<nav class="social-links" aria-label="Media sosial dan website">' + links + '</nav>' : "";
 
   const reviewAction = '<button class="review-link ' + (input.button_style === "outline" ? "is-outline" : "") +
     '" id="reviewButton" type="button"' + (input.preview ? " disabled" : "") +
@@ -100,8 +104,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     '</section>';
   const linksBlock = '<section class="link-stack" aria-label="Tautan bisnis">' +
       '<p class="section-label">CONNECT WITH US</p>' +
-      reviewAction + links +
-      (!links ? '<div class="empty-links">Tautan bisnis akan tampil di sini.</div>' : '') +
+      reviewAction + socialLinks +
     '</section>';
   const content = theme === "midnight"
     ? previewNote +
@@ -109,7 +112,7 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
       '<section class="spotlight-hero"><div class="spotlight-copy"><span class="spotlight-label">YOUR EXPERIENCE MATTERS</span><h2>' + headline + '</h2><p>' + description + '</p></div>' +
       '<div class="spotlight-primary-action">' + reviewAction + '<span class="spotlight-action-hint">Bagikan pengalamanmu melalui Google Review</span></div>' +
       '<div class="spotlight-profile">' + profileBlock + '</div></section>' +
-      '<section class="spotlight-links"><p class="section-label">HUBUNGI KAMI</p>' + links + '</section>' +
+      '<section class="spotlight-links"><p class="section-label">TEMUKAN KAMI</p>' + socialLinks + '</section>' +
       '<div class="profile-footer"><span>BUILT FOR CONNECTION</span><span>POWERED BY <b>DiTapAja</b></span></div>'
     : previewNote + profileBlock + linksBlock +
       '<div class="profile-footer"><span>ONE TAP. ALL YOUR LINKS.</span><span>POWERED BY <b>DiTapAja</b></span></div>';
@@ -136,6 +139,16 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .link-card,.review-link{font:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:67px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,rgba(20,57,80,.95),rgba(10,36,56,.96));color:var(--ink);text-decoration:none;box-shadow:0 7px 20px #0002;transition:transform .18s ease,border-color .18s ease,background .18s ease}
     .link-card:hover,.review-link:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 65%,white);background:linear-gradient(110deg,#17445d,#102f49)}
     .link-icon,.review-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,#0b2236);color:var(--mint);font-size:19px;font-weight:850}
+    .social-links{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+    .social-link{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--bg) 70%,#173b50);color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .social-link:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 70%,white);background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+    .social-icon,.social-icon svg{display:block;width:22px;height:22px}
+    .social-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .social-whatsapp .social-icon svg{fill:currentColor;stroke:none}
+    .social-instagram .social-icon svg{stroke-width:1.9}
+    .social-instagram .instagram-dot{fill:currentColor;stroke:none}
+    .social-website .social-icon svg{stroke-width:1.7}
+    .social-link:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,white);outline-offset:3px}
     .link-copy,.review-copy{display:grid;gap:4px;min-width:0;text-align:left}
     .link-copy b,.review-copy b{color:var(--ink);font-size:12px;font-weight:850}
     .link-copy small{color:var(--muted)}.review-copy small{color:var(--muted);font-size:9px;line-height:1.35}
@@ -177,13 +190,13 @@ export function renderNfcPageDocument(input: NfcPageVisual) {
     .spotlight-primary-action .review-copy b{font-size:14px}
     .spotlight-primary-action .review-copy small{font-size:10px}
     .spotlight-action-hint{color:var(--muted);font-size:9px;line-height:1.5;text-align:center}
-    .spotlight-links{display:grid;gap:10px;margin-top:22px}
+    .spotlight-links{display:grid;gap:10px;margin-top:22px}.spotlight-links .social-links{justify-content:flex-start;margin-top:2px}.spotlight-links .social-link{width:44px;height:44px;border-radius:13px}
     .spotlight-links .link-card{min-height:58px;border-radius:11px}
     .spotlight-links .section-label{text-align:left}
     .experience.theme-midnight .review-link.is-outline{border-color:var(--accent)}
     @media(max-width:430px){.experience.theme-midnight{padding:24px 17px 18px}.spotlight-hero{padding:19px 15px 16px}.spotlight-kicker{margin-bottom:22px}.spotlight-primary-action .review-link{min-height:70px}}
         @media(max-width:430px){body{padding:14px 11px;align-items:flex-start}.experience{padding:29px 17px 17px;border-radius:23px}.avatar{width:104px;height:104px}.profile-intro{margin-top:21px}.link-stack{margin-top:23px}.link-card,.review-link{min-height:64px;padding:10px 12px}}
-    @media(prefers-reduced-motion:reduce){.link-card,.review-link{transition:none}.link-card:hover,.review-link:hover{transform:none}}
+    @media(prefers-reduced-motion:reduce){.link-card,.review-link,.social-link{transition:none}.link-card:hover,.review-link:hover,.social-link:hover{transform:none}}
   `;
 
   return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
