@@ -180,20 +180,20 @@ function OriginStorySection() {
   const [openQuestion, setOpenQuestion] = useState(0);
   const questions = [
     {
-      question: "Kenapa pelanggan sering lupa memberi ulasan?",
-      answer: "Niat untuk memberi ulasan biasanya muncul setelah pelanggan menikmati pengalaman yang baik. Tapi saat harus mencari bisnis di Google lalu menemukan tombol ulasan, niat itu bisa terlewat."
+      question: "Kenapa rating dan ulasan penting bagi sebuah bisnis?",
+      answer: "Sebelum mencoba tempat atau layanan baru, banyak orang mencari gambaran dari pengalaman pelanggan lain. Rating memberi kesan awal, sementara ulasan membantu calon pelanggan memahami kualitas layanan yang bisa mereka harapkan."
     },
     {
-      question: "Apa yang DiTapAja sederhanakan?",
-      answer: "DiTapAja membawa pelanggan langsung ke halaman ulasan bisnismu. Cukup tap kartu NFC atau scan QR Code—tanpa perlu mencari nama bisnis secara manual."
+      question: "Kenapa pelanggan puas belum tentu meninggalkan ulasan?",
+      answer: "Pelanggan bisa saja merasa puas dan berniat memberi ulasan. Namun setelah transaksi selesai, mereka harus mencari bisnis di Google dan menemukan halaman ulasannya sendiri. Langkah tambahan ini sering membuat niat itu tertunda atau terlupakan."
     },
     {
-      question: "Apakah pelanggan perlu mengunduh aplikasi?",
-      answer: "Tidak. NFC akan membuka tautan melalui browser ponsel. Jika NFC tidak tersedia atau tidak aktif, pelanggan bisa menggunakan QR Code."
+      question: "Jadi, kenapa kami menjual DiTapAja?",
+      answer: "Karena bisnis tidak cukup hanya memberikan pengalaman yang baik—pelanggan juga perlu cara yang mudah untuk menceritakannya. DiTapAja membantu menghubungkan momen setelah pelanggan dilayani dengan halaman ulasan bisnis, cukup melalui satu tap atau scan QR."
     },
     {
-      question: "Apakah DiTapAja menjamin ulasan bertambah?",
-      answer: "Tidak ada jaminan jumlah ulasan atau rating tertentu. DiTapAja membantu mengurangi langkah agar pelanggan lebih mudah menyampaikan pengalaman mereka."
+      question: "Apakah DiTapAja bisa menaikkan rating Google?",
+      answer: "DiTapAja tidak menjamin rating naik atau jumlah ulasan tertentu. Fungsinya mempermudah akses agar pelanggan yang ingin berbagi pengalaman dapat menuju halaman ulasan tanpa langkah pencarian yang panjang. Ulasan tetap ditulis secara sukarela oleh pelanggan."
     }
   ];
 
@@ -201,12 +201,12 @@ function OriginStorySection() {
     <section className="dt-origin-section dt-origin-faq" id="cerita-ditapaja" aria-labelledby="dt-origin-title">
       <div className="dt-origin-shell">
         <div className="dt-origin-intro">
-          <span className="dt-origin-kicker"><i/> KENAPA DITAPAJA ADA</span>
-          <h2 id="dt-origin-title">Ulasan baik<br/><em>seharusnya mudah dibagikan.</em></h2>
-          <p>Kami percaya pengalaman pelanggan yang baik layak didengar. DiTapAja dibuat untuk memangkas langkah antara niat memberi ulasan dan halaman tujuan.</p>
-          <a className="dt-origin-cta" href="#koleksi">Lihat koleksi kartu <ArrowUpRight size={16}/></a>
+          <span className="dt-origin-kicker"><i/> RATING &amp; REVIEW BISNIS</span>
+          <h2 id="dt-origin-title">Orang percaya<br/><em>pada pengalaman nyata.</em></h2>
+          <p>Rating membentuk kesan pertama. Ulasan membantu calon pelanggan mengambil keputusan. Tapi pengalaman baik sering berhenti sebagai cerita yang tidak pernah dituliskan.</p>
+          <a className="dt-origin-cta" href="#koleksi">Bantu pelanggan memberi ulasan <ArrowUpRight size={16}/></a>
         </div>
-        <div className="dt-origin-faq-list" aria-label="Pertanyaan tentang DiTapAja">
+        <div className="dt-origin-faq-list" aria-label="Pertanyaan tentang rating dan ulasan bisnis">
           {questions.map((item, index) => {
             const isOpen = openQuestion === index;
             const answerId = "dt-origin-answer-" + index;
