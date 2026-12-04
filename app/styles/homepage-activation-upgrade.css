@@ -548,3 +548,104 @@
     will-change:auto!important;
   }
 }
+
+
+/* HOME TRANSITION SYSTEM — directional scene entrances, scroll depth and lighter motion work. */
+.dt-home-rebuild > section.dt-scene:not(.dt-motion-hero) {
+  --scene-shift-x: -24px;
+  --scene-scroll-progress: var(--section-scroll-progress, 0);
+  overflow: clip;
+}
+.dt-home-rebuild > section.dt-scene[data-scene-direction="right"] { --scene-shift-x: 24px; }
+.dt-home-rebuild > section.dt-scene > * { opacity: 1; transform: none; filter: none; }
+.dt-home-rebuild > section.dt-scene.dt-scene-ready > * {
+  opacity: 0;
+  transform: translate3d(var(--scene-shift-x), 34px, 0) scale(.988);
+  filter: none;
+  transition: opacity .68s cubic-bezier(.22,.72,.18,1), transform .82s cubic-bezier(.22,.72,.18,1);
+  transition-delay: 0ms;
+  will-change: opacity, transform;
+}
+.dt-home-rebuild > section.dt-scene.dt-scene-ready.is-in-view > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.dt-home-rebuild > section.dt-scene.dt-scene-ready.is-in-view > *:nth-child(2) { transition-delay: 80ms; }
+.dt-home-rebuild > section.dt-scene.dt-scene-ready.is-in-view > *:nth-child(3) { transition-delay: 150ms; }
+.dt-home-rebuild > section.dt-scene.dt-scene-ready.is-in-view > *:nth-child(4) { transition-delay: 210ms; }
+.dt-home-rebuild > section.dt-scene.dt-scene-ready.is-in-view > *:nth-child(5) { transition-delay: 260ms; }
+.dt-home-rebuild > section.dt-scene::before {
+  transform-origin: center top;
+  transition: opacity .7s ease, transform 1s cubic-bezier(.2,.75,.2,1);
+}
+.dt-home-rebuild > section.dt-scene::after {
+  transform-origin: center;
+  transition: opacity .8s ease, transform 1.05s cubic-bezier(.2,.75,.2,1);
+}
+.dt-home-rebuild > section.dt-scene.is-scroll-active::after { opacity: 1; }
+
+.dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-copy,
+.dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-stage-v2 {
+  opacity: 0;
+  filter: none;
+  transition: opacity .78s cubic-bezier(.2,.72,.2,1), transform .95s cubic-bezier(.2,.72,.2,1);
+}
+.dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-copy { transform: translate3d(-34px, 14px, 0); }
+.dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-stage-v2 {
+  transform: translate3d(34px, 20px, 0) scale(.975);
+  transition-delay: 130ms;
+}
+.dt-home-rebuild > section.dt-motion-hero.dt-scene-ready.is-in-view .dt-motion-copy,
+.dt-home-rebuild > section.dt-motion-hero.dt-scene-ready.is-in-view .dt-motion-stage-v2 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.dt-home-rebuild .dt-motion-stage-v2.dt-scene-ready {
+  transition: box-shadow .7s ease, border-color .7s ease, opacity .7s cubic-bezier(.2,.72,.2,1), transform .85s cubic-bezier(.2,.72,.2,1);
+}
+.dt-home-rebuild .dt-motion-stage-v2.is-connected {
+  transition: border-color .45s ease, box-shadow .55s ease, background-color .55s ease;
+}
+.dt-home-rebuild #iphone-x .dt-motion-phone-screen > * {
+  animation: dt-home-screen-enter .38s cubic-bezier(.2,.72,.2,1) both;
+}
+@keyframes dt-home-screen-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.992); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.dt-home-rebuild .dt-how-panel { perspective: 1000px; }
+.dt-home-rebuild .dt-how-copy {
+  transform-origin: left center;
+  animation: dt-home-copy-enter .46s cubic-bezier(.2,.72,.2,1) both;
+}
+@keyframes dt-home-copy-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) rotateX(2deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+}
+
+@media (max-width: 700px) {
+  .dt-home-rebuild > section.dt-scene:not(.dt-motion-hero) { overflow: clip; }
+  .dt-home-rebuild > section.dt-scene { --scene-shift-x: -10px; }
+  .dt-home-rebuild > section.dt-scene[data-scene-direction="right"] { --scene-shift-x: 10px; }
+  .dt-home-rebuild > section.dt-scene.dt-scene-ready > * {
+    transform: translate3d(0, 22px, 0) scale(.994);
+    transition-duration: .58s, .68s;
+  }
+  .dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-copy { transform: translate3d(0, 18px, 0); }
+  .dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-stage-v2 { transform: translate3d(0, 24px, 0) scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-home-rebuild > section.dt-scene.dt-scene-ready > *,
+  .dt-home-rebuild > section.dt-scene.dt-scene-ready.is-in-view > *,
+  .dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-copy,
+  .dt-home-rebuild > section.dt-motion-hero.dt-scene-ready .dt-motion-stage-v2,
+  .dt-home-rebuild #iphone-x .dt-motion-phone-screen > *,
+  .dt-home-rebuild .dt-how-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

@@ -138,64 +138,110 @@ function HomeMotionController() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".dt-home-rebuild");
     if (!root) return;
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = Array.from(root.querySelectorAll<HTMLElement>("section, .dt-home-object-stage, .dt-collection-stage, .dt-behind-panel, .dt-closing-main"));
-    const scrollSections = Array.from(root.querySelectorAll<HTMLElement>(":scope > section"));
-    let frame = 0;
+    const sections = Array.from(root.querySelectorAll<HTMLElement>(":scope > section"));
+    const revealTargets = Array.from(new Set([
+      ...sections,
+      ...Array.from(root.querySelectorAll<HTMLElement>(
+        ".dt-motion-stage-v2, .dt-collection-stage, .dt-behind-panel, .dt-remember-art"
+      ))
+    ]));
+
+    sections.forEach((section, index) => {
+      section.classList.add("dt-scene");
+      section.dataset.sceneDirection = index % 2 === 0 ? "left" : "right";
+      section.style.setProperty("--scene-index", String(index));
+    });
+
+    let scrollFrame = 0;
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
 
     const updateScrollScene = () => {
-      frame = 0;
+      scrollFrame = 0;
       const viewport = window.innerHeight || 1;
       const maxScroll = document.documentElement.scrollHeight - viewport;
-      root.style.setProperty("--home-scroll-progress", maxScroll > 0 ? String(window.scrollY / maxScroll * 100) + "%" : "0%");
+      root.style.setProperty(
+        "--home-scroll-progress",
+        maxScroll > 0 ? String(window.scrollY / maxScroll * 100) + "%" : "0%"
+      );
+
       if (reduced) return;
 
-      scrollSections.forEach((section) => {
+      sections.forEach((section) => {
         const rect = section.getBoundingClientRect();
         const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
         section.style.setProperty("--section-scroll-progress", progress.toFixed(4));
         const centerDistance = Math.abs((rect.top + rect.height / 2) - viewport / 2);
-        section.classList.toggle("is-scroll-active", centerDistance < viewport * 0.48 && rect.bottom > 0 && rect.top < viewport);
+        section.classList.toggle(
+          "is-scroll-active",
+          centerDistance < viewport * 0.48 && rect.bottom > 0 && rect.top < viewport
+        );
       });
     };
+
     const requestScrollScene = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateScrollScene);
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollScene);
     };
+
     const updatePointer = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || reduced) return;
-      const bounds = root.getBoundingClientRect();
-      root.style.setProperty("--home-pointer-x", String(event.clientX - bounds.left) + "px");
-      root.style.setProperty("--home-pointer-y", String(event.clientY - bounds.top) + "px");
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (pointerFrame) return;
+
+      pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = 0;
+        const bounds = root.getBoundingClientRect();
+        root.style.setProperty("--home-pointer-x", String(pointerX - bounds.left) + "px");
+        root.style.setProperty("--home-pointer-y", String(pointerY - bounds.top) + "px");
+      });
     };
 
     requestScrollScene();
     window.addEventListener("scroll", requestScrollScene, { passive: true });
     window.addEventListener("resize", requestScrollScene, { passive: true });
-    root.addEventListener("pointermove", updatePointer, { passive: true });
-    if (reduced || !("IntersectionObserver" in window)) {
-      targets.forEach((element) => element.classList.add("is-in-view"));
+
+    if (reduced) {
+      revealTargets.forEach((element) => element.classList.add("dt-scene-ready", "is-in-view"));
       return () => {
-        if (frame) window.cancelAnimationFrame(frame);
+        if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+        window.removeEventListener("scroll", requestScrollScene);
+        window.removeEventListener("resize", requestScrollScene);
+      };
+    }
+
+    root.addEventListener("pointermove", updatePointer, { passive: true });
+    revealTargets.forEach((element) => element.classList.add("dt-scene-ready"));
+
+    if (!( "IntersectionObserver" in window)) {
+      revealTargets.forEach((element) => element.classList.add("is-in-view"));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -7% 0px"
+      });
+      revealTargets.forEach((element) => observer.observe(element));
+
+      return () => {
+        observer.disconnect();
+        if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+        if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
         window.removeEventListener("scroll", requestScrollScene);
         window.removeEventListener("resize", requestScrollScene);
         root.removeEventListener("pointermove", updatePointer);
       };
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in-view");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
-    targets.forEach((element) => {
-      element.classList.add("dt-reveal");
-      observer.observe(element);
-    });
+
     return () => {
-      observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
       window.removeEventListener("scroll", requestScrollScene);
       window.removeEventListener("resize", requestScrollScene);
       root.removeEventListener("pointermove", updatePointer);
