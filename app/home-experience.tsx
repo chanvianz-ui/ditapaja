@@ -177,37 +177,64 @@ function RememberSection() {
 
 
 function OriginStorySection() {
+  const [openQuestion, setOpenQuestion] = useState(0);
+  const questions = [
+    {
+      question: "Kenapa pelanggan sering lupa memberi ulasan?",
+      answer: "Niat untuk memberi ulasan biasanya muncul setelah pelanggan menikmati pengalaman yang baik. Tapi saat harus mencari bisnis di Google lalu menemukan tombol ulasan, niat itu bisa terlewat."
+    },
+    {
+      question: "Apa yang DiTapAja sederhanakan?",
+      answer: "DiTapAja membawa pelanggan langsung ke halaman ulasan bisnismu. Cukup tap kartu NFC atau scan QR Code—tanpa perlu mencari nama bisnis secara manual."
+    },
+    {
+      question: "Apakah pelanggan perlu mengunduh aplikasi?",
+      answer: "Tidak. NFC akan membuka tautan melalui browser ponsel. Jika NFC tidak tersedia atau tidak aktif, pelanggan bisa menggunakan QR Code."
+    },
+    {
+      question: "Apakah DiTapAja menjamin ulasan bertambah?",
+      answer: "Tidak ada jaminan jumlah ulasan atau rating tertentu. DiTapAja membantu mengurangi langkah agar pelanggan lebih mudah menyampaikan pengalaman mereka."
+    }
+  ];
+
   return (
-    <section className="dt-origin-section" id="cerita-ditapaja" aria-labelledby="dt-origin-title">
+    <section className="dt-origin-section dt-origin-faq" id="cerita-ditapaja" aria-labelledby="dt-origin-title">
       <div className="dt-origin-shell">
-        <div className="dt-origin-copy">
+        <div className="dt-origin-intro">
           <span className="dt-origin-kicker"><i/> KENAPA DITAPAJA ADA</span>
-          <h2 id="dt-origin-title">Niat baik,<br/><em>jangan sampai terlewat.</em></h2>
-          <p className="dt-origin-lead">Pelanggan sudah puas, ingin memberi ulasan, tapi sering keburu lupa karena prosesnya terlalu panjang.</p>
-          <p className="dt-origin-body"><strong>DiTapAja memangkas langkah itu.</strong> Satu tap atau scan QR, langsung menuju halaman ulasan bisnismu. Lebih praktis bagi pelanggan, lebih banyak kesempatan bagi bisnismu untuk didengar.</p>
+          <h2 id="dt-origin-title">Ulasan baik<br/><em>seharusnya mudah dibagikan.</em></h2>
+          <p>Kami percaya pengalaman pelanggan yang baik layak didengar. DiTapAja dibuat untuk memangkas langkah antara niat memberi ulasan dan halaman tujuan.</p>
           <a className="dt-origin-cta" href="#koleksi">Lihat koleksi kartu <ArrowUpRight size={16}/></a>
-          <div className="dt-origin-mini-points" aria-label="Fitur DiTapAja">
-            <span>NFC + QR</span><i/><span>Dashboard gratis</span><i/><span>Kelola tautan</span>
-          </div>
         </div>
-        <div className="dt-origin-visual" aria-label="Ilustrasi satu tap menuju halaman ulasan">
-          <div className="dt-origin-visual-grid"/>
-          <div className="dt-origin-ripple dt-origin-ripple-one"/>
-          <div className="dt-origin-ripple dt-origin-ripple-two"/>
-          <div className="dt-origin-ripple dt-origin-ripple-three"/>
-          <div className="dt-origin-core"><Nfc size={48} strokeWidth={1.45}/><span>TAP</span></div>
-          <div className="dt-origin-orbit-dot dt-origin-dot-one"><span>01</span></div>
-          <div className="dt-origin-orbit-dot dt-origin-dot-two"><span>02</span></div>
-          <div className="dt-origin-orbit-dot dt-origin-dot-three"><span>03</span></div>
-          <div className="dt-origin-visual-label dt-origin-label-one"><i/> TAP</div>
-          <div className="dt-origin-visual-label dt-origin-label-two"><i/> OPEN</div>
-          <div className="dt-origin-visual-label dt-origin-label-three"><i/> REVIEW</div>
-          <div className="dt-origin-visual-sweep"/>
+        <div className="dt-origin-faq-list" aria-label="Pertanyaan tentang DiTapAja">
+          {questions.map((item, index) => {
+            const isOpen = openQuestion === index;
+            const answerId = "dt-origin-answer-" + index;
+            return (
+              <div className={"dt-origin-faq-item" + (isOpen ? " is-open" : "")} key={item.question}>
+                <button
+                  className="dt-origin-faq-trigger"
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                  onClick={() => setOpenQuestion(isOpen ? -1 : index)}
+                >
+                  <span className="dt-origin-faq-index">0{index + 1}</span>
+                  <span className="dt-origin-faq-question">{item.question}</span>
+                  <span className="dt-origin-faq-toggle" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                </button>
+                <div className="dt-origin-faq-answer" id={answerId} hidden={!isOpen}>
+                  <p>{item.answer}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
+
 function HomeMotionController() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".dt-home-rebuild");
