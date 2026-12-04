@@ -13,42 +13,11 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { formatProductPrice, type ProductConfig } from "../lib/product-catalog";
 import styles from "./product-carousel.module.css";
+import CardArtwork from "./card-artwork";
 
 type Product = ProductConfig;
 
-function ProductVisual({ product }: { product: Product }) {
-  const material =
-    product.tone === "noir"
-      ? "MIDNIGHT MATTE"
-      : product.tone === "blanc"
-        ? "FROST SATIN"
-        : "CUSTOM FINISH";
-
-  return (
-    <div
-      className={`dt-neo-display dt-neo-${product.tone} ${styles.productVisual}`}
-      role="img"
-      aria-label={`Desain kartu DiTapAja ${product.label}`}
-    >
-      <div className="dt-neo-card">
-        <span className="dt-neo-grain" aria-hidden="true" />
-        <span className="dt-neo-rail" aria-hidden="true" />
-        <span className="dt-neo-top">
-          <span className="dt-neo-brand"><i />DITAPAJA<span>®</span></span>
-        </span>
-        <span className="dt-neo-main">
-          <span className="dt-neo-copy"><strong>{product.label}</strong></span>
-          <span className="dt-neo-emblem" aria-hidden="true"><i /><i /><i /></span>
-        </span>
-        <span className="dt-neo-bottom">
-          <span className="dt-neo-material">{material}</span>
-          <span className="dt-neo-signal"><i />DITAPAJA</span>
-        </span>
-        <span className="dt-neo-scan" aria-hidden="true" />
-      </div>
-    </div>
-  );
-}
+function ProductVisual({product}:{product:Product}){return <CardArtwork variant={product.slug==="blanc"?"blanc":"noir"} compact className={styles.productVisual}/>;}
 
 export default function ProductCarousel({ products }: { products: readonly Product[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -339,13 +308,13 @@ export default function ProductCarousel({ products }: { products: readonly Produ
                   <span className={styles.productMeta}>
                     <span className={styles.productName}>{product.label}</span>
                     <span className={styles.productType}>
-                      {product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}
+                      {product.draft ? "DRAFT · NOIR BASE" : product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}
                     </span>
                   </span>
                 </button>
 
                 <div className={styles.slideFooter}>
-                  <strong>{formatProductPrice(product.price)}</strong>
+                  <strong>{product.draft ? "COMING SOON" : formatProductPrice(product.price)}</strong>
                   <Link href={`/products/${product.slug}`}>
                     Detail produk <ArrowUpRight size={14} />
                   </Link>
@@ -362,10 +331,10 @@ export default function ProductCarousel({ products }: { products: readonly Produ
           <strong>{activeProduct.name}</strong>
           <p>{activeProduct.description}</p>
         </div>
-        <Link className={styles.orderLink} href={`/pesan?product=${activeProduct.slug}`}>
+        {activeProduct.draft ? <span className={styles.orderLink}>Segera hadir</span> : <Link className={styles.orderLink} href={`/pesan?product=${activeProduct.slug}`}>
           {activeProduct.mode === "preorder" ? "Request pre-order" : "Pilih produk"}
           <ArrowUpRight size={17} />
-        </Link>
+        </Link>}
       </div>
     </section>
   );
