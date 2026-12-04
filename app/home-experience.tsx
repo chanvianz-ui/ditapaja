@@ -157,12 +157,12 @@ function RememberSection() {
           </div>
         </div>
         <div className="dt-memory-experience" aria-label="Jelajahi perjalanan pelanggan dengan DiTapAja">
-          <div className="dt-memory-stage-head"><span>ONE EXPERIENCE, THREE MOMENTS</span><span>0{activeMoment+1} / 03</span></div>
+          <div className="dt-memory-stage-head"><span>ONE EXPERIENCE, THREE MOMENTS</span></div>
           <div className="dt-memory-scene" data-moment={activeMoment}>
             <div className="dt-memory-glow"/><div className="dt-memory-ring dt-memory-ring-a"/><div className="dt-memory-ring dt-memory-ring-b"/>
             <div className="dt-memory-card-object"><span className="dt-memory-brand"><i/><i/><i/> DiTapAja</span><span className="dt-memory-card-chip"><Nfc size={19}/></span><b>YOUR BUSINESS.<br/><em>ONE TAP AWAY.</em></b><small>NFC · QR READY</small></div>
-            <div className="dt-memory-phone-object"><div className="dt-memory-phone-notch"/><div className="dt-memory-phone-top"><span>9:41</span><span>●●● ▰</span></div><div className="dt-memory-phone-content"><span className="dt-memory-phone-kicker">{moment.label}</span><b><span>{moment.title}</span><span>{moment.sub}</span></b><div className="dt-memory-phone-stars">★★★★★</div><small>{moment.tag}</small></div></div>
-            <div className="dt-memory-signal"><i/><i/><i/></div><span className="dt-memory-scene-caption">TAP INTO A BETTER EXPERIENCE</span>
+            <div className="dt-memory-phone-object"><div className="dt-memory-phone-notch"/><div className="dt-memory-phone-top"><span>9:41</span><span className="dt-memory-status-icons" aria-label="Status perangkat"><i/><i/><i/><b/></span></div><div className="dt-memory-phone-content"><span className="dt-memory-phone-kicker">{moment.label}</span><b><span>{moment.title}</span><span>{moment.sub}</span></b><div className="dt-memory-phone-stars">★★★★★</div><small>{moment.tag}</small></div></div>
+            <div className="dt-memory-signal"><i/><i/><i/></div>
           </div>
           <div className="dt-memory-controls" role="tablist" aria-label="Tahapan pengalaman pelanggan">
             {moments.map((item,index)=><button key={item.tag} type="button" role="tab" id={"dt-memory-tab-"+index} aria-selected={activeMoment===index} aria-controls="dt-memory-detail" tabIndex={activeMoment===index?0:-1} onClick={()=>setActiveMoment(index)}><span>0{index+1}</span><b>{item.tag}</b><i/></button>)}

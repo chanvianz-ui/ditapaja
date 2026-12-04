@@ -3669,3 +3669,24 @@
  .dt-home-rebuild .dt-memory-signal i,.dt-home-rebuild .dt-memory-detail{animation:none!important}
  .dt-home-rebuild .dt-memory-card-object,.dt-home-rebuild .dt-memory-phone-object,.dt-home-rebuild .dt-memory-glow,.dt-home-rebuild .dt-memory-ring{transition:none!important}
 }
+
+
+/* Remember section polish: remove decorative counters/captions and use a real status-bar treatment. */
+.dt-home-rebuild .dt-memory-stage-head{justify-content:flex-start}
+.dt-home-rebuild .dt-memory-scene-caption{display:none}
+.dt-home-rebuild .dt-memory-phone-top{position:relative;z-index:3}
+.dt-home-rebuild .dt-memory-status-icons{display:inline-flex;align-items:center;gap:2px;height:9px}
+.dt-home-rebuild .dt-memory-status-icons i{display:block;width:3px;height:4px;border-radius:1px;background:#e8f7f6;opacity:.92}
+.dt-home-rebuild .dt-memory-status-icons i:nth-child(2){height:6px}
+.dt-home-rebuild .dt-memory-status-icons i:nth-child(3){height:8px}
+.dt-home-rebuild .dt-memory-status-icons b{display:block;width:10px;height:6px;margin-left:3px;border:1px solid rgba(232,247,246,.9);border-radius:2px;position:relative}
+.dt-home-rebuild .dt-memory-status-icons b:after{content:"";position:absolute;inset:1px 2px 1px 1px;border-radius:1px;background:#8de8c1}
+.dt-home-rebuild .dt-memory-controls button:focus-visible{outline:2px solid #78e5d4;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild .dt-memory-glow,
+  .dt-home-rebuild .dt-memory-ring,
+  .dt-home-rebuild .dt-memory-card-object,
+  .dt-home-rebuild .dt-memory-phone-object,
+  .dt-home-rebuild .dt-memory-signal i,
+  .dt-home-rebuild .dt-memory-detail{animation:none!important;transition:none!important}
+}
