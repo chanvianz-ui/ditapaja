@@ -94,3 +94,5 @@
  .contentCards :global(.info-story), .contentCards :global(.info-value-grid) { grid-template-columns:1fr; }
  .contentCards :global(.info-value-grid > article) { min-height:0; }
 }
+
+.infoHeroCard{width:min(100%,420px);box-shadow:0 28px 70px rgba(0,0,0,.42);transform:rotate(-5deg)}

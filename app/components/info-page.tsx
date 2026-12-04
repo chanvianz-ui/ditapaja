@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
 import SiteHeader from "./site-header";
 import styles from "./info-page-cards.module.css";
+import CardArtwork from "./card-artwork";
 
 export default function InfoPage({
   eyebrow,
@@ -30,15 +31,8 @@ export default function InfoPage({
               <span><i /> NFC + QR / DASHBOARD GRATIS</span>
             </div>
           </div>
-          <div className="info-hero-object" aria-hidden="true">
-            <div className="info-object-orbit info-object-orbit-a" />
-            <div className="info-object-orbit info-object-orbit-b" />
-            <div className="info-object-card">
-              <span>DITAPAJA / OBJECT 001</span>
-              <strong>Make every<br /><em>tap count.</em></strong>
-              <small><i /> NFC + QR READY</small>
-            </div>
-            <span className="info-object-caption">ONE TAP. BETTER CONNECTION.</span>
+          <div className="info-hero-object" aria-label="Kartu DiTapAja Noir">
+            <CardArtwork variant="noir" className={styles.infoHeroCard}/>
           </div>
         </div>
         <div className="info-hero-foot"><span>DITAPAJA / KNOWLEDGE BASE</span><span>01 — 04</span></div>
