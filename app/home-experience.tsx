@@ -16,49 +16,21 @@ function BrandMark() {
 function HowItWorks() {
   const [activeStep, setActiveStep] = useState(0);
   const steps = [
-    {
-      number: "Tap",
-      eyebrow: "THE FIRST CONTACT",
-      title: "Tap or scan.",
-      description: "Pelanggan cukup mendekatkan smartphone ke kartu NFC atau memindai QR Code yang tersedia. Tidak perlu aplikasi tambahan.",
-      note: "NFC + QR CODE",
-      visual: "tap",
-      visualTitle: "One simple tap.",
-      visualCopy: "Dekatkan ponsel. Kartu akan terbaca otomatis."
-    },
-    {
-      number: "Open",
-      eyebrow: "INSTANT REDIRECT",
-      title: "Your page opens.",
-      description: "Browser langsung membuka tautan tujuan yang sudah kamu atur. Pengalaman tetap cepat, familiar, dan mudah diikuti.",
-      note: "DIRECT TO YOUR LINK",
-      visual: "open",
-      visualTitle: "Straight to the point.",
-      visualCopy: "Tidak ada aplikasi yang harus diunduh."
-    },
-    {
-      number: "Review",
-      eyebrow: "THE MOMENT THAT MATTERS",
-      title: "Leave a review.",
-      description: "Pelanggan tiba di halaman review bisnismu dan bisa membagikan pengalaman mereka dengan lebih praktis.",
-      note: "READY FOR FEEDBACK",
-      visual: "review",
-      visualTitle: "Make feedback easier.",
-      visualCopy: "Satu langkah lebih dekat ke ulasan pelanggan."
-    }
+    { number: "01", title: "Tap atau scan", eyebrow: "MULAI DARI KARTU", description: "Pelanggan cukup mendekatkan smartphone ke kartu NFC DiTapAja atau memindai QR Code. Tidak perlu mengunduh aplikasi.", note: "NFC + QR CODE", visual: "tap", visualTitle: "Satu gerakan sederhana.", visualCopy: "Tap kartu atau arahkan kamera ke QR." },
+    { number: "02", title: "Halaman ulasan terbuka", eyebrow: "LANGSUNG KE TUJUAN", description: "Tautan ulasan Google yang sudah kamu atur akan terbuka langsung di browser. Pelanggan tidak perlu mencari nama bisnismu sendiri.", note: "DIRECT REVIEW LINK", visual: "open", visualTitle: "Tidak perlu mencari lagi.", visualCopy: "Halaman ulasan bisnismu terbuka otomatis." },
+    { number: "03", title: "Pelanggan menulis ulasan", eyebrow: "PENGALAMAN MEREKA", description: "Pelanggan memilih rating dan menulis ulasan berdasarkan pengalaman mereka sendiri, lalu mengirimkannya langsung melalui Google.", note: "CUSTOMER-LED FEEDBACK", visual: "review", visualTitle: "Ulasan tetap dari pelanggan.", visualCopy: "Pelanggan menentukan rating dan isi ulasannya." }
   ];
   const step = steps[activeStep];
 
   return (
-    <section className="dt-how-section" id="cara-kerja">
+    <section className="dt-how-section" id="cara-kerja" aria-labelledby="dt-how-title">
       <div className="dt-how-heading">
         <div>
-          <span className="dt-how-kicker">HOW IT WORKS</span>
-          <h2>From a tap<br/>to a <em>review.</em></h2>
+          <span className="dt-how-kicker">CARA KERJA</span>
+          <h2 id="dt-how-title">Dari satu tap<br/>menjadi <em>ulasan.</em></h2>
         </div>
-        <p>Teknologi di baliknya sederhana. Pengalaman pelanggan juga harus begitu.</p>
+        <p>Tidak ada proses rumit. DiTapAja memperpendek langkah pelanggan untuk menemukan halaman ulasan bisnismu.</p>
       </div>
-
       <div className="dt-how-workspace">
         <div className="dt-how-steps" role="tablist" aria-label="Tahapan penggunaan DiTapAja">
           {steps.map((item, index) => (
@@ -76,11 +48,7 @@ function HowItWorks() {
                 const key = event.key;
                 if (key !== "ArrowRight" && key !== "ArrowDown" && key !== "ArrowLeft" && key !== "ArrowUp" && key !== "Home" && key !== "End") return;
                 event.preventDefault();
-                const nextIndex = key === "Home"
-                  ? 0
-                  : key === "End"
-                    ? steps.length - 1
-                    : (index + (key === "ArrowRight" || key === "ArrowDown" ? 1 : -1) + steps.length) % steps.length;
+                const nextIndex = key === "Home" ? 0 : key === "End" ? steps.length - 1 : (index + (key === "ArrowRight" || key === "ArrowDown" ? 1 : -1) + steps.length) % steps.length;
                 setActiveStep(nextIndex);
                 document.getElementById("dt-how-tab-" + nextIndex)?.focus();
               }}
@@ -91,15 +59,13 @@ function HowItWorks() {
             </button>
           ))}
         </div>
-
         <div className="dt-how-panel" id="dt-how-panel" role="tabpanel" aria-labelledby={"dt-how-tab-" + activeStep}>
           <div className="dt-how-copy" key={step.number}>
             <span className="dt-how-eyebrow">{step.eyebrow}</span>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
-            <div className="dt-how-note"><span><i/>{step.note}</span><span>THE CUSTOMER JOURNEY</span></div>
+            <div className="dt-how-note"><span><i/>{step.note}</span><span>PERJALANAN PELANGGAN</span></div>
           </div>
-
           <div className={"dt-how-visual dt-how-visual-" + step.visual} role="img" aria-label={step.visualTitle}>
             <div className="dt-how-visual-grid"/>
             <div className="dt-how-visual-orbit"/>
@@ -112,27 +78,22 @@ function HowItWorks() {
                 </>
               ) : activeStep === 1 ? (
                 <>
-                  <div className="dt-how-browser"><div className="dt-how-browser-bar"><i/><i/><i/><span>YOUR DESTINATION</span></div><div className="dt-how-browser-content"><span className="dt-how-browser-mark">D.</span><b>Business<br/><em>destination.</em></b><small>OPENED IN YOUR BROWSER</small><div className="dt-how-browser-line"/></div></div>
+                  <div className="dt-how-browser"><div className="dt-how-browser-bar"><i/><i/><i/><span>GOOGLE REVIEW</span></div><div className="dt-how-browser-content"><span className="dt-how-browser-mark">G.</span><b>Halaman ulasan<br/><em>bisnismu.</em></b><small>TERBUKA DI BROWSER</small><div className="dt-how-browser-line"/></div></div>
                   <div className="dt-how-link-orbit"><Link2 size={22}/></div>
                 </>
               ) : (
-                <>
-                  <div className="dt-how-review-card"><span>YOUR EXPERIENCE</span><b>How was<br/>your visit?</b><div className="dt-how-stars">★★★★★</div><small>SHARE YOUR FEEDBACK</small><div className="dt-how-review-line"/></div>
-                   
-                </>
+                <div className="dt-how-review-card"><span>YOUR EXPERIENCE</span><b>Bagaimana<br/>pengalamanmu?</b><div className="dt-how-stars">☆☆☆☆☆</div><small>TULIS ULASAN JUJUR</small><div className="dt-how-review-line"/></div>
               )}
             </div>
             <div className="dt-how-visual-caption"><span><i/> {step.visualTitle}</span><small>{step.visualCopy}</small></div>
-             
           </div>
         </div>
         <div className="dt-how-progress" aria-hidden="true"><span style={{width: ((activeStep + 1) / 3 * 100) + "%"}}/></div>
       </div>
-      <div className="dt-how-footer"><span>DESIGNED TO FEEL EFFORTLESS.</span><span>NFC FIRST. QR ALWAYS READY.</span></div>
+      <div className="dt-how-footer"><span>MUDAH UNTUK PELANGGAN.</span><span>ULASAN TETAP SUKARELA.</span></div>
     </section>
   );
 }
-
 
 
 function RememberSection() {
