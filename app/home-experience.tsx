@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Bookmark, Check, Clock3, Link2, MapPin, MessageCircle, MoreHorizontal, Navigation, Phone, Search, Share2, Smartphone, Wifi } from "lucide-react";
+import { ArrowUpRight, Bookmark, Check, Link2, MapPin, MessageCircle, MoreHorizontal, Navigation, Nfc, Search, Smartphone, Wifi } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
 import { PRODUCT_LIST } from "./lib/product-catalog";
