@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "../components/site-header";
+import CardArtwork from "../components/card-artwork";
 import { ArrowDown, ArrowUpRight, BarChart3, Check, ChevronRight, Link2, MousePointer2, Nfc, QrCode, Smartphone, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -30,8 +31,7 @@ export default function CaraKerjaPage() {
         <div className="ck-visual" aria-label="Ilustrasi kartu DiTapAja dan ponsel">
           <div className="ck-visual-orbit ck-orbit-one"/><div className="ck-visual-orbit ck-orbit-two"/>
           <div className="ck-floating-label ck-label-top"><span className="ck-live-dot"/> SIAP DIGUNAKAN</div>
-          <div className="ck-card">
-            <div className="ck-card-head"><b><i/> DITAPAJA<sup>®</sup></b><span>SMART REVIEW CARD</span></div>
+          <div className="ck-card"><CardArtwork variant="noir" compact /></div>
             <div className="ck-card-main"><small>YOUR BUSINESS, ONE TAP AWAY</small><strong>Make it<br/><em>count.</em></strong></div>
             <div className="ck-card-foot"><span>NFC ENABLED</span><span>01 / 001</span></div>
           </div>
