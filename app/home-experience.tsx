@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Bookmark, Check, Link2, MapPin, MessageCircle, MoreHorizontal, Navigation, Nfc, Search, Smartphone, Wifi } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Bookmark, Check, Link2, MapPin, MessageCircle, MoreHorizontal, Navigation, Nfc, Search, Smartphone, Wifi, X } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
 import { PRODUCT_LIST } from "./lib/product-catalog";
@@ -260,9 +260,15 @@ function HeroExperience() {
   const [rating, setRating] = useState(0);
   const [savedPlace, setSavedPlace] = useState(false);
   const [demoNow, setDemoNow] = useState<Date | null>(null);
+  const phoneScreenRef = useRef<HTMLDivElement | null>(null);
   const dragStart = useRef<number | null>(null);
   const dragProgress = useRef(0);
   const suppressCardClick = useRef(false);
+
+  useEffect(() => {
+    const screen = phoneScreenRef.current;
+    if (screen) screen.scrollTop = 0;
+  }, [phoneView, reviewSubmitted]);
 
   useEffect(() => {
     const updateClock = () => setDemoNow(new Date());
@@ -362,7 +368,7 @@ function HeroExperience() {
               <div className="device-frame">
                 <div className="device-content">
                   <div className="dt-motion-phone-status"><span aria-label={demoNow ? "Waktu lokal " + demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit"}) : "Waktu demo"}>{demoNow ? demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit",hour12:false}) : "09:41"}</span><span className="dt-phone-system-icons" aria-label="Sinyal penuh, Wi-Fi aktif, baterai penuh"><i/><Wifi size={10}/><b/></span></div>
-              <div className="dt-motion-phone-screen" aria-live="polite" aria-atomic="false">
+              <div ref={phoneScreenRef} className="dt-motion-phone-screen" aria-live="polite" aria-atomic="false">
                 {phoneView === "lock" && (
                   <div className="dt-motion-lockscreen">
                     <span className="dt-motion-lock-time">{demoNow ? demoNow.toLocaleTimeString("id-ID", {hour:"2-digit",minute:"2-digit",hour12:false}) : "09:41"}</span>
@@ -374,7 +380,7 @@ function HeroExperience() {
                 {phoneView === "review" && (
                   <div className="dt-google-screen">
                     <div className="dt-google-topbar dt-google-real-topbar">
-                      <button type="button" aria-label="Kembali" onClick={()=>setPhoneView("lock")}>‹</button>
+                      <button type="button" aria-label="Kembali" onClick={()=>setPhoneView("lock")}><ArrowLeft size={17}/></button>
                       <span className="dt-google-word"><b>G</b>oogle</span>
                       <span className="dt-google-avatar">C</span>
                     </div>
@@ -425,17 +431,17 @@ function HeroExperience() {
                   </div>
                 )}
                 {phoneView === "write" && (
-                  <div className="dt-google-write-screen">
+                  <div className="dt-google-write-screen" aria-label="Formulir tulis ulasan">
                     <div className="dt-google-write-header">
-                      <button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}>‹</button>
+                      <button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><ArrowLeft size={17}/></button>
                       <b>Tulis ulasan</b>
-                      <button type="button" aria-label="Tutup formulir ulasan" onClick={()=>setPhoneView("review")}>×</button>
+                      <button type="button" aria-label="Tutup formulir ulasan" onClick={()=>setPhoneView("review")}><X size={17}/></button>
                     </div>
                     {reviewSubmitted ? (
                       <div className="dt-google-posted">
-                        <span>✓</span><b>Terima kasih atas ulasanmu</b>
-                        <p>Ini hanya simulasi tampilan. Ulasan tidak dikirim atau dipublikasikan ke Google.</p>
-                        <button type="button" onClick={resetDemo}>Coba lagi</button>
+                        <span className="dt-google-posted-check"><Check size={24}/></span><small>DITAPAJA · DEMO</small><b>Terima kasih telah berkontribusi.</b>
+                        <p>Ini hanya simulasi. Ulasan tidak dikirim atau dipublikasikan ke Google.</p>
+                        <button type="button" onClick={()=>{setReviewSubmitted(false);setPhoneView("review");}}>Kembali ke profil</button>
                       </div>
                     ) : (
                       <div className="dt-google-write-content">
@@ -449,6 +455,7 @@ function HeroExperience() {
                           <p>Ketuk bintang untuk memberi rating.</p>
                         </div>
                         <div className="dt-google-write-rating">
+                          <span className="dt-google-write-section-label">Nilai kunjunganmu</span>
                           <div className="dt-google-write-stars" role="group" aria-label="Pilih rating">
                             {[1,2,3,4,5].map((star)=><button key={star} type="button" aria-label={star+" dari 5 bintang"} aria-pressed={rating===star} onClick={()=>setRating(star)}>★</button>)}
                           </div>
@@ -462,7 +469,7 @@ function HeroExperience() {
                         </div>
                         <div className="dt-google-write-submit">
                           <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Kirim ulasan <span>→</span></button>
-                          <small className="dt-google-disclaimer">Demo interaktif DiTapAja · Tidak mengirim data ke Google</small>
+                          <small className="dt-google-disclaimer">Simulasi interaktif · Tidak mengirim data ke Google</small>
                         </div>
                       </div>
                     )}
