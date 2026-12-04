@@ -188,3 +188,25 @@ body{
     transition-duration:.01ms!important;
   }
 }
+
+
+/* Official logo and card-artwork sizing shared by the public and account pages */
+.dt-footer-brand img,
+.info-footer-brand img,
+.dt-order-footer img,
+.dt-recovery-v2-brand img,
+.dt-admin-menu .brand img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 30px;
+  object-fit: contain;
+}
+.dt-footer-brand img { width: 158px; height: auto; }
+.info-footer-brand img { width: 145px; height: auto; }
+.dt-order-footer img { width: 150px; height: auto; }
+.dt-recovery-v2-brand img { width: 150px; height: auto; }
+.dt-order-hero-art > div { width: min(100%, 410px); aspect-ratio: 1; }
+.dt-order-hero-art .dt-order-art-caption { display: block; margin-top: 16px; }
+.dt-order-product-visual { width: min(100%, 190px); aspect-ratio: 1; overflow: hidden; }
+.dt-order-product-visual > div { width: 100%; height: 100%; }
