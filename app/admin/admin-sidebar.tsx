@@ -22,8 +22,8 @@ export default function AdminSidebar({ active }: { active: "overview" | "orders"
   return (
     <aside className="dt-admin-sidebar">
       <Link href="/admin" className="dt-admin-sidebar-brand">
-        <span className="dt-admin-sidebar-mark"><LayoutDashboard size={19}/></span>
-        <span><b>DiTapAja</b><small>KONTROL PLATFORM</small></span>
+        <span className="dt-admin-sidebar-mark" aria-hidden="true"><i/><i/><i/></span>
+        <span><b>DiTapAja</b><small>TAP TO REVIEW, TAP TO REACH MORE</small></span>
       </Link>
       <div className="dt-admin-sidebar-label">RUANG KERJA</div>
       <nav aria-label="Navigasi Superadmin" className="dt-admin-sidebar-nav">
