@@ -5300,3 +5300,6 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
 .ck-card{width:min(76%,360px);aspect-ratio:1;padding:0;border:0;border-radius:0;background:transparent;box-shadow:0 30px 70px rgba(0,0,0,.38);overflow:visible;transform:rotate(-5deg)}
 .ck-card>.dt-card-artwork{width:100%;height:auto;aspect-ratio:1}
 @media(max-width:560px){.ck-card{width:min(74%,300px)}}
+
+/* Official DiTapAja logo asset in the superadmin sidebar */
+.dt-admin-sidebar-brand>img{display:block;width:156px;height:auto;max-width:100%;object-fit:contain}

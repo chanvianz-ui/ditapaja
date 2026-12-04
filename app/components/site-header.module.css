@@ -104,3 +104,7 @@
   .navLink,.close,.activateAction,.loginAction,.signOut,.navIcon,.navArrow{transition:none}
   .activateAction:after,.loginAction:after{display:none}
 }
+
+/* Official DiTapAja wordmark asset */
+.brand img{display:block;width:clamp(138px,15vw,178px);height:auto;max-height:42px;object-fit:contain}
+@media(max-width:560px){.brand img{width:145px;max-height:38px}}

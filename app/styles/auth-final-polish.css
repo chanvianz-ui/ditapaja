@@ -26,3 +26,6 @@
  .dt-auth-v2-panel{border-radius:16px!important}
  .dt-auth-v2-panel:before{left:20px;right:20px}
 }
+
+/* Official DiTapAja logo asset */
+.dt-auth-v2-wordmark img{display:block;width:150px;height:auto;max-width:100%;object-fit:contain}

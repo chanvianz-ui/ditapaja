@@ -155,7 +155,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const brand = (
     <Link href="/" className={styles.brand} aria-label="Beranda DiTapAja">
-      <span className={styles.brandWord}><b>DiTapAja</b><small>TAP TO REVIEW, TAP TO REACH MORE</small></span><span className={styles.brandWaves} aria-hidden="true"><i/><i/><i/></span>
+      <img src="/brand/ditapaja-logo-blue.jpg" alt="DiTapAja — Tap to review, tap to reach more" width="270" height="72" />
     </Link>
   );
 

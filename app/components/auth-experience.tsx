@@ -162,7 +162,7 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
     <main className="dt-auth-v2">
       <div className="dt-auth-v2-frame">
         <header className="dt-auth-v2-topbar" aria-label="DiTapAja">
-          <Link href="/" className="dt-auth-v2-wordmark" aria-label="DiTapAja — beranda">DiTapAja</Link>
+          <Link href="/" className="dt-auth-v2-wordmark" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-logo-blue.jpg" alt="DiTapAja — Tap to review, tap to reach more" width="270" height="72" /></Link>
         </header>
 
         <section className="dt-auth-v2-panel" aria-label={mode === "login" ? "Masuk ke akun" : "Buat akun"}>

@@ -44,3 +44,6 @@
 @media(prefers-reduced-motion:reduce){
  .sidebar{scroll-behavior:auto}
 }
+
+/* Official DiTapAja logo asset */
+.brand img{display:block;width:152px;height:auto;max-width:100%;object-fit:contain}

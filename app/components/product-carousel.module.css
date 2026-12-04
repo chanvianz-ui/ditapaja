@@ -174,7 +174,7 @@
   animation: catalogSheen .8s cubic-bezier(.2, .7, .2, 1) both;
 }
 .productVisual {
-  width: min(58%, 350px) !important;
+  width: min(78%, 420px) !important;
   aspect-ratio: 1;
   margin: 0 !important;
   filter: drop-shadow(0 22px 25px rgba(0, 0, 0, .35));
@@ -313,8 +313,8 @@
     border-radius: 15px;
   }
   .visualWrap { min-height: 255px; }
-  .productVisual { width: min(68%, 270px) !important; }
-  .productVisual :global(.dt-neo-card) { border-radius: 12px; }
+  .productVisual { width: min(82%, 290px) !important; }
+
   .productMeta { padding: 13px 1px 8px; }
   .productName { font-size: 22px; }
   .productType { font-size: 7px; }
