@@ -181,13 +181,13 @@ function OriginStorySection() {
   const isSimpler = journey === "ditapaja";
   const steps = isSimpler
     ? [
-        { title: "Tap kartu atau scan QR", detail: "Pelanggan memilih cara yang paling mudah." },
-        { title: "Halaman ulasan terbuka", detail: "Langsung menuju halaman review bisnismu." }
+        { title: "Tap kartu atau scan QR", detail: "Pelanggan tinggal memilih cara yang paling praktis." },
+        { title: "Halaman ulasan langsung terbuka", detail: "Nggak perlu mencari profil bisnis lagi." }
       ]
     : [
-        { title: "Cari nama bisnis", detail: "Pelanggan harus menemukan profil yang tepat." },
-        { title: "Buka profil Google", detail: "Lalu mencari bagian ulasan." },
-        { title: "Temukan tombol review", detail: "Beberapa langkah kecil yang mudah terlewat." }
+        { title: "Cari nama bisnis di Google", detail: "Pastikan menemukan profil yang benar." },
+        { title: "Buka profil bisnis", detail: "Lanjut mencari bagian ulasan." },
+        { title: "Cari tombol untuk memberi review", detail: "Beberapa langkah yang sering bikin niat terlewat." }
       ];
 
   return (
@@ -195,37 +195,37 @@ function OriginStorySection() {
       <div className="dt-origin-shell">
         <div className="dt-origin-copy">
           <span className="dt-origin-kicker"><i/> CERITA DI BALIK DITAPAJA</span>
-          <h2 id="dt-origin-title">Pelanggan mau kasih bintang, <em>tapi sering keburu lupa.</em></h2>
-          <p className="dt-origin-lead">Sudah puas dengan pelayanan, sudah mau kasih rating. Tapi masih harus cari bisnis di Google, buka profil, lalu mencari tombol ulasan. Padahal, tinggal sedikit lagi.</p>
+          <h2 id="dt-origin-title">Niat kasih bintang,<br/><em>jangan sampai keburu hilang.</em></h2>
+          <p className="dt-origin-lead">Pelanggan sudah puas dan ingin kasih rating. Tapi harus cari bisnis di Google, buka profil, lalu menemukan tombol ulasan. Kadang, keburu lupa sebelum sempat memberi review.</p>
           <div className="dt-origin-reason">
             <span className="dt-origin-reason-mark">“</span>
-            <p><strong>Makanya, kami hadir dengan DiTapAja.</strong><br/>Kami ingin membuat proses memberi ulasan jadi lebih simpel.</p>
+            <p><strong>Itulah kenapa DiTapAja hadir.</strong><br/>Supaya pelanggan bisa menuju halaman ulasan dengan lebih mudah, tanpa langkah yang berbelit-belit.</p>
           </div>
-          <p className="dt-origin-body">Cukup satu kali tap, pelanggan langsung diarahkan ke halaman ulasan Google bisnismu. Lebih praktis bagi pelanggan, lebih banyak kesempatan bagi bisnismu untuk mendapatkan review dan meningkatkan rating.</p>
+          <p className="dt-origin-body">Dengan proses yang lebih praktis, bisnismu punya lebih banyak kesempatan mendapatkan ulasan dari pelanggan yang puas—membantu membangun kepercayaan dan meningkatkan peluang dikenal calon pelanggan.</p>
           <div className="dt-origin-support">
-            <span className="dt-origin-support-label">DAN BUKAN CUMA KARTU</span>
+            <span className="dt-origin-support-label">DAN KAMU JUGA DAPAT LEBIH</span>
             <div className="dt-origin-feature-list">
-              <span><i/> NFC + QR Code</span>
+              <span><i/> Kartu NFC + QR</span>
               <span><i/> Dashboard gratis</span>
-              <span><i/> Kelola link & pantau aktivitas</span>
+              <span><i/> Kelola tautan & pantau aktivitas</span>
             </div>
           </div>
-          <a className="dt-origin-cta" href="#koleksi">Lihat pilihan kartu <ArrowUpRight size={16}/></a>
+          <a className="dt-origin-cta" href="#koleksi">Temukan kartu yang cocok <ArrowUpRight size={16}/></a>
         </div>
 
         <div className="dt-origin-interactive">
           <div className="dt-origin-interactive-head">
-            <span>COBA LIHAT BEDANYA</span>
-            <span>LEBIH SEDERHANA, KAN?</span>
+            <span className="dt-origin-panel-title">COBA BANDINGKAN</span>
+            <span className="dt-origin-panel-note">BEDANYA TERASA, KAN?</span>
           </div>
           <div className="dt-origin-switch" role="group" aria-label="Bandingkan proses memberi ulasan">
-            <button type="button" aria-pressed={!isSimpler} className={!isSimpler ? "is-active" : ""} onClick={() => setJourney("before")}>Sebelumnya</button>
-            <button type="button" aria-pressed={isSimpler} className={isSimpler ? "is-active" : ""} onClick={() => setJourney("ditapaja")}>Dengan DiTapAja</button>
+            <button type="button" aria-pressed={!isSimpler} className={!isSimpler ? "is-active" : ""} onClick={() => setJourney("before")}>Cara biasa</button>
+            <button type="button" aria-pressed={isSimpler} className={isSimpler ? "is-active" : ""} onClick={() => setJourney("ditapaja")}>Pakai DiTapAja</button>
           </div>
           <div className={"dt-origin-flow " + (isSimpler ? "is-simpler" : "is-manual")} aria-live="polite">
             <div className="dt-origin-flow-top">
               <span className="dt-origin-flow-icon">{isSimpler ? <Nfc size={20}/> : <Search size={20}/>}</span>
-              <div><small>{isSimpler ? "DENGAN DITAPAJA" : "PROSES YANG SERING TERJADI"}</small><strong>{isSimpler ? "Dari tap, langsung ke tujuan." : "Niatnya ada, langkahnya banyak."}</strong></div>
+              <div><small>{isSimpler ? "DENGAN DITAPAJA" : "TANPA DITAPAJA"}</small><strong>{isSimpler ? "Langsung menuju halaman ulasan." : "Ada beberapa langkah yang perlu dilalui."}</strong></div>
             </div>
             <ol className="dt-origin-steps">
               {steps.map((step, index) => (
@@ -237,10 +237,10 @@ function OriginStorySection() {
             </ol>
             <div className="dt-origin-flow-result">
               <span className="dt-origin-result-icon">{isSimpler ? <Check size={16}/> : <span>…</span>}</span>
-              <span>{isSimpler ? "Lebih mudah untuk mulai memberi ulasan." : "Kadang, niat baiknya keburu terlewat."}</span>
+              <span>{isSimpler ? "Lebih sedikit hambatan untuk mulai review." : "Niat memberi ulasan bisa saja terlewat."}</span>
             </div>
           </div>
-          <p className="dt-origin-footnote">DiTapAja mempermudah akses ke halaman ulasan. Keputusan untuk memberi rating tetap ada pada pelanggan.</p>
+          <p className="dt-origin-footnote">DiTapAja mempermudah akses ke halaman ulasan. Rating dan isi review tetap sepenuhnya ditentukan pelanggan.</p>
         </div>
       </div>
     </section>
