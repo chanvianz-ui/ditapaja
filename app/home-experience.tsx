@@ -138,9 +138,9 @@ function HowItWorks() {
 function RememberSection() {
   const [activeMoment, setActiveMoment] = useState(0);
   const moments = [
-    { label: "THE FIRST TAP", title: "A small gesture.\nA smoother start.", copy: "Pelanggan cukup tap kartu atau scan QR untuk langsung menuju halaman bisnismu.", tag: "DISCOVER" },
-    { label: "THE EXPERIENCE", title: "Make every visit\nworth coming back to.", copy: "Bantu pelanggan menemukan informasi penting tanpa langkah yang berbelit.", tag: "CONNECT" },
-    { label: "THE REVIEW", title: "Turn good moments\ninto shared stories.", copy: "Saat pengalaman terasa mudah, pelanggan punya jalan yang lebih jelas untuk meninggalkan ulasan.", tag: "REMEMBER" }
+    { label: "THE FIRST TAP", title: "A small gesture.", sub: "A smoother start.", copy: "Pelanggan cukup tap kartu atau scan QR untuk langsung menuju halaman bisnismu.", tag: "DISCOVER" },
+    { label: "THE EXPERIENCE", title: "Make every visit", sub: "worth coming back to.", copy: "Bantu pelanggan menemukan informasi penting tanpa langkah yang berbelit.", tag: "CONNECT" },
+    { label: "THE REVIEW", title: "Turn good moments", sub: "into shared stories.", copy: "Saat pengalaman terasa mudah, pelanggan punya jalan yang lebih jelas untuk meninggalkan ulasan.", tag: "REMEMBER" }
   ];
   const moment = moments[activeMoment];
   return (
@@ -159,38 +159,15 @@ function RememberSection() {
         <div className="dt-memory-experience" aria-label="Jelajahi perjalanan pelanggan dengan DiTapAja">
           <div className="dt-memory-stage-head"><span>ONE EXPERIENCE, THREE MOMENTS</span><span>0{activeMoment+1} / 03</span></div>
           <div className="dt-memory-scene" data-moment={activeMoment}>
-            <div className="dt-memory-glow"/>
-            <div className="dt-memory-ring dt-memory-ring-a"/>
-            <div className="dt-memory-ring dt-memory-ring-b"/>
-            <div className="dt-memory-card-object">
-              <span className="dt-memory-brand"><i/><i/><i/> DiTapAja</span>
-              <span className="dt-memory-card-chip"><Nfc size={19}/></span>
-              <b>YOUR BUSINESS.<br/><em>ONE TAP AWAY.</em></b>
-              <small>NFC · QR READY</small>
-            </div>
-            <div className="dt-memory-phone-object">
-              <div className="dt-memory-phone-notch"/>
-              <div className="dt-memory-phone-top"><span>9:41</span><span>●●● ▰</span></div>
-              <div className="dt-memory-phone-content">
-                <span className="dt-memory-phone-kicker">{moment.label}</span>
-                <b>{moment.title.split("\n").map((line,index)=><span key={index}>{line}</span>)}</b>
-                <div className="dt-memory-phone-stars">★★★★★</div>
-                <small>{moment.tag}</small>
-              </div>
-            </div>
-            <div className="dt-memory-signal"><i/><i/><i/></div>
-            <span className="dt-memory-scene-caption">TAP INTO A BETTER EXPERIENCE</span>
+            <div className="dt-memory-glow"/><div className="dt-memory-ring dt-memory-ring-a"/><div className="dt-memory-ring dt-memory-ring-b"/>
+            <div className="dt-memory-card-object"><span className="dt-memory-brand"><i/><i/><i/> DiTapAja</span><span className="dt-memory-card-chip"><Nfc size={19}/></span><b>YOUR BUSINESS.<br/><em>ONE TAP AWAY.</em></b><small>NFC · QR READY</small></div>
+            <div className="dt-memory-phone-object"><div className="dt-memory-phone-notch"/><div className="dt-memory-phone-top"><span>9:41</span><span>●●● ▰</span></div><div className="dt-memory-phone-content"><span className="dt-memory-phone-kicker">{moment.label}</span><b><span>{moment.title}</span><span>{moment.sub}</span></b><div className="dt-memory-phone-stars">★★★★★</div><small>{moment.tag}</small></div></div>
+            <div className="dt-memory-signal"><i/><i/><i/></div><span className="dt-memory-scene-caption">TAP INTO A BETTER EXPERIENCE</span>
           </div>
           <div className="dt-memory-controls" role="tablist" aria-label="Tahapan pengalaman pelanggan">
-            {moments.map((item,index)=>(
-              <button key={item.tag} type="button" role="tab" id={"dt-memory-tab-"+index} aria-selected={activeMoment===index} aria-controls="dt-memory-detail" onClick={()=>setActiveMoment(index)}>
-                <span>0{index+1}</span><b>{item.tag}</b><i/>
-              </button>
-            ))}
+            {moments.map((item,index)=><button key={item.tag} type="button" role="tab" id={"dt-memory-tab-"+index} aria-selected={activeMoment===index} aria-controls="dt-memory-detail" tabIndex={activeMoment===index?0:-1} onClick={()=>setActiveMoment(index)}><span>0{index+1}</span><b>{item.tag}</b><i/></button>)}
           </div>
-          <div className="dt-memory-detail" id="dt-memory-detail" role="tabpanel" aria-labelledby={"dt-memory-tab-"+activeMoment} key={activeMoment}>
-            <p>{moment.copy}</p><span>{moment.tag} <ArrowUpRight size={13}/></span>
-          </div>
+          <div className="dt-memory-detail" id="dt-memory-detail" role="tabpanel" aria-labelledby={"dt-memory-tab-"+activeMoment} key={activeMoment}><p>{moment.copy}</p><span>{moment.tag} <ArrowUpRight size={13}/></span></div>
         </div>
       </div>
       <div className="dt-remember-bottom"><span>ONE TAP CLOSER TO A GOOD REVIEW.</span><span>NFC AND QR READY</span></div>
@@ -583,7 +560,52 @@ function HeroExperience() {
               type="button"
               tabIndex={connected ? -1 : 0}
               className="dt-motion-card dt-motion-card-v2"
-              aria-label="Seret kartu DiTapAja ke    <RememberSection/>isnismu. Setiap kartu sudah dilengkapi NFC, QR Code, dan dashboard gratis.</p>
+              aria-label="Seret kartu DiTapAja ke arah ponsel untuk mencoba simulasi NFC"
+              style={{ "--drag-x": dragX + "px" } as React.CSSProperties}
+              onPointerDown={beginDrag}
+              onPointerMove={moveCard}
+              onPointerUp={finishDrag}
+              onPointerCancel={cancelDrag}
+              onClick={handleCardClick}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  activateDemo();
+                }
+              }}
+            >
+              <span className="dt-motion-card-edge"/>
+              <span className="dt-motion-card-top"><BrandMark/><span>DiTapAja<small>SMART REVIEW CARD</small></span><Nfc size={19}/></span>
+              <span className="dt-motion-card-center"><small>YOUR BUSINESS, ONE TAP AWAY</small><b>MAKE IT<br/><em>MEMORABLE.</em></b></span>
+              <span className="dt-motion-card-bottom"><span>NFC CONTACTLESS</span><span>DESIGNED TO CONNECT</span></span>
+              <span className="dt-motion-card-glint" aria-hidden="true"/>
+            </button>
+            <span className="dt-motion-card-caption">{connected ? "CONNECTED" : "DRAG THE CARD TOWARDS YOUR PHONE"}</span>
+          </div>
+
+          <div className="dt-motion-instruction">
+            <span className="dt-motion-instruction-icon"><Nfc size={17}/></span>
+            <span><b>{connected ? "Now explore the experience." : "One tap changes everything."}</b><small>{connected ? "Coba tombol Home, Photos, Info, dan rating di layar ponsel." : "Geser kartu ke ponsel. Lalu coba fitur di layar."}</small></span>
+            {connected && <button type="button" onClick={resetDemo}>Reset demo <ArrowUpRight size={14}/></button>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return <main className="dt-next-home dt-editorial-home dt-home-rebuild" id="top">
+    <div className="dt-home-scroll-progress" aria-hidden="true"/>
+    <HomeMotionController/>
+    <SiteHeader/>
+
+    <HeroExperience/>
+
+    <section className="nx-collection ed-collection" id="koleksi">
+      <div className="ed-section-heading">
+        <div><span className="home-section-index">THE COLLECTION</span><h2>Find your<br/>business <em>style.</em></h2></div>
+        <p>Pilih tampilan yang paling cocok untuk bisnismu. Setiap kartu sudah dilengkapi NFC, QR Code, dan dashboard gratis.</p>
       </div>
       <ProductCarousel products={products}/>
     </section>
@@ -609,40 +631,7 @@ function HeroExperience() {
       </div>
     </section>
 
-    <section className="home-closing dt-closing dt-remember-section" aria-labelledby="dt-remember-title">
-      <div className="dt-remember-top"><span><i/> THE LASTING IMPRESSION</span><span>DITAPAJA® / CUSTOMER EXPERIENCE</span></div>
-      <div className="dt-remember-main">
-        <div className="dt-remember-copy">
-          <p className="dt-remember-eyebrow">MAKE IT EASY TO BE REMEMBERED.</p>
-          <h2 id="dt-remember-title">Be the place<br/>they <em>remember.</em></h2>
-          <p className="dt-remember-description">Kesan baik tidak berhenti saat pelanggan pergi. Permudah mereka menemukan bisnismu lagi, mengingat pengalaman mereka, dan membagikannya.</p>
-          <div className="dt-remember-actions">
-            <a className="ed-button" href="/koleksi">Temukan kartu kamu <ArrowUpRight size={17}/></a>
-            <a className="dt-remember-secondary" href="#cara-kerja">Lihat cara kerja <span>↗</span></a>
-          </div>
-        </div>
-        <div className="dt-remember-art" aria-label="Ilustrasi kartu NFC yang menghubungkan pelanggan dengan halaman ulasan bisnis">
-          <div className="dt-remember-art-grid"/>
-          <div className="dt-remember-orbit dt-remember-orbit-one"/>
-          <div className="dt-remember-orbit dt-remember-orbit-two"/>
-          <div className="dt-remember-memory-node"><span>THE MOMENT</span><b>One tap.<br/><em>Stays with them.</em></b><small>AN EXPERIENCE WORTH REMEMBERING</small></div>
-          <div className="dt-remember-card">
-            <span className="dt-remember-card-brand"><i/><i/><i/> DiTapAja</span>
-            <b>YOUR BUSINESS.<br/><em>ONE TAP AWAY.</em></b>
-            <span className="dt-remember-card-foot"><Nfc size={15}/> NFC + QR READY</span>
-          </div>
-          <div className="dt-remember-review">
-            <span>YOUR EXPERIENCE</span>
-            <b>Worth sharing.</b>
-            <span className="dt-remember-stars">★★★★★</span>
-            <small>MAKE THE NEXT VISIT EASIER TO FIND</small>
-          </div>
-          <div className="dt-remember-connector"><i/><i/><i/></div>
-          <span className="dt-remember-art-caption"><i/> FROM FIRST TAP TO LASTING IMPRESSION</span>
-        </div>
-      </div>
-      <div className="dt-remember-bottom"><span>ONE TAP CLOSER TO A GOOD REVIEW.</span><span>NFC AND QR READY</span></div>
-    </section>
+    <RememberSection/>
 
     <footer className="dt-footer dt-footer-redesign">
       <div className="dt-footer-main">
