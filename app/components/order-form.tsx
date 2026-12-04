@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Copy, FileImage, LockKeyhole, MessageCircle, Minus, Plus, ShieldCheck, Sparkles, PackageCheck, CreditCard, Truck } from "lucide-react";
 import Link from "next/link";
 import SiteHeader from "./site-header";
+import CardArtwork from "./card-artwork";
 import { PRODUCTS, formatProductPrice, isProductSlug, type ProductSlug } from "../lib/product-catalog";
 
 const products = PRODUCTS;
@@ -143,13 +144,8 @@ export default function OrderForm({ initialProduct = "signature" }: { initialPro
               <span><Check size={15}/> Tanpa biaya bulanan</span>
             </div>
           </div>
-          <div className="dt-order-hero-art" aria-label="Pratinjau kartu NFC DiTapAja">
-            <div className="dt-order-art-glow"/>
-            <div className="dt-order-art-card">
-              <div><span className="dt-order-art-mark"><i/><i/><i/></span><b>DITAPAJA</b><span>NFC · QR READY</span></div>
-              <strong>YOUR<br/><em>review</em><br/>STARTS HERE.</strong>
-              <small>ONE TAP CLOSER TO A GOOD REVIEW.</small>
-            </div>
+          <div className="dt-order-hero-art" aria-label="Pratinjau kartu DiTapAja">
+            <CardArtwork variant={productKey === "blanc" ? "blanc" : "noir"} />
             <span className="dt-order-art-caption">A PHYSICAL TOUCHPOINT FOR YOUR BUSINESS</span>
           </div>
         </div>
@@ -177,7 +173,7 @@ export default function OrderForm({ initialProduct = "signature" }: { initialPro
                 <label aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label>
 
                 <div className="dt-order-product-card">
-                  <div className="dt-order-product-visual"><span>DITAPAJA</span><strong>{product.type}</strong><small>NFC · QR</small></div>
+                  <div className="dt-order-product-visual"><CardArtwork variant={productKey === "blanc" ? "blanc" : "noir"} compact /></div>
                   <div className="dt-order-product-info">
                     <span>YOUR CARD SELECTION</span><b>{product.name}</b><p>{product.minimum > 1 ? "Minimum 10 kartu untuk desain custom." : "Minimum 1 kartu. Siap digunakan untuk bisnismu."}</p>
                     <label className="dt-order-select-label">Pilih desain kartu
@@ -244,7 +240,7 @@ export default function OrderForm({ initialProduct = "signature" }: { initialPro
         </div>
       </section>
 
-      <footer className="dt-order-footer"><div><b>DiTapAja.</b><span>Make every customer interaction count.</span></div><Link href="/koleksi">Jelajahi koleksi <ArrowRight size={14}/></Link></footer>
+      <footer className="dt-order-footer"><div><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /><span>Make every customer interaction count.</span></div><Link href="/koleksi">Jelajahi koleksi <ArrowRight size={14}/></Link></footer>
 
       {showAccountPrompt && <div className="dt-order-account-overlay"><section role="dialog" aria-modal="true" aria-labelledby="order-account-title"><div className="dt-order-modal-icon"><Check size={27}/></div><p>PAYMENT SUBMITTED</p><h2 id="order-account-title">Bukti pembayaran diterima</h2><p>Tim DiTapAja akan memeriksa pembayaran secara manual. Masuk atau daftar menggunakan email <b>{email}</b> untuk memantau status transaksi dan riwayat pesanan.</p><div><Link href={"/login?next="+encodeURIComponent("/pesanan")}>Masuk</Link><Link href={"/register?next="+encodeURIComponent("/pesanan")}>Daftar akun</Link></div><button type="button" onClick={()=>setShowAccountPrompt(false)}>Nanti saja</button></section></div>}
     </main>

@@ -55,7 +55,7 @@ export default function InfoPage({
         </div>
       </section>
       <footer className="info-footer info-footer-v3">
-        <Link href="/" className="info-footer-brand">DiTap<span>Aja.</span></Link>
+        <Link href="/" className="info-footer-brand" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /></Link>
         <span>© 2026 DiTapAja · NFC + QR / NO MONTHLY FEE</span>
         <div><Link href="/kebijakan-privasi">Privasi</Link><Link href="/syarat-ketentuan">Ketentuan</Link><Link href="/kontak">Kontak</Link></div>
       </footer>

@@ -659,7 +659,7 @@ export default function Home() {
     <footer className="dt-footer dt-footer-redesign">
       <div className="dt-footer-main">
         <div className="dt-footer-brand-col">
-          <a href="/" className="dt-footer-brand"><BrandMark/><span>DiTap<span>Aja</span></span></a>
+          <a href="/" className="dt-footer-brand" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /></a>
           <p>Alat sederhana untuk membantu pelanggan menemukan halaman review bisnismu. Satu tap, satu pengalaman yang lebih mudah.</p>
           <span className="dt-footer-built">MADE FOR BETTER CUSTOMER EXPERIENCES.</span>
         </div>

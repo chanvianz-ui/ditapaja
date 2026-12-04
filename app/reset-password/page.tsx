@@ -66,7 +66,7 @@ export default function ResetPasswordPage() {
   return (
     <main className="dt-recovery-v2">
       <section className="dt-recovery-v2-card" aria-labelledby="reset-title">
-        <Link href="/" className="dt-recovery-v2-brand" aria-label="DiTapAja — beranda">DiTap<span>Aja</span></Link>
+        <Link href="/" className="dt-recovery-v2-brand" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /></Link>
         <p className="dt-recovery-v2-kicker">PEMBARUAN PASSWORD</p>
         <h1 id="reset-title">Buat password baru</h1>
         {!ready && <p className="dt-recovery-v2-copy" role="status">{message}</p>}

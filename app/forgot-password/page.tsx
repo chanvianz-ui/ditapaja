@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="dt-recovery-v2">
       <section className="dt-recovery-v2-card" aria-labelledby="recovery-title">
-        <Link href="/" className="dt-recovery-v2-brand" aria-label="DiTapAja — beranda">DiTap<span>Aja</span></Link>
+        <Link href="/" className="dt-recovery-v2-brand" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /></Link>
         <p className="dt-recovery-v2-kicker">PEMULIHAN AKUN</p>
         <h1 id="recovery-title">Lupa password?</h1>
         <p className="dt-recovery-v2-copy">Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru jika alamat tersebut terdaftar.</p>

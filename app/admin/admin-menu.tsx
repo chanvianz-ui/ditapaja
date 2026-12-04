@@ -91,8 +91,7 @@ export default function AdminMenu() {
             aria-label="Navigasi admin" className={styles.panel}>
             <div className={styles.top}>
               <div className={styles.brand}>
-                <span className={styles.brandMark}><ShieldCheck size={19}/></span>
-                <span className={styles.brandCopy}><b>DiTapAja</b><small>PLATFORM CONTROL</small></span>
+                <img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" />
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Tutup menu" className={styles.close}><X size={18}/></button>
             </div>
