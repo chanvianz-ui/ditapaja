@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, BarChart3, CalendarDays, Check, Link2, Monitor
 import SiteHeader from "../../components/site-header";
 import { PRODUCTS, formatProductPrice, isProductSlug } from "../../lib/product-catalog";
 import styles from "./product-detail.module.css";
+import CardArtwork from "../../components/card-artwork";
 
 const collection = PRODUCTS;
 
@@ -31,22 +32,7 @@ const features = [
   { icon: Check, title: "Tanpa biaya langganan bulanan", desc: "Akses dashboard sudah termasuk dalam pembelian kartu." },
 ];
 
-function ProductArtwork({ tone }: { tone: string }) {
-  const variant = tone === "blanc" ? "BLANC / WHITE" : tone === "signature" ? "SIGNATURE / CUSTOM" : "NOIR / BLACK";
-  const cardTone = tone === "blanc" ? styles.blanc : tone === "signature" ? styles.signature : styles.noir;
-  return (
-    <div className={styles.art} role="img" aria-label={`Visualisasi kartu DiTapAja ${tone}`}>
-      <div className={styles.orbit} />
-      <div className={styles.artIndex}><span>DITAPAJA OBJECTS</span><b>01 — 03</b></div>
-      <div className={`${styles.card} ${cardTone}`}>
-        <div className={styles.cardTop}><span className={styles.brand}>DiTap<span>Aja.</span></span><span>{variant}</span></div>
-        <div className={styles.cardCenter}>Make every<br /><em>tap count.</em></div>
-        <div className={styles.cardBottom}><span>NFC + QR ENABLED</span><Nfc size={23} /></div>
-      </div>
-      <div className={styles.artFoot}><span>01 / PHYSICAL NFC REVIEW CARD</span><span>10 × 10 CM</span></div>
-    </div>
-  );
-}
+function ProductArtwork({tone}:{tone:string}){return <div className={styles.art}><CardArtwork variant={tone==="blanc"?"blanc":"noir"}/></div>;}
 
 export default async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -68,10 +54,9 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
           <h1 className={styles.title}>{product.name}</h1>
           <h2 className={styles.headline}>{product.headline}</h2>
           <div className={styles.description}><p>{product.description}</p><p>{product.detail}</p></div>
-          <div className={styles.price}><strong>{formatProductPrice(product.price)}</strong><span>/ kartu</span>{product.mode === "preorder" && <small>Minimum {minimumQuantity} kartu · Total mulai {formatProductPrice(minimumTotal)}</small>}</div>
+          {product.draft ? <div className={styles.price}><strong>Segera hadir</strong><small>Signature masih dalam tahap draft. Warna dan logo custom belum tersedia.</small></div> : <div className={styles.price}><strong>{formatProductPrice(product.price)}</strong><span>/ kartu</span>{product.mode === "preorder" && <small>Minimum {minimumQuantity} kartu · Total mulai {formatProductPrice(minimumTotal)}</small>}</div>}
           <div className={styles.pills}><span><Nfc size={14} /> NFC</span><span><QrCode size={14} /> QR Code</span><span><Check size={14} /> Dashboard gratis</span></div>
-          <Link className={styles.primary} href={orderUrl}>{orderLabel} <ArrowUpRight size={16} /></Link>
-          <p className={styles.hint}>{product.mode === "preorder" ? "Diskusikan kebutuhan desain custom melalui WhatsApp." : "Isi detail pesanan, lalu lanjutkan konfirmasi melalui WhatsApp."}</p>
+          {product.draft ? <span className={styles.primary} aria-disabled="true">Belum tersedia</span> : <><Link className={styles.primary} href={orderUrl}>{orderLabel} <ArrowUpRight size={16} /></Link><p className={styles.hint}>{product.mode === "preorder" ? "Diskusikan kebutuhan desain custom melalui WhatsApp." : "Isi detail pesanan, lalu lanjutkan konfirmasi melalui WhatsApp."}</p></>}
         </div>
         <ProductArtwork tone={product.color} />
       </section>
@@ -101,8 +86,8 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
 
       <section className={styles.order}>
         <div className={styles.orderInner}>
-          <div><div className={styles.eyebrow}>YOUR NEXT STEP</div><h2 className={styles.orderTitle}>Let every interaction<br />lead somewhere.</h2><p className={styles.orderCopy}>{product.mode === "preorder" ? "Mulai dari minimum 10 kartu. Tim kami akan membantu membahas kebutuhan desain dan pemesananmu." : "Isi detail pesanan dan lanjutkan konfirmasi melalui WhatsApp. Dashboard monitoring sudah termasuk tanpa biaya bulanan."}</p></div>
-          <Link className={styles.primary} href={orderUrl}>{orderLabel} <ArrowUpRight size={16} /></Link>
+          <div><div className={styles.eyebrow}>YOUR NEXT STEP</div><h2 className={styles.orderTitle}>Let every interaction<br />lead somewhere.</h2><p className={styles.orderCopy}>{product.draft ? "Signature masih berupa draf visual berbasis Noir. Opsi custom warna dan logo akan disiapkan pada pengembangan berikutnya." : product.mode === "preorder" ? "Mulai dari minimum 10 kartu. Tim kami akan membantu membahas kebutuhan desain dan pemesananmu." : "Isi detail pesanan dan lanjutkan konfirmasi melalui WhatsApp. Dashboard monitoring sudah termasuk tanpa biaya bulanan."}</p></div>
+          {!product.draft && <Link className={styles.primary} href={orderUrl}>{orderLabel} <ArrowUpRight size={16} /></Link>}
         </div>
       </section>
       <footer className={styles.footer}><Link href="/">© 2026 DiTapAja</Link><span>Satu sentuhan untuk lebih banyak ulasan.</span><Link href="/koleksi">Lihat koleksi ↗</Link></footer>
