@@ -153,11 +153,11 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 270px;
+  min-height: 340px;
   overflow: hidden;
   border-radius: 13px;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(49, 213, 232, .16), transparent 57%),
+    radial-gradient(ellipse at 50% 48%, rgba(49, 213, 232, .12), transparent 57%),
     linear-gradient(145deg, #102d43, #091b2c);
 }
 .visualWrap::after {
@@ -174,7 +174,8 @@
   animation: catalogSheen .8s cubic-bezier(.2, .7, .2, 1) both;
 }
 .productVisual {
-  width: min(82%, 510px) !important;
+  width: min(58%, 350px) !important;
+  aspect-ratio: 1;
   margin: 0 !important;
   filter: drop-shadow(0 22px 25px rgba(0, 0, 0, .35));
   transition: transform .32s cubic-bezier(.2, .75, .2, 1), filter .32s ease;
