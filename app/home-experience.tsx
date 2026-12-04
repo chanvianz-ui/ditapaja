@@ -181,42 +181,28 @@ function OriginStorySection() {
     <section className="dt-origin-section" id="cerita-ditapaja" aria-labelledby="dt-origin-title">
       <div className="dt-origin-shell">
         <div className="dt-origin-copy">
-          <span className="dt-origin-kicker"><i/> CERITA DI BALIK DITAPAJA</span>
-          <h2 id="dt-origin-title">Niat kasih bintang,<br/><em>jangan sampai keburu hilang.</em></h2>
-          <p className="dt-origin-lead">Pelanggan bisa saja sudah puas dan ingin memberi ulasan. Tapi saat harus mencari bisnis, membuka profil, lalu menemukan tombol review, niat itu kadang terlewat begitu saja.</p>
-          <div className="dt-origin-reason">
-            <span className="dt-origin-reason-mark" aria-hidden="true">“</span>
-            <p><strong>Itulah kenapa DiTapAja hadir.</strong><br/>Kami ingin membuat jalan menuju halaman ulasan terasa lebih singkat dan praktis.</p>
+          <span className="dt-origin-kicker"><i/> KENAPA DITAPAJA ADA</span>
+          <h2 id="dt-origin-title">Niat baik,<br/><em>jangan sampai terlewat.</em></h2>
+          <p className="dt-origin-lead">Pelanggan sudah puas, ingin memberi ulasan, tapi sering keburu lupa karena prosesnya terlalu panjang.</p>
+          <p className="dt-origin-body"><strong>DiTapAja memangkas langkah itu.</strong> Satu tap atau scan QR, langsung menuju halaman ulasan bisnismu. Lebih praktis bagi pelanggan, lebih banyak kesempatan bagi bisnismu untuk didengar.</p>
+          <a className="dt-origin-cta" href="#koleksi">Lihat koleksi kartu <ArrowUpRight size={16}/></a>
+          <div className="dt-origin-mini-points" aria-label="Fitur DiTapAja">
+            <span>NFC + QR</span><i/><span>Dashboard gratis</span><i/><span>Kelola tautan</span>
           </div>
-          <p className="dt-origin-body">Cukup tap kartu atau scan QR untuk membuka tautan yang sudah kamu atur. Pelanggan jadi lebih mudah membagikan pengalaman, sementara bisnismu punya lebih banyak kesempatan mendapat ulasan dan membangun kepercayaan.</p>
-          <div className="dt-origin-support">
-            <span className="dt-origin-support-label">LEBIH DARI SEKADAR KARTU</span>
-            <div className="dt-origin-feature-list">
-              <span><i/> Kartu NFC + QR</span>
-              <span><i/> Dashboard gratis</span>
-              <span><i/> Kelola tautan & pantau aktivitas</span>
-            </div>
-          </div>
-          <a className="dt-origin-cta" href="#koleksi">Temukan kartu yang cocok <ArrowUpRight size={16}/></a>
         </div>
-
-        <div className="dt-origin-visual" aria-label="Ilustrasi halaman ulasan pelanggan">
-          <div className="dt-origin-visual-orbit dt-origin-orbit-one"/>
-          <div className="dt-origin-visual-orbit dt-origin-orbit-two"/>
-          <div className="dt-origin-visual-glow"/>
-          <div className="dt-origin-visual-caption"><span><i/> THE MOMENT THAT MATTERS</span><small>MAKE FEEDBACK FEEL EFFORTLESS</small></div>
-          <div className="dt-origin-review-card">
-            <div className="dt-origin-review-top"><span className="dt-origin-review-mark">D.</span><span>YOUR CUSTOMER EXPERIENCE</span><span className="dt-origin-review-dots"><i/><i/><i/></span></div>
-            <div className="dt-origin-review-content">
-              <span className="dt-origin-review-eyebrow">A GOOD MOMENT, SHARED</span>
-              <h3>Pengalaman baik<br/><em>layak diceritakan.</em></h3>
-              <p>Beri pelanggan cara yang lebih mudah untuk menyampaikan kesan mereka.</p>
-              <div className="dt-origin-review-stars" aria-label="Contoh tampilan lima bintang">★★★★★</div>
-              <div className="dt-origin-review-divider"/>
-              <div className="dt-origin-review-action"><span><i/> REVIEW YOUR VISIT</span><ArrowUpRight size={17}/></div>
-            </div>
-          </div>
-          <div className="dt-origin-visual-foot"><span>ONE TAP CLOSER</span><span>TO A GOOD REVIEW <i>↗</i></span></div>
+        <div className="dt-origin-visual" aria-label="Ilustrasi satu tap menuju halaman ulasan">
+          <div className="dt-origin-visual-grid"/>
+          <div className="dt-origin-ripple dt-origin-ripple-one"/>
+          <div className="dt-origin-ripple dt-origin-ripple-two"/>
+          <div className="dt-origin-ripple dt-origin-ripple-three"/>
+          <div className="dt-origin-core"><Nfc size={48} strokeWidth={1.45}/><span>TAP</span></div>
+          <div className="dt-origin-orbit-dot dt-origin-dot-one"><span>01</span></div>
+          <div className="dt-origin-orbit-dot dt-origin-dot-two"><span>02</span></div>
+          <div className="dt-origin-orbit-dot dt-origin-dot-three"><span>03</span></div>
+          <div className="dt-origin-visual-label dt-origin-label-one"><i/> TAP</div>
+          <div className="dt-origin-visual-label dt-origin-label-two"><i/> OPEN</div>
+          <div className="dt-origin-visual-label dt-origin-label-three"><i/> REVIEW</div>
+          <div className="dt-origin-visual-sweep"/>
         </div>
       </div>
     </section>
