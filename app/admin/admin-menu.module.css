@@ -23,3 +23,5 @@
 @media(max-width:480px){.panel{width:min(360px,100%);padding-left:19px;padding-right:19px;border-left:0;border-radius:18px 0 0 18px}.trigger{width:40px;height:40px}}
 @media(max-height:560px){.panel{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}.label{margin-top:15px}.top{padding-bottom:13px}.nav{gap:4px}.navLink{min-height:43px}.spacer{min-height:10px}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}.trigger,.navLink{transition:none}.logoutSpinner{animation:none}}
+
+.brand img{display:block;width:154px;height:auto;max-width:100%;object-fit:contain}
