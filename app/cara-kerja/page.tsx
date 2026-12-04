@@ -32,9 +32,6 @@ export default function CaraKerjaPage() {
           <div className="ck-visual-orbit ck-orbit-one"/><div className="ck-visual-orbit ck-orbit-two"/>
           <div className="ck-floating-label ck-label-top"><span className="ck-live-dot"/> SIAP DIGUNAKAN</div>
           <div className="ck-card"><CardArtwork variant="noir" compact /></div>
-            <div className="ck-card-main"><small>YOUR BUSINESS, ONE TAP AWAY</small><strong>Make it<br/><em>count.</em></strong></div>
-            <div className="ck-card-foot"><span>NFC ENABLED</span><span>01 / 001</span></div>
-          </div>
           <div className="ck-phone">
             <div className="ck-phone-speaker"/>
             <div className="ck-phone-screen"><div className="ck-phone-brand">DITAPAJA</div><div className="ck-phone-check"><Check size={19}/></div><b>Halaman<br/>terbuka.</b><span>Siap menuju review</span><div className="ck-phone-url">maps.google.com <ChevronRight size={11}/></div></div>
