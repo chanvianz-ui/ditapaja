@@ -16,6 +16,7 @@
 .secondary{display:inline-flex;align-items:center;gap:8px;color:#d3e0e5;text-decoration:none;font-size:13px;font-weight:650}
 .secondary:hover{color:#78f0c3}
 .visual{position:relative;min-height:440px;display:grid;place-items:center}
+.heroCard{width:min(100%,440px);box-shadow:0 30px 80px rgba(0,0,0,.42);transform:rotate(-4deg)}
 .visualAura{position:absolute;width:min(90%,440px);aspect-ratio:1;border:1px solid rgba(116,227,192,.18);border-radius:50%;box-shadow:0 0 0 42px rgba(116,227,192,.025),0 0 0 84px rgba(116,227,192,.018)}
 .visualAura:after{content:"";position:absolute;inset:14%;border:1px dashed rgba(116,227,192,.25);border-radius:50%}
 .card{position:relative;width:min(76%,340px);aspect-ratio:1.58;border-radius:18px;padding:22px 24px;background:linear-gradient(145deg,#1b2833,#080d13 70%);border:1px solid rgba(207,239,240,.25);box-shadow:0 35px 80px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.12);transform:rotate(-9deg);display:flex;flex-direction:column;justify-content:space-between}

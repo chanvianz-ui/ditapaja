@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, BarChart3, Check, Nfc, QrCode, ShieldCheck } f
 import SiteHeader from "../components/site-header";
 import ProductCarousel from "../components/product-carousel";
 import { PRODUCT_LIST } from "../lib/product-catalog";
+import CardArtwork from "../components/card-artwork";
 import styles from "./catalog-redesign.module.css";
 
 export const metadata: Metadata = {
@@ -29,15 +30,9 @@ export default function KoleksiPage() {
               <Link href="/cara-kerja" className={styles.secondary}>Pelajari cara kerja <ArrowUpRight size={15} /></Link>
             </div>
           </div>
-          <div className={styles.visual} role="img" aria-label="Visual kartu NFC DiTapAja Noir">
-            <div className={styles.visualAura} />
-            <div className={styles.card}>
-              <div className={styles.cardTop}><span className={styles.brand}>DiTap<span>Aja.</span></span><span>SMART REVIEW OBJECT</span></div>
-              <div className={styles.cardCenter}>Make it<br /><em>count.</em></div>
-              <div className={styles.cardBottom}><span>NFC + QR / NOIR 001</span><Nfc className={styles.nfc} size={24} /></div>
-            </div>
-            <div className={styles.visualLabel}><QrCode size={16} /> NFC + QR READY</div>
-            <span className={styles.visualFoot}>01 / PHYSICAL REVIEW CARD</span>
+          <div className={styles.visual}>
+            <CardArtwork variant="noir" className={styles.heroCard}/>
+            <span className={styles.visualFoot}>DITAPAJA NOIR · NFC + QR</span>
           </div>
         </div>
       </section>
