@@ -21,9 +21,9 @@ export default function CardArtwork({ variant = "noir", className = "", compact 
         className={styles.image}
         src={artwork[variant]}
         alt={"Kartu DiTapAja " + label + ": tap NFC atau scan QR untuk membuka Google Review"}
-        width={450}
-        height={450}
-        loading="lazy"
+        width={600}
+        height={600}
+        loading={compact ? "lazy" : "eager"}
         decoding="async"
         draggable={false}
       />
