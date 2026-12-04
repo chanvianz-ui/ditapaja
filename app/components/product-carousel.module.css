@@ -311,8 +311,8 @@
     padding: 12px;
     border-radius: 15px;
   }
-  .visualWrap { min-height: 205px; }
-  .productVisual { width: 88% !important; }
+  .visualWrap { min-height: 255px; }
+  .productVisual { width: min(68%, 270px) !important; }
   .productVisual :global(.dt-neo-card) { border-radius: 12px; }
   .productMeta { padding: 13px 1px 8px; }
   .productName { font-size: 22px; }
@@ -327,7 +327,7 @@
 }
 @media (max-width: 380px) {
   .slide { width: 86vw; min-width: 245px; }
-  .visualWrap { min-height: 180px; }
+  .visualWrap { min-height: 230px; }
   .productType { letter-spacing: .07em; }
   .selectedCopy p { font-size: 9px; }
 }
