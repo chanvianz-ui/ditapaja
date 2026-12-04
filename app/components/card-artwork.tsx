@@ -16,13 +16,11 @@ export default function CardArtwork({ variant = "noir", className = "", compact 
   const label = isNoir ? "Noir" : "Blanc";
 
   return (
-    <div
-      className={[`\${styles.stage}`, isNoir ? styles.noir : styles.blanc, compact ? styles.compact : "", className].filter(Boolean).join(" ")}
-    >
+    <div className={[styles.stage, isNoir ? styles.noir : styles.blanc, compact ? styles.compact : "", className].filter(Boolean).join(" ")}>
       <img
         className={styles.image}
         src={artwork[variant]}
-        alt={`Kartu DiTapAja \${label}: tap NFC atau scan QR untuk membuka Google Review`}
+        alt={"Kartu DiTapAja " + label + ": tap NFC atau scan QR untuk membuka Google Review"}
         width={450}
         height={450}
         loading="lazy"
