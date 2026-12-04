@@ -1,10 +1,6 @@
 .shell{min-height:100vh;display:grid;grid-template-columns:286px minmax(0,1fr);background:var(--dt-midnight);color:var(--dt-ink);font-family:"DM Sans",Arial,sans-serif}
 .sidebar{position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;padding:26px 18px 18px;border-right:1px solid var(--dt-line);background:linear-gradient(180deg,#0b1e32 0%,#071321 100%);z-index:30}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 10px 36px;color:var(--dt-ink);text-decoration:none;font:850 20px "Manrope",sans-serif;letter-spacing:-.07em}
-.brandMark{width:42px;height:42px;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(57,216,232,.34);border-radius:14px;background:linear-gradient(145deg,#163b55,#0a1b2c);box-shadow:0 8px 26px rgba(57,216,232,.08)}
-.brandMark i{display:block;width:3px;border-radius:4px;background:linear-gradient(var(--dt-cyan),var(--dt-mint));transform:skew(-17deg)}
-.brandMark i:nth-child(1){height:11px}.brandMark i:nth-child(2){height:21px}.brandMark i:nth-child(3){height:15px}
-.brandAccent{color:var(--dt-cyan)}
+.brand{display:flex;align-items:center;gap:8px;padding:5px 10px 36px;color:var(--dt-ink);text-decoration:none}.brandWord{display:flex;flex-direction:column;gap:3px}.brandWord b{font:950 23px/1 "Manrope",sans-serif;letter-spacing:-.075em}.brandWord small{font:650 6px/1.1 "DM Sans",sans-serif;letter-spacing:.055em;white-space:nowrap;opacity:.7}.brandWaves{display:flex;align-items:center;gap:2px;height:22px}.brandWaves i{display:block;width:5px;height:10px;border-right:2px solid currentColor;border-radius:50%;transform:rotate(-24deg)}.brandWaves i:nth-child(2){height:16px}.brandWaves i:nth-child(3){height:22px}
 .workspaceLabel,.navCaption{padding:0 12px 12px;color:var(--dt-dim);font:800 9px/1.4 "DM Sans",sans-serif;letter-spacing:1.7px;text-transform:uppercase}
 .nav{display:flex;flex-direction:column;gap:6px}
 .navLink{position:relative;min-height:49px;display:flex;align-items:center;gap:13px;padding:0 14px;border:1px solid transparent;border-radius:13px;color:var(--dt-muted);text-decoration:none;font-size:12px;font-weight:680;transition:background .18s,color .18s,border-color .18s}
