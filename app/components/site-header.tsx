@@ -22,8 +22,7 @@ const links = [
 function Brand() {
   return (
     <Link href="/" className={styles.brand} aria-label="DiTapAja — Beranda">
-      <span className={styles.brandMark} aria-hidden="true"><i/><i/><i/></span>
-      <span className={styles.brandWord}><b>DiTap<span>Aja</span><i>.</i></b></span>
+      <span className={styles.brandWord}><b>DiTapAja</b><small>TAP TO REVIEW, TAP TO REACH MORE</small></span><span className={styles.brandWaves} aria-hidden="true"><i/><i/><i/></span>
     </Link>
   );
 }
