@@ -177,33 +177,20 @@ function RememberSection() {
 
 
 function OriginStorySection() {
-  const [journey, setJourney] = useState<"before" | "ditapaja">("before");
-  const isSimpler = journey === "ditapaja";
-  const steps = isSimpler
-    ? [
-        { title: "Tap kartu atau scan QR", detail: "Pelanggan tinggal memilih cara yang paling praktis." },
-        { title: "Halaman ulasan langsung terbuka", detail: "Nggak perlu mencari profil bisnis lagi." }
-      ]
-    : [
-        { title: "Cari nama bisnis di Google", detail: "Pastikan menemukan profil yang benar." },
-        { title: "Buka profil bisnis", detail: "Lanjut mencari bagian ulasan." },
-        { title: "Cari tombol untuk memberi review", detail: "Beberapa langkah yang sering bikin niat terlewat." }
-      ];
-
   return (
     <section className="dt-origin-section" id="cerita-ditapaja" aria-labelledby="dt-origin-title">
       <div className="dt-origin-shell">
         <div className="dt-origin-copy">
           <span className="dt-origin-kicker"><i/> CERITA DI BALIK DITAPAJA</span>
           <h2 id="dt-origin-title">Niat kasih bintang,<br/><em>jangan sampai keburu hilang.</em></h2>
-          <p className="dt-origin-lead">Pelanggan sudah puas dan ingin kasih rating. Tapi harus cari bisnis di Google, buka profil, lalu menemukan tombol ulasan. Kadang, keburu lupa sebelum sempat memberi review.</p>
+          <p className="dt-origin-lead">Pelanggan bisa saja sudah puas dan ingin memberi ulasan. Tapi saat harus mencari bisnis, membuka profil, lalu menemukan tombol review, niat itu kadang terlewat begitu saja.</p>
           <div className="dt-origin-reason">
-            <span className="dt-origin-reason-mark">“</span>
-            <p><strong>Itulah kenapa DiTapAja hadir.</strong><br/>Supaya pelanggan bisa menuju halaman ulasan dengan lebih mudah, tanpa langkah yang berbelit-belit.</p>
+            <span className="dt-origin-reason-mark" aria-hidden="true">“</span>
+            <p><strong>Itulah kenapa DiTapAja hadir.</strong><br/>Kami ingin membuat jalan menuju halaman ulasan terasa lebih singkat dan praktis.</p>
           </div>
-          <p className="dt-origin-body">Dengan proses yang lebih praktis, bisnismu punya lebih banyak kesempatan mendapatkan ulasan dari pelanggan yang puas—membantu membangun kepercayaan dan meningkatkan peluang dikenal calon pelanggan.</p>
+          <p className="dt-origin-body">Cukup tap kartu atau scan QR untuk membuka tautan yang sudah kamu atur. Pelanggan jadi lebih mudah membagikan pengalaman, sementara bisnismu punya lebih banyak kesempatan mendapat ulasan dan membangun kepercayaan.</p>
           <div className="dt-origin-support">
-            <span className="dt-origin-support-label">DAN KAMU JUGA DAPAT LEBIH</span>
+            <span className="dt-origin-support-label">LEBIH DARI SEKADAR KARTU</span>
             <div className="dt-origin-feature-list">
               <span><i/> Kartu NFC + QR</span>
               <span><i/> Dashboard gratis</span>
@@ -213,40 +200,28 @@ function OriginStorySection() {
           <a className="dt-origin-cta" href="#koleksi">Temukan kartu yang cocok <ArrowUpRight size={16}/></a>
         </div>
 
-        <div className="dt-origin-interactive">
-          <div className="dt-origin-interactive-head">
-            <span className="dt-origin-panel-title">COBA BANDINGKAN</span>
-            <span className="dt-origin-panel-note">BEDANYA TERASA, KAN?</span>
-          </div>
-          <div className="dt-origin-switch" role="group" aria-label="Bandingkan proses memberi ulasan">
-            <button type="button" aria-pressed={!isSimpler} className={!isSimpler ? "is-active" : ""} onClick={() => setJourney("before")}>Cara biasa</button>
-            <button type="button" aria-pressed={isSimpler} className={isSimpler ? "is-active" : ""} onClick={() => setJourney("ditapaja")}>Pakai DiTapAja</button>
-          </div>
-          <div className={"dt-origin-flow " + (isSimpler ? "is-simpler" : "is-manual")} aria-live="polite">
-            <div className="dt-origin-flow-top">
-              <span className="dt-origin-flow-icon">{isSimpler ? <Nfc size={20}/> : <Search size={20}/>}</span>
-              <div><small>{isSimpler ? "DENGAN DITAPAJA" : "TANPA DITAPAJA"}</small><strong>{isSimpler ? "Langsung menuju halaman ulasan." : "Ada beberapa langkah yang perlu dilalui."}</strong></div>
-            </div>
-            <ol className="dt-origin-steps">
-              {steps.map((step, index) => (
-                <li key={step.title}>
-                  <span className="dt-origin-step-number">{isSimpler ? <Check size={14}/> : index + 1}</span>
-                  <span><strong>{step.title}</strong><small>{step.detail}</small></span>
-                </li>
-              ))}
-            </ol>
-            <div className="dt-origin-flow-result">
-              <span className="dt-origin-result-icon">{isSimpler ? <Check size={16}/> : <span>…</span>}</span>
-              <span>{isSimpler ? "Lebih sedikit hambatan untuk mulai review." : "Niat memberi ulasan bisa saja terlewat."}</span>
+        <div className="dt-origin-visual" aria-label="Ilustrasi halaman ulasan pelanggan">
+          <div className="dt-origin-visual-orbit dt-origin-orbit-one"/>
+          <div className="dt-origin-visual-orbit dt-origin-orbit-two"/>
+          <div className="dt-origin-visual-glow"/>
+          <div className="dt-origin-visual-caption"><span><i/> THE MOMENT THAT MATTERS</span><small>MAKE FEEDBACK FEEL EFFORTLESS</small></div>
+          <div className="dt-origin-review-card">
+            <div className="dt-origin-review-top"><span className="dt-origin-review-mark">D.</span><span>YOUR CUSTOMER EXPERIENCE</span><span className="dt-origin-review-dots"><i/><i/><i/></span></div>
+            <div className="dt-origin-review-content">
+              <span className="dt-origin-review-eyebrow">A GOOD MOMENT, SHARED</span>
+              <h3>Pengalaman baik<br/><em>layak diceritakan.</em></h3>
+              <p>Beri pelanggan cara yang lebih mudah untuk menyampaikan kesan mereka.</p>
+              <div className="dt-origin-review-stars" aria-label="Contoh tampilan lima bintang">★★★★★</div>
+              <div className="dt-origin-review-divider"/>
+              <div className="dt-origin-review-action"><span><i/> REVIEW YOUR VISIT</span><ArrowUpRight size={17}/></div>
             </div>
           </div>
-          <p className="dt-origin-footnote">DiTapAja mempermudah akses ke halaman ulasan. Rating dan isi review tetap sepenuhnya ditentukan pelanggan.</p>
+          <div className="dt-origin-visual-foot"><span>ONE TAP CLOSER</span><span>TO A GOOD REVIEW <i>↗</i></span></div>
         </div>
       </div>
     </section>
   );
 }
-
 function HomeMotionController() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".dt-home-rebuild");
