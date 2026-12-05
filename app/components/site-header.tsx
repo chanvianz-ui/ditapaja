@@ -22,7 +22,7 @@ const links = [
 function Brand() {
   return (
     <Link href="/" className={styles.brand} aria-label="DiTapAja — Beranda">
-      <img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja — Tap to review, tap to reach more" width="300" height="74" />
+      <img className={styles.wordmark} src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" decoding="async" />
     </Link>
   );
 }
