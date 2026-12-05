@@ -12,7 +12,7 @@ import {
   Loader2,
   CheckCircle2,
 } from "lucide-react";
-import CardArtwork from "../../../../components/card-artwork";
+import CardArtwork from "../../../components/card-artwork";
 import { supabase } from "../../../../lib/supabase";
 
 function isGoogleMapsUrl(value: string) {
