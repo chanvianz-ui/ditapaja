@@ -73,3 +73,8 @@
 @media(max-width:780px){.page{padding:25px 16px 38px}.intro{margin:34px 0 24px}.workspace{grid-template-columns:1fr}.formPanel{border-right:0;border-bottom:1px solid rgba(111,205,215,.14)}.sideVisual{min-height:245px}.sideCopy{padding:23px 25px 27px}}
 @media(max-width:420px){.page{padding-inline:13px}.intro h1{font-size:43px}.formPanel{padding:23px 18px}.panelStatus{font-size:7px}.sideVisual{min-height:220px}.footer{font-size:7px;letter-spacing:.09em}}
 @media(prefers-reduced-motion:reduce){.orbitOne,.orbitTwo,.cardMock,.spinner{animation:none!important}.primaryButton,.secondaryButton,.backLink{transition:none}}
+
+.activationCard{position:relative;z-index:1;width:min(76%,320px);transform:rotate(-6deg);filter:drop-shadow(0 25px 32px rgba(0,0,0,.38));animation:cardFloat 5.5s ease-in-out infinite}
+.activationCard>div{width:100%}
+@media(max-width:780px){.activationCard{width:min(68%,280px)}}
+@media(prefers-reduced-motion:reduce){.activationCard{animation:none!important}}

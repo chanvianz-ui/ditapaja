@@ -1,6 +1,7 @@
 "use client";
 
 import SiteHeader from "../components/site-header";
+import CardArtwork from "../components/card-artwork";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -136,11 +137,7 @@ export default function ActivateCardPage() {
             <aside className={styles.sidePanel}>
               <div className={styles.sideVisual}>
                 <div className={`${styles.orbit} ${styles.orbitOne}`} aria-hidden="true" /><div className={`${styles.orbit} ${styles.orbitTwo}`} aria-hidden="true" />
-                <div className={styles.cardMock}>
-                  <span className={styles.cardBrand}><i /><i /><i /> DiTapAja</span>
-                  <div><small>YOUR BUSINESS</small><strong>ONE TAP<br /><em>AWAY.</em></strong></div>
-                  <span className={styles.cardFoot}><span>NFC + QR READY</span><span>DTJ®</span></span>
-                </div>
+                <div className={styles.activationCard}><CardArtwork variant="noir" /></div>
                 
               </div>
               <div className={styles.sideCopy}>
