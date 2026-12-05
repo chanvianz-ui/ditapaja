@@ -151,7 +151,7 @@ export default function SiteHeader() {
           </div>
           <div className="dt-v3-mobile-actions">
             <Link href="/koleksi" className="dt-v3-mobile-shop">Koleksi <ArrowUpRight size={14}/></Link>
-            <button ref={triggerRef} type="button" onClick={openDrawer} aria-label="Buka navigasi" aria-expanded={open} aria-controls="dt-v3-mobile-menu"><Menu size={20}/></button>
+            <button ref={triggerRef} className="dt-v3-menu-trigger" type="button" onClick={openDrawer} aria-label="Buka navigasi" aria-haspopup="dialog" aria-expanded={open} aria-controls="dt-v3-mobile-menu"><Menu size={20}/></button>
           </div>
         </div>
       </header>
@@ -197,19 +197,19 @@ export default function SiteHeader() {
             <div className={styles.quickActions}>
               <Link className={styles.activateAction} href="/activate" onClick={closeOnNavigate}>
                 <span className={styles.actionIcon}><Nfc size={21}/></span>
-                <span className={styles.actionCopy}><small>SUDAH PUNYA KARTU?</small><strong>Aktivasi kartu</strong></span>
+                <span className={styles.actionCopy}><strong>Aktivasi kartu</strong></span>
                 <ArrowUpRight size={18}/>
               </Link>
               {authenticated ? (
                 <Link className={styles.loginAction} href="/dashboard" onClick={closeOnNavigate}>
                   <span className={styles.actionIcon}><LayoutDashboard size={19}/></span>
-                  <span className={styles.actionCopy}><small>AREA PERSONAL</small><strong>Dashboard</strong></span>
+                  <span className={styles.actionCopy}><strong>Dashboard</strong></span>
                   <ArrowUpRight size={17}/>
                 </Link>
               ) : (
                 <Link className={styles.loginAction} href="/login" onClick={closeOnNavigate}>
                   <span className={styles.actionIcon}><LogIn size={19}/></span>
-                  <span className={styles.actionCopy}><small>SUDAH TERDAFTAR?</small><strong>Masuk akun</strong></span>
+                  <span className={styles.actionCopy}><strong>Masuk akun</strong></span>
                   <ArrowUpRight size={17}/>
                 </Link>
               )}
