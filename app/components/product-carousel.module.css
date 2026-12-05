@@ -24,24 +24,7 @@
   letter-spacing: .18em;
 }
 
-.helper { display: none; }
-
-.counter {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #8faabd;
-  font: 700 10px "DM Sans", sans-serif;
-  letter-spacing: .12em;
-  font-variant-numeric: tabular-nums;
-}
-
-.counter strong { color: #f2fbff; font-size: 14px; }
-.counter span {
-  width: 22px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--cyan), var(--mint));
-}
+.helper, .counter { display: none; }
 
 .navigation {
   display: flex;
@@ -289,12 +272,10 @@
   background: rgba(29,111,143,.42);
 }
 
-.selectedRow { display: none; }
-.selectedCopy { display: none; }
+.selectedRow, .selectedCopy { display: none; }
 
 @media (max-width: 760px) {
   .topline { margin-bottom: 5px; }
-  .counter { font-size: 9px; }
   .controls { gap: 7px; }
   .controls button { width: 38px; height: 38px; }
   .viewport { padding: 8px 0 17px; }
