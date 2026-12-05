@@ -108,3 +108,32 @@
 /* Official DiTapAja wordmark asset */
 .brand img{display:block;width:clamp(138px,15vw,178px);height:auto;max-height:42px;object-fit:contain}
 @media(max-width:560px){.brand img{width:145px;max-height:38px}}
+
+
+/* Header and drawer refinement: compact, stable, and safe on short mobile screens. */
+.panel{
+  width:min(388px,calc(100vw - 18px));
+  padding-inline:clamp(18px,4vw,26px);
+  border-radius:22px 0 0 22px;
+}
+.top{min-height:54px;padding-bottom:14px;border-bottom:1px solid rgba(145,190,218,.12)}
+.nav{gap:6px;padding:clamp(18px,4vh,34px) 0 20px}
+.navLink{min-height:58px;grid-template-columns:40px minmax(0,1fr) 22px;padding-inline:10px}
+.navLink strong{font-size:16px;letter-spacing:-.025em}
+.quickActions{gap:9px;padding-top:16px}
+.activateAction,.loginAction{min-height:64px;padding:10px 13px;border-radius:13px}
+.actionCopy{gap:0}
+.actionCopy strong{font-size:14px}
+.footer{padding-top:16px}
+.close{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+@media(max-width:420px){
+  .panel{width:min(370px,calc(100vw - 12px));padding-left:17px;padding-right:17px;border-radius:18px 0 0 18px}
+  .navLink{min-height:55px}
+}
+@media(max-height:700px){
+  .panel{overflow-y:auto}
+  .nav{padding-top:12px;padding-bottom:12px}
+  .navLink{min-height:48px}
+  .quickActions{padding-top:10px}
+  .activateAction,.loginAction{min-height:54px}
+}
