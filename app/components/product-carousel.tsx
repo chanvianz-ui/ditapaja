@@ -51,9 +51,11 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     if (!slide) return;
 
     setActiveIndex(next);
-    const left = slide.offsetLeft - (viewport.clientWidth - slide.offsetWidth) / 2;
+    const slideRect = slide.getBoundingClientRect();
+    const viewportRect = viewport.getBoundingClientRect();
+    const left = viewport.scrollLeft + slideRect.left + slideRect.width / 2 - (viewportRect.left + viewport.clientWidth / 2);
     viewport.scrollTo({
-      left,
+      left: Math.max(0, Math.min(viewport.scrollWidth - viewport.clientWidth, left)),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }, [products.length]);
@@ -61,13 +63,14 @@ export default function ProductCarousel({ products }: { products: readonly Produ
   const updateActiveSlide = useCallback(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    const center = viewport.scrollLeft + viewport.clientWidth / 2;
+    const center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
     const slides = viewport.querySelectorAll<HTMLElement>("[data-slide-index]");
     let nearest = 0;
     let distance = Number.POSITIVE_INFINITY;
 
     slides.forEach((slide) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const rect = slide.getBoundingClientRect();
+      const slideCenter = rect.left + rect.width / 2;
       const nextDistance = Math.abs(slideCenter - center);
       if (nextDistance < distance) {
         distance = nextDistance;
