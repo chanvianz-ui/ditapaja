@@ -7,7 +7,6 @@ import {
   ChevronRight, Link2, Nfc, QrCode, Smartphone, Store, Star,
 } from "lucide-react";
 import SiteHeader from "../components/site-header";
-import CardArtwork from "../components/card-artwork";
 import styles from "./cara-kerja-experience.module.css";
 
 const steps = [
@@ -46,14 +45,14 @@ function StepVisual({ active }: { active: number }) {
       <div className={styles.visualGrid} />
       {active === 0 && (
         <>
-          <div className={styles.setupCard}><CardArtwork variant="noir" compact /></div>
+          
           <div className={styles.setupPin}><Store size={17}/><span>MEJA KASIR</span><i/></div>
           <div className={styles.visualHint}>Letakkan di area yang terlihat</div>
         </>
       )}
       {active === 1 && (
         <>
-          <div className={styles.tapCard}><CardArtwork variant="noir" compact /></div>
+          
           <div className={styles.tapPhone}><div className={styles.phoneSpeaker}/><div className={styles.phoneScreen}><span>DiTapAja</span><div className={styles.phoneNfc}><Nfc size={35}/></div><b>Tap to open</b><small>NFC DETECTED</small></div></div>
           <div className={styles.signal}><i/><i/><i/></div>
           <div className={styles.visualHint}>NFC atau scan QR</div>
@@ -102,9 +101,7 @@ export default function CaraKerjaExperience() {
             <div className={styles.heroMeta}><span><Nfc size={15}/> NFC</span><span><QrCode size={15}/> QR CODE</span><span><Smartphone size={15}/> TANPA APLIKASI</span></div>
           </div>
           <div className={styles.heroVisual}>
-            <div className={styles.heroCard}><CardArtwork variant="noir" /></div>
-            <div className={styles.heroLabel}><span className={styles.liveDot}/><span><b>NOIR EDITION</b><small>NFC + QR READY</small></span></div>
-            <div className={styles.heroStamp}>TAP<br/><em>TO</em><br/>REVIEW</div>
+            <div className={styles.heroSignalPanel}><div className={styles.heroSignalTop}><span>DITAPAJA / ACCESS</span><i /></div><div className={styles.heroSignalMain}><div className={styles.heroSignalNfc}><Nfc size={76} strokeWidth={1.25}/></div><div className={styles.heroSignalDivider}><span>OR</span></div><div className={styles.heroSignalQr}><QrCode size={66} strokeWidth={1.35}/></div></div><div className={styles.heroSignalBottom}><b>TAP OR SCAN</b><span>ONE STEP TO GOOGLE REVIEW</span></div></div><div className={styles.heroLabel}><span className={styles.liveDot}/><span><b>NFC + QR ACCESS</b><small>NO APP REQUIRED</small></span></div><div className={styles.heroStamp}>TAP<br/><em>OR</em><br/>SCAN</div>
           </div>
         </div>
         <div className={styles.heroBottom}><span>01 — 04 / THE EXPERIENCE</span><span>SCROLL TO EXPLORE <ArrowDown size={13}/></span></div>

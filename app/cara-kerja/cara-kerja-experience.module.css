@@ -167,3 +167,14 @@
  .productCardName small{font-size:6px}
  .productCardMethods span{padding:5px;font-size:7px}
 }
+
+.heroSignalPanel{position:relative;width:min(84%,440px);aspect-ratio:1.08/1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,38px);border:1px solid rgba(155,220,232,.2);border-radius:30px;background:linear-gradient(145deg,rgba(20,53,76,.96),rgba(5,18,32,.98) 72%);box-shadow:0 35px 85px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transform:rotate(-4deg);overflow:hidden}
+.heroSignalPanel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(48,207,224,.18),transparent 52%);pointer-events:none}
+.heroSignalTop,.heroSignalBottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heroSignalTop{color:rgba(205,234,241,.55);font-size:9px;font-weight:850;letter-spacing:.2em}.heroSignalTop i{width:7px;height:7px;border-radius:50%;background:#91ebc8;box-shadow:0 0 13px rgba(145,235,200,.8)}
+.heroSignalMain{position:relative;z-index:1;display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;justify-items:center;color:#dffaff}
+.heroSignalNfc,.heroSignalQr{display:grid;place-items:center;width:100%;aspect-ratio:1;border:1px solid rgba(145,235,200,.22);border-radius:24px;background:rgba(145,235,200,.055);color:#91ebc8}
+.heroSignalDivider{height:78%;display:grid;place-items:center;border-left:1px solid rgba(191,225,232,.2);border-right:1px solid rgba(191,225,232,.2);padding:0 8px}.heroSignalDivider span{font-size:9px;font-weight:900;letter-spacing:.16em;color:rgba(215,239,244,.55)}
+.heroSignalQr{border-color:rgba(191,225,232,.2);background:rgba(255,255,255,.045);color:#eafcff}
+.heroSignalBottom{align-items:flex-end}.heroSignalBottom b{font-size:clamp(14px,2vw,19px);font-weight:950;letter-spacing:.1em;color:#fff}.heroSignalBottom span{max-width:110px;text-align:right;font-size:8px;line-height:1.5;font-weight:800;letter-spacing:.12em;color:rgba(205,234,241,.58)}
+@media(max-width:640px){.heroSignalPanel{width:min(78%,350px);padding:21px;border-radius:23px}.heroSignalNfc,.heroSignalQr{border-radius:17px}.heroSignalNfc svg{width:55px;height:55px}.heroSignalQr svg{width:48px;height:48px}.heroSignalBottom b{font-size:13px}.heroSignalBottom span{font-size:7px}}

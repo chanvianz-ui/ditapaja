@@ -12,7 +12,6 @@ import {
   Loader2,
   CheckCircle2,
 } from "lucide-react";
-import CardArtwork from "../../../components/card-artwork";
 import { supabase } from "../../../../lib/supabase";
 
 function isGoogleMapsUrl(value: string) {
@@ -192,7 +191,7 @@ export default function NewCardPage() {
               bisnis kamu. Setiap kartu mendapatkan kode unik.
             </p>
           </div>
-          <div className="dt-card-create-steps mt-10 grid gap-0 overflow-hidden"><div className="flex items-center gap-4 border-b border-white/10 py-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">01</span><span><strong className="block text-sm text-white">Identitas kartu</strong><small className="text-xs text-white/55">Beri nama agar mudah dikenali</small></span></div><div className="flex items-center gap-4 border-b border-white/10 py-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">02</span><span><strong className="block text-sm text-white">Tujuan review</strong><small className="text-xs text-white/55">Hubungkan ke Google Review</small></span></div><div className="flex items-center gap-4 py-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">03</span><span><strong className="block text-sm text-white">Verifikasi & simpan</strong><small className="text-xs text-white/55">Pastikan tautan sudah benar</small></span></div></div><div className="mt-8 hidden lg:block"><CardArtwork variant="noir" compact /></div>
+          <div className="dt-card-create-steps mt-10 grid gap-0 overflow-hidden"><div className="flex items-center gap-4 border-b border-white/10 py-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">01</span><span><strong className="block text-sm text-white">Identitas kartu</strong><small className="text-xs text-white/55">Beri nama agar mudah dikenali</small></span></div><div className="flex items-center gap-4 border-b border-white/10 py-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">02</span><span><strong className="block text-sm text-white">Tujuan review</strong><small className="text-xs text-white/55">Hubungkan ke Google Review</small></span></div><div className="flex items-center gap-4 py-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-white">03</span><span><strong className="block text-sm text-white">Verifikasi & simpan</strong><small className="text-xs text-white/55">Pastikan tautan sudah benar</small></span></div></div>
           </section>
 
           <form onSubmit={handleSubmit} className="dt-card-create-form space-y-7 rounded-[28px] p-5 sm:p-8">

@@ -50,6 +50,12 @@ export default function CardArtwork({ variant = "noir", className = "", compact 
         if (i >= w) add(i - w);
         if (i < count - w) add(i + w);
       }
+      // Remove the legacy Powered by lockup below the physical card.
+      const cardBottom = Math.floor(h * 0.93);
+      for (let y = cardBottom; y < h; y++) {
+        const rowStart = y * w * 4;
+        for (let x = 0; x < w; x++) px[rowStart + x * 4 + 3] = 0;
+      }
       ctx.putImageData(frame, 0, 0);
       setBackgroundRemoved(true);
     };
