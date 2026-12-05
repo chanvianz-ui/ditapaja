@@ -604,3 +604,159 @@
   .productInfoLink{transition:none}
   .active .productVisual{transform:none}
 }
+
+
+/* Spacious centered edition presentation. Keep the card as the single focal point. */
+.catalog{max-width:100%;margin-inline:auto}
+.topline{align-items:flex-end;margin-bottom:22px}
+.helper{font-size:12px;line-height:1.6}
+.counter{font-size:10px}
+.navigation{justify-content:flex-end;margin:0 0 12px}
+.progress{display:none}
+.controls{gap:9px}
+.controls button{width:42px;height:42px}
+.viewport{padding:24px 1px 34px;scroll-padding-inline:calc((100% - min(76vw,760px))/2)}
+.track{
+  align-items:center;
+  gap:clamp(22px,3vw,40px);
+  padding-inline:max(0px,calc((100% - min(76vw,760px))/2));
+}
+.slide{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0;
+  width:min(76vw,760px);
+  min-width:290px;
+  max-width:760px;
+  padding:clamp(22px,3.4vw,38px);
+  border-radius:26px;
+  overflow:visible;
+  background:linear-gradient(155deg,rgba(15,37,56,.72),rgba(5,20,34,.84));
+  border-color:rgba(135,190,210,.12);
+}
+.slide.active{
+  background:linear-gradient(155deg,rgba(16,43,63,.82),rgba(5,20,34,.9));
+  border-color:rgba(49,213,232,.3);
+  box-shadow:0 24px 65px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.productButton{width:100%;max-width:660px;text-align:center}
+.visualWrap{
+  width:100%;
+  min-height:clamp(310px,39vw,430px);
+  display:grid;
+  place-items:center;
+  padding:clamp(24px,4vw,44px);
+  border:0;
+  border-radius:20px;
+  background:radial-gradient(ellipse at 50% 54%,rgba(49,213,232,.13),transparent 58%);
+}
+.visualWrap:before,.visualWrap:after{display:none}
+.visualBlanc{
+  background:radial-gradient(ellipse at 50% 54%,rgba(36,128,160,.11),transparent 59%);
+}
+.productVisualFrame{
+  display:grid;
+  place-items:center;
+  width:100%;
+  max-width:560px;
+  margin:auto;
+}
+.productVisual{
+  width:min(100%,540px)!important;
+  max-width:540px;
+  margin:0!important;
+  filter:drop-shadow(0 30px 35px rgba(0,0,0,.34));
+  transform:translateZ(0);
+  transition:transform .45s cubic-bezier(.2,.75,.2,1),filter .45s ease;
+}
+.active .productVisual{
+  transform:translateY(-5px) scale(1.025);
+  filter:drop-shadow(0 38px 42px rgba(0,0,0,.38));
+}
+.productVisual :global(.dt-neo-card){border-radius:18px}
+.productInfo{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:5px 12px 4px;
+  text-align:center;
+}
+.productInfoName{
+  margin:0;
+  color:#f4faff;
+  font:850 clamp(28px,3.6vw,40px)/1.05 Manrope,sans-serif;
+  letter-spacing:-.065em;
+}
+.productInfoStatus{
+  margin:0;
+  color:#91c6d2;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.17em;
+}
+.productInfoStatus i{display:none}
+.productInfoPrice{
+  margin-top:3px;
+  color:#e8f5fa;
+  font-size:15px;
+  font-weight:750;
+  letter-spacing:-.025em;
+}
+.productInfoLink{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  margin-top:8px;
+  padding:0 20px;
+  border:1px solid rgba(82,205,220,.34);
+  border-radius:999px;
+  background:rgba(36,111,153,.16);
+  color:#b9f3f2;
+  font-size:11px;
+  font-weight:800;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.productInfoLink:hover{transform:translateY(-2px);background:rgba(49,213,232,.13);border-color:rgba(49,213,232,.65)}
+.comingSoonOverlay{border-radius:16px}
+@media(max-width:760px){
+  .topline{margin-bottom:16px}
+  .helper{max-width:230px;font-size:10px}
+  .navigation{margin-bottom:7px}
+  .controls button{width:38px;height:38px}
+  .viewport{padding:12px 0 24px}
+  .track{gap:13px;padding-inline:7vw}
+  .slide{
+    width:86vw;
+    min-width:260px;
+    padding:17px 15px 20px;
+    border-radius:21px;
+  }
+  .visualWrap{
+    min-height:clamp(245px,72vw,330px);
+    padding:18px 10px;
+    border-radius:15px;
+  }
+  .productVisual{width:min(100%,410px)!important}
+  .active .productVisual{transform:translateY(-2px) scale(1.015)}
+  .productInfo{gap:8px;padding:5px 4px 0}
+  .productInfoName{font-size:30px}
+  .productInfoStatus{font-size:8px}
+  .productInfoPrice{font-size:14px}
+  .productInfoLink{min-height:42px;margin-top:6px}
+}
+@media(max-width:380px){
+  .track{padding-inline:6vw}
+  .slide{width:88vw;min-width:248px;padding:14px 12px 17px}
+  .visualWrap{min-height:238px}
+  .productInfoName{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  .productVisual,.productInfoLink{transition:none!important}
+  .active .productVisual{transform:none}
+}
