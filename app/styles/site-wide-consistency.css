@@ -210,3 +210,42 @@ body{
 .dt-order-hero-art .dt-order-art-caption { display: block; margin-top: 16px; }
 .dt-order-product-visual { width: min(100%, 190px); aspect-ratio: 1; overflow: hidden; }
 .dt-order-product-visual > div { width: 100%; height: 100%; }
+
+
+/* Public header + hamburger: preserve the desktop nav until it no longer fits. */
+.dt-v3-header{isolation:isolate}
+.dt-v3-header-inner{min-width:0}
+.dt-v3-brand{min-width:0;flex:0 1 auto}
+.dt-v3-brand img{display:block;width:clamp(132px,14vw,172px);max-width:100%;height:auto;object-fit:contain}
+.dt-v3-nav{flex:1 1 auto;min-width:0}
+.dt-v3-header-actions{flex:0 0 auto}
+.dt-v3-menu-trigger{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  padding:0!important;border:1px solid rgba(145,190,218,.25)!important;
+  border-radius:12px!important;background:linear-gradient(145deg,#122b43,#091827)!important;
+  color:#39d8e8!important;cursor:pointer!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 7px 20px rgba(0,0,0,.18)!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease!important;
+}
+.dt-v3-menu-trigger:hover{border-color:rgba(57,216,232,.62)!important;background:#12334a!important;transform:translateY(-1px)}
+.dt-v3-menu-trigger:active{transform:scale(.96)!important}
+.dt-v3-menu-trigger:focus-visible{outline:2px solid #39d8e8!important;outline-offset:3px!important}
+.dt-v3-mobile-actions{flex:0 0 auto;align-items:center;gap:9px}
+.dt-v3-mobile-shop{min-height:40px!important;padding-inline:13px!important}
+@media(max-width:900px){
+  .dt-v3-header{width:calc(100% - 28px)!important}
+  .dt-v3-header-inner{min-height:64px!important;padding-inline:16px!important}
+  .dt-v3-nav,.dt-v3-header-actions{display:none!important}
+  .dt-v3-mobile-actions{display:flex!important}
+}
+@media(max-width:760px){
+  .dt-v3-header{width:calc(100% - 20px)!important;top:7px!important;margin:7px auto 0!important}
+  .dt-v3-header-inner{min-height:60px!important;padding-inline:12px!important;gap:10px!important}
+  .dt-v3-brand img{width:clamp(126px,38vw,150px);max-height:38px}
+  .dt-v3-mobile-shop{min-height:38px!important;padding-inline:11px!important;font-size:9px!important}
+  .dt-v3-menu-trigger{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}
+}
+@media(max-width:350px){
+  .dt-v3-mobile-shop{display:none!important}
+}
