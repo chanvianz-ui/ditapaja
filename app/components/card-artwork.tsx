@@ -32,7 +32,16 @@ export default function CardArtwork({ variant = "noir", className = "", compact 
       canvas.width = w; canvas.height = h; ctx.drawImage(image, 0, 0);
       const frame = ctx.getImageData(0, 0, w, h), px = frame.data;
       const corner = [px[0], px[1], px[2], px[3]];
-      if (corner[3] === 0) { setBackgroundRemoved(true); return; }
+      if (corner[3] === 0) {
+        const cardBottom = Math.floor(h * 0.93);
+        for (let y = cardBottom; y < h; y++) {
+          const rowStart = y * w * 4;
+          for (let x = 0; x < w; x++) px[rowStart + x * 4 + 3] = 0;
+        }
+        ctx.putImageData(frame, 0, 0);
+        setBackgroundRemoved(true);
+        return;
+      }
       const matches = (i: number) => {
         const p = i * 4, t = variant === "blanc" ? 34 : 42;
         return px[p + 3] > 0 && Math.abs(px[p] - corner[0]) <= t && Math.abs(px[p + 1] - corner[1]) <= t && Math.abs(px[p + 2] - corner[2]) <= t;
