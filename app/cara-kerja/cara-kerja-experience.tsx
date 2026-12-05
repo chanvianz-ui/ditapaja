@@ -37,6 +37,24 @@ const steps = [
   },
 ];
 
+function ProductCardShowcase({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={compact ? styles.productCardCompact : styles.productCard}>
+      <div className={styles.productCardTop}>
+        <span className={styles.productCardBrand}>DiTapAja<span>®</span></span>
+        <span className={styles.productCardEdition}><i/> NOIR EDITION</span>
+      </div>
+      <div className={styles.productCardArtwork}>
+        <CardArtwork variant="noir" />
+      </div>
+      <div className={styles.productCardBottom}>
+        <div className={styles.productCardName}><b>Review Card</b><small>MAKE EVERY EXPERIENCE COUNT</small></div>
+        <div className={styles.productCardMethods}><span><Nfc size={13}/> NFC</span><span><QrCode size={13}/> QR</span></div>
+      </div>
+    </div>
+  );
+}
+
 function StepVisual({ active }: { active: number }) {
   const step = steps[active];
   return (
@@ -45,14 +63,14 @@ function StepVisual({ active }: { active: number }) {
       <div className={styles.visualGrid} />
       {active === 0 && (
         <>
-          <div className={styles.setupCard}><CardArtwork variant="noir" /></div>
+          <div className={styles.setupCard}><ProductCardShowcase compact /></div>
           <div className={styles.setupPin}><Store size={17}/><span>MEJA KASIR</span><i/></div>
           <div className={styles.visualHint}>Letakkan di area yang terlihat</div>
         </>
       )}
       {active === 1 && (
         <>
-          <div className={styles.tapCard}><CardArtwork variant="noir" /></div>
+          <div className={styles.tapCard}><ProductCardShowcase compact /></div>
           <div className={styles.tapPhone}><div className={styles.phoneSpeaker}/><div className={styles.phoneScreen}><span>DiTapAja</span><div className={styles.phoneNfc}><Nfc size={35}/></div><b>Tap to open</b><small>NFC DETECTED</small></div></div>
           <div className={styles.signal}><i/><i/><i/></div>
           <div className={styles.visualHint}>NFC atau scan QR</div>
@@ -101,7 +119,7 @@ export default function CaraKerjaExperience() {
             <div className={styles.heroMeta}><span><Nfc size={15}/> NFC</span><span><QrCode size={15}/> QR CODE</span><span><Smartphone size={15}/> TANPA APLIKASI</span></div>
           </div>
           <div className={styles.heroVisual}>
-            <div className={styles.heroCard}><CardArtwork variant="noir"/></div>
+            <div className={styles.heroCard}><ProductCardShowcase /></div>
             <div className={styles.heroLabel}><span className={styles.liveDot}/><span><b>NOIR EDITION</b><small>NFC + QR READY</small></span></div>
             <div className={styles.heroStamp}>TAP<br/><em>TO</em><br/>REVIEW</div>
           </div>

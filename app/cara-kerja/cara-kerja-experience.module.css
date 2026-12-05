@@ -122,3 +122,48 @@
 @media(max-width:900px){.hero{min-height:0;padding-top:35px}.heroInner{grid-template-columns:1fr .9fr;gap:20px;min-height:560px}.hero h1{font-size:clamp(48px,7vw,68px)}.heroVisual{min-height:410px}.heroStamp{right:0}.sectionHeading{align-items:start;flex-direction:column;gap:17px}.sectionHeading>p{max-width:560px}.panel{grid-template-columns:.85fr 1.15fr;gap:18px}.visual{min-height:330px}.stepText{font-size:10px}.dual{grid-template-columns:1fr 1fr}.dualIntro{grid-column:1/-1}.dualIntro>p{max-width:650px}}
 @media(max-width:640px){.hero{padding:30px 19px 0}.heroInner{grid-template-columns:1fr;gap:0;min-height:0}.heroCopy{padding:35px 0 0}.eyebrow{font-size:9px}.eyebrow span{margin-left:auto;font-size:8px}.hero h1{margin:25px 0 17px;font-size:clamp(47px,13vw,65px)}.heroCopy>p{font-size:14px;line-height:1.75}.heroActions{gap:18px;margin-top:25px}.primary{padding:14px 15px}.heroMeta{gap:13px;margin-top:29px;padding-top:15px}.heroMeta span{font-size:8px}.heroVisual{min-height:330px;margin-top:5px}.heroCard{width:min(76%,330px)}.heroLabel{left:0;bottom:10%;padding:9px 11px}.heroStamp{right:1%;top:12%;font-size:10px}.heroBottom{padding:14px 0;font-size:8px}.flow{padding:67px 17px 54px}.sectionHeading{gap:13px;margin-bottom:27px}.sectionHeading h2{font-size:clamp(37px,10vw,49px)}.sectionHeading>p{font-size:12px}.workspace{padding:10px;border-radius:15px}.stepRail{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-bottom:10px}.stepButton,.activeStep{justify-content:center;flex-direction:column;gap:5px;padding:10px 3px;border-radius:8px}.stepNumber{font-size:9px}.stepText{font-size:9px;text-align:center;white-space:normal;line-height:1.25}.stepButton>svg:not(.stepArrow),.activeStep>svg:not(.stepArrow){width:15px;height:15px}.stepArrow{display:none}.panel{grid-template-columns:1fr;gap:22px;padding:22px 5px 15px}.panelIcon{width:40px;height:40px;margin:18px 0 13px}.panelCopy h3{font-size:29px}.panelCopy>p{font-size:12px;line-height:1.8}.panelNote{font-size:11px;margin-top:17px}.panelNav{margin-top:21px}.visual{min-height:290px;border-radius:12px}.setupCard{width:min(62%,235px)}.tapCard{left:5%;width:43%}.tapPhone{right:13%;width:95px;height:190px}.signal{left:43%}.browser{width:79%}.reviewPanel{width:75%;padding:21px}.dashboardBadge{right:2%;bottom:13%;padding:10px}.visualHint{left:14px;bottom:13px;font-size:9px}.flowFoot{flex-wrap:wrap;gap:9px 17px;margin-top:14px;font-size:8px}.dual{grid-template-columns:1fr;padding:55px 18px;gap:10px}.dualIntro{padding:0 0 12px}.dualIntro h2{font-size:clamp(34px,9vw,44px)}.dualIntro>p{font-size:12px}.dualCard{padding:22px}.dualIcon{margin-bottom:18px}.access{grid-template-columns:1fr;gap:25px;padding:59px 18px}.access h2{font-size:43px}.accessOptions article{padding:17px}.close{grid-template-columns:1fr;gap:25px;padding:63px 19px}.close h2{font-size:clamp(43px,11vw,57px)}.close>div:last-child>p{font-size:12px}.footer{flex-wrap:wrap;gap:14px;padding:20px 18px}.footerBrand img{width:125px}.footer>span{margin-left:auto;font-size:9px}.footer>div{width:100%;margin:5px 0 0;gap:19px}}
 @media(prefers-reduced-motion:reduce){.page *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Product presentation: artwork is framed as a real DiTapAja product, not a floating image. */
+.productCard,.productCardCompact{position:relative;display:flex;flex-direction:column;width:100%;padding:clamp(12px,2vw,19px);border:1px solid rgba(166,218,229,.2);border-radius:17px;background:linear-gradient(145deg,rgba(20,48,65,.98),rgba(7,20,32,.99) 72%);box-shadow:0 28px 65px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);overflow:hidden}
+.productCard:before,.productCardCompact:before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 30%,transparent 75%,rgba(66,217,232,.05))}
+.productCardTop,.productCardBottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.productCardBrand{color:#f4fbfc;font-size:14px;font-weight:950;letter-spacing:-.06em}
+.productCardBrand>span{margin-left:2px;color:var(--mint);font-size:8px;vertical-align:top}
+.productCardEdition{display:flex;align-items:center;gap:7px;color:#a9c4ce;font-size:8px;font-weight:900;letter-spacing:.13em;white-space:nowrap}
+.productCardEdition i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(145,235,200,.8)}
+.productCardArtwork{position:relative;z-index:1;width:100%;margin:9px auto 7px;overflow:hidden;border-radius:9px}
+.productCardArtwork>div{width:100%}
+.productCardBottom{padding-top:12px;border-top:1px solid rgba(166,218,229,.13)}
+.productCardName b,.productCardName small{display:block}
+.productCardName b{color:#f0f8fa;font-size:12px;letter-spacing:-.02em}
+.productCardName small{margin-top:4px;color:#819cab;font-size:7px;font-weight:800;letter-spacing:.11em}
+.productCardMethods{display:flex;gap:6px}
+.productCardMethods span{display:flex;align-items:center;gap:4px;padding:6px 7px;border:1px solid rgba(145,235,200,.2);border-radius:6px;color:#bcebdc;font-size:8px;font-weight:900;letter-spacing:.06em}
+.productCardMethods svg{color:var(--mint)}
+.productCardCompact{padding:9px;border-radius:11px}
+.productCardCompact .productCardBrand{font-size:9px}
+.productCardCompact .productCardEdition{gap:4px;font-size:6px}
+.productCardCompact .productCardEdition i{width:5px;height:5px}
+.productCardCompact .productCardArtwork{margin:5px auto}
+.productCardCompact .productCardBottom{padding-top:7px}
+.productCardCompact .productCardName b{font-size:8px}
+.productCardCompact .productCardName small{margin-top:2px;font-size:5px}
+.productCardCompact .productCardMethods{gap:3px}
+.productCardCompact .productCardMethods span{gap:2px;padding:4px 5px;font-size:6px}
+.productCardCompact .productCardMethods svg{width:9px;height:9px}
+.heroCard{width:min(76%,430px);transform:rotate(-5deg);filter:none;animation:cardFloat 6s ease-in-out infinite}
+.heroCard .productCard{min-height:0}
+.setupCard{position:relative;width:min(70%,300px);transform:rotate(-5deg);filter:none}
+.tapCard{position:absolute;left:5%;top:30%;width:49%;transform:rotate(-7deg);filter:none}
+.productCard:focus-within,.productCardCompact:focus-within{outline:2px solid var(--cyan);outline-offset:4px}
+@media(max-width:640px){
+ .heroCard{width:min(78%,340px)}
+ .setupCard{width:min(66%,245px)}
+ .tapCard{left:3%;top:32%;width:47%}
+ .productCard{padding:12px;border-radius:14px}
+ .productCardBrand{font-size:12px}
+ .productCardEdition{font-size:7px}
+ .productCardName b{font-size:10px}
+ .productCardName small{font-size:6px}
+ .productCardMethods span{padding:5px;font-size:7px}
+}
