@@ -218,6 +218,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
 
   if (products.length === 0) return null;
 
+  const activeProduct = products[activeIndex] ?? products[0];
   const progress = ((activeIndex + 1) / products.length) * 100;
 
   return (
