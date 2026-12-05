@@ -127,19 +127,9 @@ export default function CardArtwork({ variant = "noir", className = "", compact 
             <canvas ref={canvasRef} className={styles.cutout} aria-hidden="true" />
             <span className={styles.reflection} aria-hidden="true" />
           </div>
-          <span className={styles.microBrand}>DiTapAja <i>®</i></span>
-        </div>
-        <div className={styles.base} aria-hidden="true">
-          <span />
         </div>
       </div>
       <div className={styles.groundShadow} aria-hidden="true" />
-      <div className={styles.productCaption}>
-        <span className={styles.captionDot} />
-        <span>{label.toUpperCase()} EDITION</span>
-        <i />
-        <span>NFC · QR</span>
-      </div>
     </div>
   );
 }
