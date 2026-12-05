@@ -10,125 +10,95 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { formatProductPrice, type ProductConfig } from "../lib/product-catalog";
 import styles from "./product-carousel.module.css";
 import CardArtwork from "./card-artwork";
 
 type Product = ProductConfig;
 
-function ProductVisual({product}:{product:Product}){
-  return <span className={styles.productVisualFrame}>
-    <CardArtwork variant={product.slug==="blanc"?"blanc":"noir"} compact className={styles.productVisual}/>
-    {product.draft && <span className={styles.comingSoonOverlay}><b>COMING SOON</b><small>Signature Edition</small></span>}
-  </span>;
+function ProductVisual({ product }: { product: Product }) {
+  return (
+    <span className={styles.productVisualFrame}>
+      <CardArtwork
+        variant={product.slug === "blanc" ? "blanc" : "noir"}
+        compact
+        className={styles.productVisual}
+      />
+      {product.draft && (
+        <span className={styles.comingSoonOverlay}>
+          <b>COMING SOON</b>
+          <small>Signature Edition</small>
+        </span>
+      )}
+    </span>
+  );
 }
 
 export default function ProductCarousel({ products }: { products: readonly Product[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startScroll: number;
-    moved: boolean;
-  } | null>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; startScroll: number; moved: boolean } | null>(null);
   const clickGuardRef = useRef(false);
   const clickGuardTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const scrollFrameRef = useRef<number | null>(null);
+  const frameRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const scrollToIndex = useCallback((index: number) => {
     const viewport = viewportRef.current;
     if (!viewport || products.length === 0) return;
-
     const next = Math.max(0, Math.min(products.length - 1, index));
     const slide = viewport.querySelector<HTMLElement>(`[data-slide-index="${next}"]`);
     if (!slide) return;
 
     setActiveIndex(next);
-    const slideRect = slide.getBoundingClientRect();
-    const viewportRect = viewport.getBoundingClientRect();
-    const targetLeft =
-      viewport.scrollLeft +
-      slideRect.left +
-      slideRect.width / 2 -
-      (viewportRect.left + viewport.clientWidth / 2);
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const left = slide.offsetLeft - (viewport.clientWidth - slide.offsetWidth) / 2;
     viewport.scrollTo({
-      left: Math.max(0, Math.min(viewport.scrollWidth - viewport.clientWidth, targetLeft)),
-      behavior: reduceMotion ? "auto" : "smooth",
+      left,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }, [products.length]);
 
   const updateActiveSlide = useCallback(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-
-    const viewportCenter = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+    const center = viewport.scrollLeft + viewport.clientWidth / 2;
     const slides = viewport.querySelectorAll<HTMLElement>("[data-slide-index]");
-    let closestIndex = 0;
-    let closestDistance = Number.POSITIVE_INFINITY;
+    let nearest = 0;
+    let distance = Number.POSITIVE_INFINITY;
 
-    const halfWidth = Math.max(viewport.clientWidth / 2, 1);
     slides.forEach((slide) => {
-      const rect = slide.getBoundingClientRect();
-      const signedDistance = (rect.left + rect.width / 2 - viewportCenter) / halfWidth;
-      const normalized = Math.max(-1.35, Math.min(1.35, signedDistance));
-      const distance = Math.abs(signedDistance);
-      slide.style.setProperty("--slide-offset", normalized.toFixed(3));
-      slide.style.setProperty("--slide-depth", `${Math.max(0, 1 - Math.min(distance, 1)) * 22}px`);
-      slide.style.setProperty("--slide-lift", `${Math.min(distance, 1) * 5}px`);
-      slide.style.setProperty("--slide-scale", String(1 - Math.min(distance, 1) * 0.045));
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = Number(slide.dataset.slideIndex ?? 0);
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const nextDistance = Math.abs(slideCenter - center);
+      if (nextDistance < distance) {
+        distance = nextDistance;
+        nearest = Number(slide.dataset.slideIndex ?? 0);
       }
     });
-
-    setActiveIndex((current) => current === closestIndex ? current : closestIndex);
+    setActiveIndex((current) => current === nearest ? current : nearest);
   }, []);
 
   const handleScroll = useCallback(() => {
-    if (scrollFrameRef.current !== null) return;
-    scrollFrameRef.current = window.requestAnimationFrame(() => {
-      scrollFrameRef.current = null;
+    if (frameRef.current !== null) return;
+    frameRef.current = window.requestAnimationFrame(() => {
+      frameRef.current = null;
       updateActiveSlide();
     });
   }, [updateActiveSlide]);
 
-  const handleSpotlightMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
-    event.currentTarget.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
-  };
-
-  const resetSpotlight = (event: ReactPointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.removeProperty("--spotlight-x");
-    event.currentTarget.style.removeProperty("--spotlight-y");
-  };
-
   useEffect(() => {
-    const initialFrame = window.requestAnimationFrame(updateActiveSlide);
+    const initial = window.requestAnimationFrame(updateActiveSlide);
     return () => {
-      window.cancelAnimationFrame(initialFrame);
-      if (scrollFrameRef.current !== null) {
-        window.cancelAnimationFrame(scrollFrameRef.current);
-      }
-      if (clickGuardTimerRef.current !== null) {
-        clearTimeout(clickGuardTimerRef.current);
-      }
+      window.cancelAnimationFrame(initial);
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+      if (clickGuardTimerRef.current !== null) clearTimeout(clickGuardTimerRef.current);
     };
   }, [updateActiveSlide]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
-    if ((event.target as HTMLElement).closest("a")) return;
-
+    if ((event.target as HTMLElement).closest("a, button")) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
-
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -142,10 +112,8 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     const drag = dragRef.current;
     const viewport = viewportRef.current;
     if (!drag || !viewport || drag.pointerId !== event.pointerId) return;
-
     const delta = event.clientX - drag.startX;
     if (!drag.moved && Math.abs(delta) < 7) return;
-
     drag.moved = true;
     clickGuardRef.current = true;
     viewport.scrollLeft = drag.startScroll - delta;
@@ -154,13 +122,9 @@ export default function ProductCarousel({ products }: { products: readonly Produ
   const finishPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
-
     dragRef.current = null;
     if (!drag.moved) return;
-
-    if (clickGuardTimerRef.current !== null) {
-      clearTimeout(clickGuardTimerRef.current);
-    }
+    if (clickGuardTimerRef.current !== null) clearTimeout(clickGuardTimerRef.current);
     clickGuardTimerRef.current = setTimeout(() => {
       clickGuardRef.current = false;
       clickGuardTimerRef.current = null;
@@ -181,21 +145,17 @@ export default function ProductCarousel({ products }: { products: readonly Produ
   const handleWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
     const viewport = viewportRef.current;
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
-
-    // Preserve normal page scrolling; only horizontal trackpad input or Shift+wheel moves the catalog.
-    const isHorizontalGesture = Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey;
-    if (!isHorizontalGesture) return;
-    const dominantDelta = event.shiftKey && Math.abs(event.deltaX) < 1 ? event.deltaY : event.deltaX;
-    if (Math.abs(dominantDelta) < 1) return;
-
+    const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey;
+    if (!horizontal) return;
+    const delta = event.shiftKey && Math.abs(event.deltaX) < 1 ? event.deltaY : event.deltaX;
+    if (Math.abs(delta) < 1) return;
     event.preventDefault();
     const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1;
-    viewport.scrollLeft += dominantDelta * multiplier;
+    viewport.scrollLeft += delta * multiplier;
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
-
     if (event.key === "ArrowRight") {
       event.preventDefault();
       scrollToIndex(activeIndex + 1);
@@ -211,72 +171,17 @@ export default function ProductCarousel({ products }: { products: readonly Produ
     }
   };
 
-  const selectProduct = (index: number) => {
-    if (clickGuardRef.current) return;
-    scrollToIndex(index);
-  };
-
   if (products.length === 0) return null;
-
-  const activeProduct = products[activeIndex] ?? products[0];
-  const progress = ((activeIndex + 1) / products.length) * 100;
 
   return (
     <section className={styles.catalog} aria-label="Katalog produk DiTapAja">
-      <div className={styles.topline}>
-        <div>
-          <span className={styles.eyebrow}>KOLEKSI DITAPAJA</span>
-          <p className={styles.helper}>Geser atau pilih desain untuk melihat koleksi</p>
-        </div>
-        <div className={styles.counter} aria-live="polite" aria-atomic="true">
-          <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
-          <span />
-          {String(products.length).padStart(2, "0")}
-        </div>
-      </div>
-
-      <div className={styles.navigation}>
-        <div
-          className={styles.progress}
-          role="progressbar"
-          aria-label="Posisi katalog"
-          aria-valuemin={1}
-          aria-valuemax={products.length}
-          aria-valuenow={activeIndex + 1}
-        >
-          <span style={{ width: `${progress}%` }} />
-        </div>
-        <div className={styles.controls}>
-          <button
-            type="button"
-            onClick={() => scrollToIndex(activeIndex - 1)}
-            disabled={activeIndex === 0}
-            aria-label="Produk sebelumnya"
-          >
-            <ArrowLeft size={17} />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollToIndex(activeIndex + 1)}
-            disabled={activeIndex === products.length - 1}
-            aria-label="Produk berikutnya"
-          >
-            <ArrowRight size={17} />
-          </button>
-        </div>
-      </div>
-
       <div
         ref={viewportRef}
         className={styles.viewport}
         onScroll={handleScroll}
         onWheel={handleWheel}
         onPointerDown={handlePointerDown}
-        onPointerMove={(event) => {
-          handleSpotlightMove(event);
-          handlePointerMove(event);
-        }}
-        onPointerLeave={resetSpotlight}
+        onPointerMove={handlePointerMove}
         onPointerUp={finishPointer}
         onPointerCancel={finishPointer}
         onLostPointerCapture={() => { dragRef.current = null; }}
@@ -289,7 +194,6 @@ export default function ProductCarousel({ products }: { products: readonly Produ
         <div className={styles.track}>
           {products.map((product, index) => {
             const active = index === activeIndex;
-
             return (
               <article
                 key={product.slug}
@@ -297,30 +201,25 @@ export default function ProductCarousel({ products }: { products: readonly Produ
                 className={`${styles.slide} ${active ? styles.active : ""}`}
                 aria-current={active ? "true" : undefined}
               >
-                <button
-                  type="button"
-                  className={styles.productButton}
-                  onClick={() => selectProduct(index)}
-                  aria-label={`Pilih ${product.name}`}
-                  aria-pressed={active}
-                >
-                  <span className={`${styles.visualWrap} ${product.slug === "blanc" ? styles.visualBlanc : styles.visualNoir}`}>
-                    <span className={styles.visualIndex}>{String(index + 1).padStart(2, "0")} <i /> DITAPAJA OBJECT</span>
-                    <ProductVisual product={product} />
-                    <span className={styles.visualSideNote}>NFC<br />+<br />QR</span>
-                    <span className={styles.visualBottomLine}><i /> CONTACTLESS REVIEW ACCESS</span>
-                    <span className={styles.selectedMark} aria-hidden="true"><Check size={13} /></span>
-                  </span>
-                </button>
+                <div className={`${styles.visualWrap} ${product.slug === "blanc" ? styles.visualBlanc : styles.visualNoir}`}>
+                  <ProductVisual product={product} />
+                </div>
 
                 <div className={styles.productInfo}>
-                  <span className={styles.productInfoEyebrow}>THE COLLECTION / {String(index + 1).padStart(2, "0")}</span>
-                  <strong className={styles.productInfoName}>{product.label}</strong>
-                  <span className={styles.productInfoStatus}><i /> {product.draft ? "COMING SOON" : product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}</span>
-                  <span className={styles.productInfoRule} />
-                  <span className={styles.productInfoPrice}>{product.draft ? "In development" : formatProductPrice(product.price)}</span>
-                  <Link className={styles.productInfoLink} href={`/products/${product.slug}`}>Explore edition <ArrowUpRight size={15} /></Link>
-                  <span className={styles.productInfoFoot}>TAP TO REVIEW<br />TAP TO REACH MORE</span>
+                  <div className={styles.productHeading}>
+                    <strong className={styles.productInfoName}>{product.label}</strong>
+                    <span className={styles.productInfoStatus}>
+                      {product.draft ? "SEGERA HADIR" : "READY TO ORDER"}
+                    </span>
+                  </div>
+                  <div className={styles.productActions}>
+                    <span className={styles.productInfoPrice}>
+                      {product.draft ? "Dalam pengembangan" : formatProductPrice(product.price)}
+                    </span>
+                    <Link className={styles.productInfoLink} href={`/products/${product.slug}`}>
+                      Lihat detail <ArrowUpRight size={15} />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );
@@ -328,17 +227,38 @@ export default function ProductCarousel({ products }: { products: readonly Produ
         </div>
       </div>
 
-      <div key={activeProduct.slug} className={styles.selectedRow} aria-live="polite" aria-atomic="true">
-        <div className={styles.selectedCopy}>
-          <span>DESAIN TERPILIH</span>
-          <strong>{activeProduct.name}</strong>
-          <p>{activeProduct.description}</p>
+      {products.length > 1 && (
+        <div className={styles.navigation} aria-label="Navigasi koleksi">
+          <button
+            type="button"
+            onClick={() => scrollToIndex(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label="Produk sebelumnya"
+          >
+            <ArrowLeft size={16} />
+          </button>
+          <div className={styles.dots} aria-label={`Produk ${activeIndex + 1} dari ${products.length}`}>
+            {products.map((product, index) => (
+              <button
+                key={product.slug}
+                type="button"
+                className={index === activeIndex ? styles.activeDot : ""}
+                onClick={() => scrollToIndex(index)}
+                aria-label={`Tampilkan ${product.label}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => scrollToIndex(activeIndex + 1)}
+            disabled={activeIndex === products.length - 1}
+            aria-label="Produk berikutnya"
+          >
+            <ArrowRight size={16} />
+          </button>
         </div>
-        {activeProduct.draft ? <span className={styles.orderLink}>Segera hadir</span> : <Link className={styles.orderLink} href={`/pesan?product=${activeProduct.slug}`}>
-          {activeProduct.mode === "preorder" ? "Request pre-order" : "Pilih produk"}
-          <ArrowUpRight size={17} />
-        </Link>}
-      </div>
+      )}
     </section>
   );
 }
