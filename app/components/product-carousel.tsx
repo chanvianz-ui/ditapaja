@@ -304,25 +304,23 @@ export default function ProductCarousel({ products }: { products: readonly Produ
                   aria-label={`Pilih ${product.name}`}
                   aria-pressed={active}
                 >
-                  <span className={styles.visualWrap}>
+                  <span className={`${styles.visualWrap} ${product.slug === "blanc" ? styles.visualBlanc : styles.visualNoir}`}>
+                    <span className={styles.visualIndex}>{String(index + 1).padStart(2, "0")} <i /> DITAPAJA OBJECT</span>
                     <ProductVisual product={product} />
-                    <span className={styles.selectedMark} aria-hidden="true">
-                      <Check size={13} />
-                    </span>
-                  </span>
-                  <span className={styles.productMeta}>
-                    <span className={styles.productName}>{product.label}</span>
-                    <span className={styles.productType}>
-                      {product.draft ? "COMING SOON" : product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}
-                    </span>
+                    <span className={styles.visualSideNote}>NFC<br />+<br />QR</span>
+                    <span className={styles.visualBottomLine}><i /> CONTACTLESS REVIEW ACCESS</span>
+                    <span className={styles.selectedMark} aria-hidden="true"><Check size={13} /></span>
                   </span>
                 </button>
 
-                <div className={styles.slideFooter}>
-                  <strong>{product.draft ? "COMING SOON" : formatProductPrice(product.price)}</strong>
-                  <Link href={`/products/${product.slug}`}>
-                    Detail produk <ArrowUpRight size={14} />
-                  </Link>
+                <div className={styles.productInfo}>
+                  <span className={styles.productInfoEyebrow}>THE COLLECTION / {String(index + 1).padStart(2, "0")}</span>
+                  <strong className={styles.productInfoName}>{product.label}</strong>
+                  <span className={styles.productInfoStatus}><i /> {product.draft ? "COMING SOON" : product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}</span>
+                  <span className={styles.productInfoRule} />
+                  <span className={styles.productInfoPrice}>{product.draft ? "In development" : formatProductPrice(product.price)}</span>
+                  <Link className={styles.productInfoLink} href={`/products/${product.slug}`}>Explore edition <ArrowUpRight size={15} /></Link>
+                  <span className={styles.productInfoFoot}>TAP TO REVIEW<br />TAP TO REACH MORE</span>
                 </div>
               </article>
             );
