@@ -233,3 +233,19 @@
  .dt-reset-dashboard .dt-kpi{border-radius:13px}
  .dt-reset-dashboard .dt-panel,.dt-reset-dashboard .dt-recent-section{border-radius:13px}
 }
+
+
+/* Final cyan / navy / midnight / mint dashboard palette */
+.dt-reset-dashboard{--dash-bg:#050b14;--dash-panel:#10263d;--dash-panel-2:#16334d;--dash-line:rgba(145,190,218,.15);--dash-text:#effaff;--dash-muted:#9bb2c6;--dash-blue:#39d8e8;--dash-cyan:#78f0c3}
+.dt-reset-dashboard .dt-page{max-width:1500px;padding-left:clamp(16px,3vw,44px);padding-right:clamp(16px,3vw,44px)}
+.dt-reset-dashboard .dt-eyebrow,.dt-reset-dashboard .dt-text-button,.dt-reset-dashboard .dt-top-card small{color:#78f0c3!important}
+.dt-reset-dashboard .dt-primary{border-color:rgba(57,216,232,.35)!important;background:linear-gradient(120deg,#137d91,#176b6a)!important;color:#f4ffff!important;box-shadow:0 10px 28px rgba(19,125,145,.18)!important}
+.dt-reset-dashboard .dt-kpi,.dt-reset-dashboard .dt-panel,.dt-reset-dashboard .dt-recent-section,.dt-reset-dashboard .dt-card-manager{border-color:rgba(145,190,218,.15)!important;background:linear-gradient(145deg,#122941,#0b1b2d)!important;box-shadow:0 16px 42px rgba(0,0,0,.12)!important}
+.dt-reset-dashboard .dt-kpi-head svg,.dt-reset-dashboard .dt-card-icon{color:#39d8e8!important}
+.dt-reset-dashboard .dt-period button.is-active{background:rgba(57,216,232,.17)!important;color:#effaff!important}
+.dt-reset-dashboard .dt-bar-taps{background:linear-gradient(180deg,#39d8e8,#167b9a)!important}
+.dt-reset-dashboard .dt-bar-clicks{background:linear-gradient(180deg,#78f0c3,#268f83)!important}
+.dt-reset-dashboard .dt-card-counts>div{border-color:rgba(145,190,218,.15)!important;background:linear-gradient(145deg,#122941,#0b1b2d)!important}
+.dt-reset-dashboard .dt-managed-actions button{border-color:rgba(145,190,218,.18)!important;background:#10263d!important;color:#dcebf7!important}
+.dt-reset-dashboard .dt-managed-actions button:hover{border-color:rgba(57,216,232,.45)!important;color:#effaff!important}
+@media(max-width:700px){.dt-reset-dashboard .dt-page{padding-left:14px;padding-right:14px}.dt-reset-dashboard .dt-kpi-grid{gap:9px}.dt-reset-dashboard .dt-kpi{min-height:124px}.dt-reset-dashboard .dt-managed-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dt-reset-dashboard .dt-managed-actions button{justify-content:center;min-height:38px}}
