@@ -22,53 +22,63 @@ export default function CardArtwork({ variant = "noir", className = "", compact 
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
-    event.currentTarget.style.setProperty("--card-tilt-x", `${(0.5 - y) * 9}deg`);
-    event.currentTarget.style.setProperty("--card-tilt-y", `${(x - 0.5) * 11}deg`);
-    event.currentTarget.style.setProperty("--card-glare-x", `${x * 100}%`);
-    event.currentTarget.style.setProperty("--card-glare-y", `${y * 100}%`);
-    event.currentTarget.dataset.hovered = "true";
+    event.currentTarget.style.setProperty("--tilt-x", `${(0.5 - y) * 13}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${(x - 0.5) * 16}deg`);
+    event.currentTarget.style.setProperty("--light-x", `${x * 100}%`);
+    event.currentTarget.style.setProperty("--light-y", `${y * 100}%`);
+    event.currentTarget.dataset.active = "true";
   }, []);
 
   const resetPointer = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty("--card-tilt-x", "0deg");
-    event.currentTarget.style.setProperty("--card-tilt-y", "0deg");
-    event.currentTarget.style.setProperty("--card-glare-x", "50%");
-    event.currentTarget.style.setProperty("--card-glare-y", "50%");
-    delete event.currentTarget.dataset.hovered;
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+    event.currentTarget.style.setProperty("--light-x", "50%");
+    event.currentTarget.style.setProperty("--light-y", "38%");
+    delete event.currentTarget.dataset.active;
+    delete event.currentTarget.dataset.pressed;
   }, []);
 
   return (
     <div
       className={[styles.stage, variant === "noir" ? styles.noir : styles.blanc, compact ? styles.compact : "", className].filter(Boolean).join(" ")}
       role="img"
-      aria-label={`Kartu DiTapAja ${label}, desain fisik dengan akses NFC dan QR Code`}
+      aria-label={`Display kartu DiTapAja ${label}, akses ulasan melalui NFC atau QR Code`}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
       onPointerUp={resetPointer}
       onPointerCancel={resetPointer}
+      onPointerDown={(event) => {
+        if (event.pointerType !== "mouse") event.currentTarget.dataset.pressed = "true";
+      }}
     >
-      <div className={styles.shell}>
-        <div className={styles.topline}>
-          <span className={styles.productType}>DITAPAJA / REVIEW CARD</span>
-          <span className={styles.edition}><i />{label.toUpperCase()}</span>
+      <div className={styles.product}>
+        <div className={styles.edge} aria-hidden="true" />
+        <div className={styles.face}>
+          <div className={styles.imageStage}>
+            <img
+              className={styles.image}
+              src={artwork[variant]}
+              alt=""
+              width={600}
+              height={600}
+              loading={compact ? "lazy" : "eager"}
+              decoding="async"
+              draggable={false}
+            />
+            <span className={styles.reflection} aria-hidden="true" />
+          </div>
+          <span className={styles.microBrand}>DiTapAja <i>®</i></span>
         </div>
-        <div className={styles.artwork}>
-          <img
-            className={styles.image}
-            src={artwork[variant]}
-            alt=""
-            width={600}
-            height={600}
-            loading={compact ? "lazy" : "eager"}
-            decoding="async"
-            draggable={false}
-          />
-          <span className={styles.glare} aria-hidden="true" />
+        <div className={styles.base} aria-hidden="true">
+          <span />
         </div>
-        <div className={styles.bottomline}>
-          <span className={styles.productName}>NFC REVIEW CARD</span>
-          <span className={styles.methods}><i>NFC</i><i>QR CODE</i></span>
-        </div>
+      </div>
+      <div className={styles.groundShadow} aria-hidden="true" />
+      <div className={styles.productCaption}>
+        <span className={styles.captionDot} />
+        <span>{label.toUpperCase()} EDITION</span>
+        <i />
+        <span>NFC · QR</span>
       </div>
     </div>
   );
