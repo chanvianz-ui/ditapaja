@@ -137,3 +137,27 @@
   .quickActions{padding-top:10px}
   .activateAction,.loginAction{min-height:54px}
 }
+
+
+/* Explicit wordmark sizing: isolate it from inherited/global img rules. */
+.brand{display:inline-flex;align-items:center;justify-content:flex-start;flex:0 0 auto;min-width:0;max-width:100%;line-height:0}
+.wordmark{
+  display:block!important;
+  width:clamp(132px,13vw,164px)!important;
+  max-width:min(164px,42vw)!important;
+  height:auto!important;
+  max-height:40px!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+@media(max-width:560px){
+  .wordmark{width:clamp(126px,37vw,148px)!important;max-width:148px!important;max-height:36px!important}
+}
