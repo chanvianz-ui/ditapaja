@@ -454,3 +454,8 @@
   .viewport::before,.slide::before{display:none}
   .active .productMeta,.selectedRow{animation:none!important}
 }
+
+.productVisualFrame{position:relative;display:block;width:100%;isolation:isolate}
+.comingSoonOverlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:18px;background:rgba(4,13,23,.42);backdrop-filter:blur(2px);pointer-events:none}
+.comingSoonOverlay b{padding:8px 13px;border:1px solid rgba(145,235,200,.55);border-radius:99px;background:rgba(5,22,32,.9);color:#a8f5d8;font-size:10px;font-weight:950;letter-spacing:.2em}
+.comingSoonOverlay small{color:#edf7fa;font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}

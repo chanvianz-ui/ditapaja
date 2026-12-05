@@ -17,7 +17,12 @@ import CardArtwork from "./card-artwork";
 
 type Product = ProductConfig;
 
-function ProductVisual({product}:{product:Product}){return <CardArtwork variant={product.slug==="blanc"?"blanc":"noir"} compact className={styles.productVisual}/>;}
+function ProductVisual({product}:{product:Product}){
+  return <span className={styles.productVisualFrame}>
+    <CardArtwork variant={product.slug==="blanc"?"blanc":"noir"} compact className={styles.productVisual}/>
+    {product.draft && <span className={styles.comingSoonOverlay}><b>COMING SOON</b><small>Signature Edition</small></span>}
+  </span>;
+}
 
 export default function ProductCarousel({ products }: { products: readonly Product[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -308,7 +313,7 @@ export default function ProductCarousel({ products }: { products: readonly Produ
                   <span className={styles.productMeta}>
                     <span className={styles.productName}>{product.label}</span>
                     <span className={styles.productType}>
-                      {product.draft ? "DRAFT · NOIR BASE" : product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}
+                      {product.draft ? "COMING SOON" : product.mode === "preorder" ? "CUSTOM · PRE-ORDER" : "READY TO ORDER"}
                     </span>
                   </span>
                 </button>
