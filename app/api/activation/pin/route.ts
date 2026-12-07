@@ -1,6 +1,7 @@
 import { createHash } from "crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { readRequestBodyLimited } from "../../../lib/read-request-body-limited";
 
 export const dynamic = "force-dynamic";
 
@@ -10,18 +11,35 @@ function responseError(message: string, status: number) {
 
 export async function POST(request: NextRequest) {
   try {
+    const contentType = request.headers.get("content-type")?.toLowerCase() || "";
+    if (!contentType.startsWith("application/json")) {
+      return responseError("Content-Type tidak valid.", 415);
+    }
     const origin = request.headers.get("origin");
-    if (origin) {
-      try {
-        if (new URL(origin).origin !== request.nextUrl.origin) {
-          return responseError("Permintaan tidak valid.", 403);
-        }
-      } catch {
+    if (!origin) return responseError("Permintaan tidak valid.", 403);
+    try {
+      if (new URL(origin).origin !== request.nextUrl.origin) {
         return responseError("Permintaan tidak valid.", 403);
       }
+    } catch {
+      return responseError("Permintaan tidak valid.", 403);
     }
 
-    const body = await request.json();
+    let bodyBytes: Uint8Array;
+    try {
+      bodyBytes = await readRequestBodyLimited(request, 4096);
+    } catch (error) {
+      if (error instanceof RangeError) return responseError("Permintaan terlalu besar.", 413);
+      return responseError("Format permintaan tidak valid.", 400);
+    }
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(new TextDecoder().decode(bodyBytes));
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid JSON");
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return responseError("Format permintaan tidak valid.", 400);
+    }
     const pin = String(body.pin || "").trim().toUpperCase();
     const action = body.action === "link" ? "link" : "activate";
 
