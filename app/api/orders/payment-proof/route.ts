@@ -32,8 +32,17 @@ function validSignature(type: string, bytes: Uint8Array) {
 
 export async function POST(request: NextRequest) {
   try {
+    const contentType = request.headers.get("content-type")?.toLowerCase() || "";
+    if (!contentType.startsWith("multipart/form-data;")) {
+      return response("Format unggahan tidak valid.", 415);
+    }
     const origin = request.headers.get("origin");
-    if (!origin || new URL(origin).origin !== request.nextUrl.origin) {
+    if (!origin) return response("Permintaan tidak valid.", 403);
+    try {
+      if (new URL(origin).origin !== request.nextUrl.origin) {
+        return response("Permintaan tidak valid.", 403);
+      }
+    } catch {
       return response("Permintaan tidak valid.", 403);
     }
     const maxBodySize = MAX_FILE_SIZE + 64_000;
@@ -101,17 +110,28 @@ export async function POST(request: NextRequest) {
       return response("Bukti transfer gagal diunggah. Silakan coba kembali.", 500);
     }
 
-    const { error: updateError } = await admin.from("ditapaja_orders").update({
+    const { data: updatedOrder, error: updateError } = await admin.from("ditapaja_orders").update({
       payment_method: method,
       payment_reference: reference || null,
       payment_proof_path: path,
       payment_status: "pending_verification",
       updated_at: new Date().toISOString(),
-    }).eq("id", order.id);
-    if (updateError) {
+    })
+      .eq("id", order.id)
+      .neq("status", "cancelled")
+      .neq("payment_status", "paid")
+      .neq("payment_status", "refunded")
+      .select("id")
+      .maybeSingle();
+    if (updateError || !updatedOrder) {
       await admin.storage.from(BUCKET).remove([path]);
-      console.error("Public payment proof update failed:", updateError);
-      return response("File terunggah, tetapi status pembayaran gagal diperbarui. Hubungi DiTapAja.", 500);
+      if (updateError) console.error("Public payment proof update failed:", updateError);
+      return response(
+        updateError
+          ? "Status pembayaran gagal diperbarui. Silakan coba kembali."
+          : "Pesanan sudah berubah dan tidak lagi menerima bukti pembayaran.",
+        updateError ? 500 : 409
+      );
     }
 
     if (order.payment_proof_path) await admin.storage.from(BUCKET).remove([order.payment_proof_path]);
