@@ -46,7 +46,7 @@ function HowItWorks() {
               onClick={() => setActiveStep(index)}
               onKeyDown={(event) => {
                 const key = event.key;
-                if (key !== "ArrowRight" && key !== "ArrowDown" && key !== "RotateCcw" && key !== "ArrowUp" && key !== "Home" && key !== "End") return;
+                if (key !== "ArrowRight" && key !== "ArrowDown" && key !== "ArrowLeft" && key !== "ArrowUp" && key !== "Home" && key !== "End") return;
                 event.preventDefault();
                 const nextIndex = key === "Home" ? 0 : key === "End" ? steps.length - 1 : (index + (key === "ArrowRight" || key === "ArrowDown" ? 1 : -1) + steps.length) % steps.length;
                 setActiveStep(nextIndex);
@@ -628,7 +628,7 @@ export default function Home() {
     <section className="nx-collection ed-collection" id="koleksi">
       <div className="ed-section-heading">
         <div><span className="home-section-index">THE COLLECTION</span><h2>Find your<br/>business <em>style.</em></h2></div>
-        <p>Pilih tampilan yang paling cocok untuk bisnismu. Setiap kartu sudah dilengkapi NFC, QR Code, dan dashboard gratis.</p>
+        <p>Pilih desain yang paling sesuai dengan karakter bisnismu. Buka detail setiap kartu untuk melihat spesifikasi dan opsi yang tersedia.</p>
       </div>
       <ProductCarousel products={products}/>
     </section>
