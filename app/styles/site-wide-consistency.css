@@ -448,3 +448,62 @@ body{
  .dt-notifications-page section article time{font-size:10px!important}
  .dt-notifications-page section article p{line-height:1.65!important}
 }
+
+
+/* NFC card creation: reduce visual noise and give the form room to breathe. */
+.dt-card-create-page{
+ color:var(--dt-text)!important;
+ background:radial-gradient(ellipse at 82% 0,rgba(57,211,223,.09),transparent 34rem),#07131f!important;
+}
+.dt-card-create-page .dt-card-create-layout{max-width:1120px!important;align-items:stretch!important;gap:18px!important}
+.dt-card-create-page .dt-card-create-intro{
+ min-width:0;border:1px solid rgba(147,190,205,.15)!important;border-radius:20px!important;
+ background:radial-gradient(ellipse at 85% 8%,rgba(57,211,223,.15),transparent 19rem),linear-gradient(145deg,#102b40,#0b1b29)!important;
+ box-shadow:0 18px 50px rgba(0,0,0,.16)!important;
+}
+.dt-card-create-page .dt-card-create-form{
+ min-width:0;border:1px solid var(--dt-border)!important;border-radius:20px!important;
+ background:linear-gradient(150deg,#102536,#0b1b29)!important;
+ box-shadow:0 18px 50px rgba(0,0,0,.14)!important;
+}
+.dt-card-create-page h1,.dt-card-create-page .dt-card-create-form label{color:var(--dt-text)!important}
+.dt-card-create-page .dt-card-create-form p{color:var(--dt-muted)!important}
+.dt-card-create-page .dt-card-create-form input,
+.dt-card-create-page .dt-card-create-form select{
+ min-height:48px;border-color:var(--dt-border-strong)!important;border-radius:11px!important;
+ background:#071725!important;color:var(--dt-text)!important;
+}
+.dt-card-create-page .dt-card-create-form input::placeholder{color:#7893a1!important}
+.dt-card-create-page .dt-card-create-form input:focus,
+.dt-card-create-page .dt-card-create-form select:focus{
+ border-color:var(--dt-cyan)!important;box-shadow:0 0 0 3px rgba(57,211,223,.12)!important;outline:none;
+}
+.dt-card-create-page .dt-card-create-form input[type="checkbox"]{min-height:16px;accent-color:#39d3df}
+.dt-card-create-page .dt-card-create-form button[type="button"]{
+ border-color:rgba(57,211,223,.25)!important;background:rgba(57,211,223,.08)!important;color:#baf8f1!important;
+}
+.dt-card-create-page .dt-card-create-form button[type="button"]:hover{background:rgba(57,211,223,.14)!important}
+.dt-card-create-page .dt-card-create-note{
+ border-color:rgba(57,211,223,.2)!important;background:rgba(57,211,223,.07)!important;
+}
+.dt-card-create-page .dt-card-create-note p:first-child{color:#baf8f1!important}
+.dt-card-create-page .dt-card-create-form button[type="submit"]{
+ min-height:50px;border:1px solid rgba(57,211,223,.34)!important;border-radius:12px!important;
+ background:linear-gradient(115deg,#1762cf,#168f9e 62%,#39d3df)!important;color:#f4ffff!important;
+ box-shadow:0 10px 26px rgba(22,143,158,.18)!important;
+}
+.dt-card-create-page .dt-card-create-form button[type="submit"]:hover{filter:brightness(1.08)}
+.dt-card-create-page a{color:var(--dt-muted)!important}
+.dt-card-create-page a:hover{color:var(--dt-cyan)!important}
+@media(max-width:1023px){
+ .dt-card-create-page .dt-card-create-layout{grid-template-columns:minmax(0,1fr)!important}
+ .dt-card-create-page .dt-card-create-intro{min-height:0!important;gap:28px;padding:25px!important}
+ .dt-card-create-page .dt-card-create-steps{margin-top:24px!important}
+}
+@media(max-width:640px){
+ .dt-card-create-page{padding:20px 14px 30px!important}
+ .dt-card-create-page .dt-card-create-layout{margin-top:20px!important;gap:12px!important}
+ .dt-card-create-page .dt-card-create-intro,.dt-card-create-page .dt-card-create-form{border-radius:17px!important;padding:18px!important}
+ .dt-card-create-page .dt-card-create-form{gap:23px!important}
+ .dt-card-create-page .dt-card-create-steps>div{padding-block:12px!important}
+}
