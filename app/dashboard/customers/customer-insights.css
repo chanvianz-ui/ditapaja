@@ -263,3 +263,48 @@
 @media(max-width:1000px){.ci-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-lower-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.ci-wrap{padding:25px 15px 28px}.ci-header{align-items:stretch;flex-direction:column;gap:17px}.ci-header h1{font-size:39px}.ci-period{align-self:flex-start}.ci-kpis{gap:8px}.ci-kpi{min-height:145px;padding:15px}.ci-kpi>strong{font-size:27px}.ci-panel{padding:16px}.ci-panel-head{gap:10px}.ci-panel-head h2{font-size:18px}.ci-legend{gap:8px;font-size:8px}.ci-chart{min-height:170px;gap:3px}.ci-bars{min-height:132px}.ci-chart[data-period="90"] .ci-chart-day{min-width:6px}.ci-footer{flex-direction:column;line-height:1.5}.ci-card-row,.ci-location-row{gap:8px;padding:10px}.ci-card-stats>span{max-width:110px}}
 @media(prefers-reduced-motion:reduce){.ci-spin{animation:none}.ci-period button{transition:none}}
+
+
+/* Customer insights: final brand alignment and spacing cleanup */
+.ci-page{
+ --ci-accent:#39d3df;--ci-mint:#79e3c1;
+ background:radial-gradient(ellipse at 84% 0%,rgba(57,211,223,.09),transparent 34rem),#07131f;
+ color:#edf8fb;
+}
+.ci-header{border-color:rgba(147,190,205,.14)}
+.ci-eyebrow,.ci-header h1 em{color:#79e3c1}
+.ci-period{border-color:rgba(147,190,205,.18);background:#0b1b29}
+.ci-period button[aria-pressed=true]{border-color:rgba(57,211,223,.25);background:rgba(57,211,223,.13);color:#baf8f1}
+.ci-kpi,.ci-panel{border-color:rgba(147,190,205,.15);background:linear-gradient(150deg,#102536,#0b1b29);box-shadow:0 14px 36px rgba(0,0,0,.13)}
+.ci-kpi-primary{border-color:rgba(57,211,223,.22);background:radial-gradient(ellipse at 100% 0,rgba(57,211,223,.12),transparent 65%),linear-gradient(145deg,#123347,#0b1b29)}
+.ci-kpi>span svg,.ci-panel-head>svg,.ci-empty svg{color:#39d3df}
+.ci-kpi>strong{color:#edf8fb}
+.ci-kpi>strong i,.ci-kpi>b:not(.ci-down),.ci-card-stats>strong small,.ci-location-row>b small{color:#79e3c1}
+.ci-panel-head h2{color:#edf8fb}
+.ci-legend .ci-legend-tap{background:#39d3df}
+.ci-legend .ci-legend-click{background:#79e3c1}
+.ci-bar-tap{background:linear-gradient(180deg,#39d3df,#1762cf)}
+.ci-bar-click{background:linear-gradient(180deg,#79e3c1,#168f9e)}
+.ci-rank{border-color:rgba(57,211,223,.18);background:rgba(57,211,223,.07);color:#79e3c1}
+.ci-card-row,.ci-location-row{border-color:rgba(147,190,205,.12);background:rgba(5,15,23,.3)}
+.ci-card-name strong,.ci-location-row>div strong,.ci-card-stats>strong,.ci-location-row>b{color:#edf8fb}
+.ci-empty svg{color:#39d3df}
+.ci-loading{color:#b6cbd5}
+.ci-error{border-color:rgba(240,142,152,.25);background:rgba(100,39,47,.18)}
+.ci-error button{color:#ffc0ca}
+.ci-period button:focus-visible,.ci-error button:focus-visible{outline:2px solid #39d3df;outline-offset:3px}
+@media(max-width:640px){
+ .ci-wrap{padding:24px 14px 28px}
+ .ci-header{margin-bottom:21px;padding-bottom:20px}
+ .ci-header h1{font-size:clamp(32px,9vw,40px)}
+ .ci-period{width:100%}
+ .ci-period button{flex:1}
+ .ci-kpi{min-height:137px;padding:14px}
+ .ci-kpi>span{font-size:8px;letter-spacing:.045em}
+ .ci-kpi>strong{font-size:clamp(23px,7vw,28px)}
+ .ci-panel{padding:15px}
+ .ci-chart{margin-top:18px}
+ .ci-card-row,.ci-location-row{align-items:flex-start}
+ .ci-card-stats{max-width:38%}
+}
+@media(prefers-reduced-motion:reduce){.ci-kpi{transition:none}.ci-kpi:hover{transform:none}}
