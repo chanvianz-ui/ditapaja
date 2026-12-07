@@ -356,3 +356,50 @@ body{
   .dt-customer-orders article{border-radius:18px!important}
   .dt-customer-orders .dt-customer-orders-header{margin-bottom:26px!important}
 }
+
+
+/* Superadmin overview: simplify the visual hierarchy and keep all accents in the brand palette. */
+.admin-overview-shell{min-width:0;overflow-x:clip}
+.admin-overview-main{min-width:0}
+.admin-overview-content{width:min(100%,1440px);margin-inline:auto;padding-inline:clamp(18px,3vw,44px)!important}
+.admin-overview-header{gap:18px;flex-wrap:wrap}
+.admin-overview-heading h1{letter-spacing:-.045em}
+.admin-overview-hero{border:1px solid var(--dt-border)!important;border-radius:24px!important;background:radial-gradient(ellipse at 78% 35%,rgba(57,211,223,.12),transparent 36%),linear-gradient(135deg,#102536,#091824 72%)!important;overflow:hidden}
+.admin-overview-hero-copy{max-width:590px}
+.admin-overview-hero-copy p{max-width:460px;line-height:1.75;color:var(--dt-muted)}
+.admin-overview-hero-links{gap:10px;flex-wrap:wrap}
+.admin-overview-hero-links button,.admin-overview-panel>button,.admin-overview-quicklinks>button{min-height:42px;border-radius:12px!important}
+.admin-overview-metrics{gap:14px!important}
+.admin-overview-metric,.admin-overview-panel{min-width:0;border:1px solid var(--dt-border)!important;border-radius:18px!important;background:linear-gradient(150deg,rgba(16,37,54,.98),rgba(8,23,36,.98))!important;box-shadow:0 14px 36px rgba(0,0,0,.14)!important}
+.admin-overview-metric{padding:20px!important}
+.admin-overview-metric strong{letter-spacing:-.045em}
+.admin-overview-metric.tone-amber .admin-overview-metric-icon,
+.admin-overview-metric.tone-violet .admin-overview-metric-icon,
+.admin-overview-metric.tone-blue .admin-overview-metric-icon,
+.admin-overview-metric.tone-mint .admin-overview-metric-icon{color:var(--dt-cyan)!important;background:rgba(57,211,223,.10)!important;border-color:rgba(57,211,223,.18)!important}
+.admin-overview-section-head,.admin-overview-panel-head{gap:14px;flex-wrap:wrap}
+.admin-overview-panel{padding:clamp(18px,2.2vw,28px)!important}
+.admin-overview-revenue-total strong{overflow-wrap:anywhere}
+.admin-overview-product{min-width:0;gap:12px}
+.admin-overview-product>div{min-width:0}
+.admin-overview-product b,.admin-overview-product strong{overflow-wrap:anywhere}
+.admin-overview-quicklinks{gap:12px;flex-wrap:wrap}
+.admin-overview-quicklinks>div{margin-right:auto}
+.admin-overview-quicklinks>button{border:1px solid var(--dt-border)!important;background:rgba(16,37,54,.8)!important;color:var(--dt-text)!important;padding:0 14px}
+.admin-overview-quicklinks>button:hover{border-color:rgba(57,211,223,.4)!important;background:rgba(57,211,223,.08)!important}
+.admin-overview-footer{gap:10px;flex-wrap:wrap}
+@media(max-width:760px){
+ .admin-overview-content{padding-inline:16px!important}
+ .admin-overview-hero{border-radius:20px!important}
+ .admin-overview-hero-visual{opacity:.42;transform:scale(.82);transform-origin:center right}
+ .admin-overview-panels,.admin-overview-bottom{grid-template-columns:minmax(0,1fr)!important}
+ .admin-overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .admin-overview-quicklinks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-overview-quicklinks>div{grid-column:1/-1}
+ .admin-overview-quicklinks>button{min-width:0;justify-content:flex-start}
+}
+@media(max-width:420px){
+ .admin-overview-metrics{grid-template-columns:minmax(0,1fr)!important}
+ .admin-overview-quicklinks{grid-template-columns:minmax(0,1fr)}
+ .admin-overview-hero-links button{width:100%;justify-content:space-between}
+}
