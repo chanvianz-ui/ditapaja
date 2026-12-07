@@ -507,3 +507,61 @@ body{
  .dt-card-create-page .dt-card-create-form{gap:23px!important}
  .dt-card-create-page .dt-card-create-steps>div{padding-block:12px!important}
 }
+
+
+/* Account settings: strengthen hierarchy, simplify header and keep forms readable on touch screens. */
+.dt-account-settings-page{
+ color:var(--dt-text)!important;
+ background:radial-gradient(ellipse at 84% 0,rgba(57,211,223,.08),transparent 34rem),#07131f!important;
+}
+.dt-account-settings-page>header{
+ border-color:var(--dt-border)!important;background:rgba(7,19,31,.9)!important;
+}
+.dt-account-settings-page>header>div{max-width:1120px!important;min-height:66px}
+.dt-account-settings-page>header a{color:var(--dt-text)!important}
+.dt-account-settings-page>header a span{color:var(--dt-cyan)!important}
+.dt-account-settings-page>header p{color:var(--dt-muted)!important}
+.dt-account-settings-page>header button{
+ min-height:42px;border-color:var(--dt-border)!important;background:rgba(16,37,54,.72)!important;color:var(--dt-muted)!important;
+}
+.dt-account-settings-page>header button:hover{border-color:rgba(57,211,223,.35)!important;color:var(--dt-cyan)!important}
+.dt-account-settings-page>div{max-width:1120px!important}
+.dt-account-settings-page>div>div.rounded-3xl{
+ border-color:var(--dt-border)!important;border-radius:20px!important;
+ background:linear-gradient(145deg,rgba(16,37,54,.96),rgba(9,25,38,.96))!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.14)!important;
+}
+.dt-account-settings-page h1,.dt-account-settings-page h2{color:var(--dt-text)!important;letter-spacing:-.025em}
+.dt-account-settings-page .dt-workspace-panel{
+ border-color:var(--dt-border)!important;border-radius:18px!important;
+ background:linear-gradient(150deg,#102536,#0b1b29)!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.13)!important;
+}
+.dt-account-settings-page .dt-workspace-panel>div:first-child{border-color:var(--dt-border)!important}
+.dt-account-settings-page .dt-workspace-panel [class*="bg-slate-50"]{background:rgba(5,18,29,.72)!important}
+.dt-account-settings-page .dt-workspace-panel [class*="border-slate-"]{border-color:var(--dt-border)!important}
+.dt-account-settings-page .dt-workspace-panel [class*="text-slate-900"],
+.dt-account-settings-page .dt-workspace-panel [class*="text-slate-800"],
+.dt-account-settings-page .dt-workspace-panel [class*="text-slate-700"]{color:var(--dt-text)!important}
+.dt-account-settings-page .dt-workspace-panel [class*="text-slate-500"],
+.dt-account-settings-page .dt-workspace-panel [class*="text-slate-400"]{color:var(--dt-muted)!important}
+.dt-account-settings-page .dt-workspace-panel input{
+ min-height:48px;border-color:var(--dt-border-strong)!important;border-radius:11px!important;
+ background:#071725!important;color:var(--dt-text)!important;
+}
+.dt-account-settings-page .dt-workspace-panel input::placeholder{color:#7893a1!important}
+.dt-account-settings-page .dt-workspace-panel input:focus{
+ border-color:var(--dt-cyan)!important;box-shadow:0 0 0 3px rgba(57,211,223,.12)!important;
+}
+.dt-account-settings-page .dt-workspace-panel button:focus-visible,
+.dt-account-settings-page button:focus-visible{outline:2px solid var(--dt-cyan)!important;outline-offset:3px}
+.dt-account-settings-page .dt-workspace-panel [class*="bg-emerald-50"]{background:rgba(121,227,193,.08)!important}
+.dt-account-settings-page .dt-workspace-panel [class*="text-emerald-700"]{color:#a8efd5!important}
+@media(max-width:640px){
+ .dt-account-settings-page>header>div{padding-inline:14px!important}
+ .dt-account-settings-page>div{padding:20px 14px 32px!important}
+ .dt-account-settings-page>div>div.rounded-3xl{margin-bottom:18px!important;padding:18px!important}
+ .dt-account-settings-page .dt-workspace-panel{padding:18px!important}
+ .dt-account-settings-page .dt-workspace-panel form{gap:18px!important}
+ .dt-account-settings-page>header button{padding-inline:11px!important}
+}
