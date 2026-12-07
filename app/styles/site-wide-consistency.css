@@ -403,3 +403,48 @@ body{
  .admin-overview-quicklinks{grid-template-columns:minmax(0,1fr)}
  .admin-overview-hero-links button{width:100%;justify-content:space-between}
 }
+
+
+/* Dashboard notifications: midnight surfaces, clear unread state and compact mobile rhythm. */
+.dt-notifications-page{
+ color:var(--dt-text)!important;
+ background:radial-gradient(ellipse at 82% 0,rgba(57,211,223,.09),transparent 32rem),#07131f!important;
+}
+.dt-notifications-page>div{max-width:900px!important}
+.dt-notifications-page button{transition:background-color .18s,border-color .18s,color .18s}
+.dt-notifications-page button:focus-visible{outline:2px solid var(--dt-cyan)!important;outline-offset:3px}
+.dt-notifications-page>div>button:first-child{color:var(--dt-muted)!important}
+.dt-notifications-page>div>button:first-child:hover{color:var(--dt-cyan)!important}
+.dt-notifications-page .bg-blue-50{background:rgba(57,211,223,.09)!important}
+.dt-notifications-page .text-blue-600{color:var(--dt-cyan)!important}
+.dt-notifications-page .border-slate-200,
+.dt-notifications-page .border-slate-100{border-color:var(--dt-border)!important}
+.dt-notifications-page section{
+ border:1px solid var(--dt-border)!important;border-radius:18px!important;
+ background:linear-gradient(150deg,#102536,#0b1b29)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.16)!important;
+}
+.dt-notifications-page section article{border-color:var(--dt-border)!important}
+.dt-notifications-page section article.bg-blue-50\/50{background:rgba(57,211,223,.055)!important}
+.dt-notifications-page section article h2{color:var(--dt-text)!important}
+.dt-notifications-page section article p{color:var(--dt-muted)!important}
+.dt-notifications-page section article time{color:#7893a1!important}
+.dt-notifications-page section article button{color:var(--dt-cyan)!important}
+.dt-notifications-page section article button:hover{color:#baf8f1!important}
+.dt-notifications-page .bg-white{background:#102536!important}
+.dt-notifications-page .text-slate-500,
+.dt-notifications-page .text-slate-600{color:var(--dt-muted)!important}
+.dt-notifications-page .text-slate-300,
+.dt-notifications-page .text-slate-400{color:#7893a1!important}
+.dt-notifications-page .border-amber-200{border-color:rgba(240,190,110,.24)!important}
+.dt-notifications-page .bg-amber-50{background:rgba(240,190,110,.08)!important}
+.dt-notifications-page .text-amber-800{color:#f0c98d!important}
+.dt-notifications-page .bg-blue-600{background:#168f9e!important}
+@media(max-width:640px){
+ .dt-notifications-page{padding:22px 14px!important}
+ .dt-notifications-page>div>div:nth-of-type(2){align-items:flex-start!important}
+ .dt-notifications-page section{border-radius:15px!important}
+ .dt-notifications-page section article{gap:11px!important;padding:16px!important}
+ .dt-notifications-page section article time{font-size:10px!important}
+ .dt-notifications-page section article p{line-height:1.65!important}
+}
