@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin-auth";
+import { readRequestBodyLimited } from "../../../lib/read-request-body-limited";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,26 @@ export async function PATCH(request: NextRequest) {
     const auth = await verifyAdmin(request);
     if (!auth.authorized) return auth.response;
 
-    const body = await request.json();
+    if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+      return NextResponse.json({ success: false, error: "Content-Type tidak valid." }, { status: 415 });
+    }
+    let bodyBytes: Uint8Array;
+    try {
+      bodyBytes = await readRequestBodyLimited(request, 8192);
+    } catch (error) {
+      if (error instanceof RangeError) {
+        return NextResponse.json({ success: false, error: "Data perubahan terlalu besar." }, { status: 413 });
+      }
+      return NextResponse.json({ success: false, error: "Format data tidak valid." }, { status: 400 });
+    }
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(new TextDecoder().decode(bodyBytes));
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid JSON");
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ success: false, error: "Format data tidak valid." }, { status: 400 });
+    }
     const id = typeof body.id === "string" ? body.id : "";
     if (!/^[0-9a-f-]{36}$/i.test(id)) {
       return NextResponse.json({ success: false, error: "ID pesanan tidak valid." }, { status: 400 });
