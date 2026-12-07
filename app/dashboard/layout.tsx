@@ -10,6 +10,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import styles from "./dashboard-shell.module.css";
 import "./workspace-v3.css";
+import "./dashboard-experience.css";
 
 const items = [
   { href: "/dashboard", label: "Ringkasan", icon: LayoutDashboard, group: "Ruang kerja", view: "overview" },
