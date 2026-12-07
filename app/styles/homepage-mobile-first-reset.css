@@ -1,0 +1,170 @@
+/* HOMEPAGE RESET — mobile-first layout system, visual hierarchy and touch targets. */
+.dt-home-rebuild{
+ --home-bg:#07131f;--home-panel:#102536;--home-panel-2:#0b1d2c;
+ --home-line:rgba(147,190,205,.17);--home-copy:#edf8fb;--home-muted:#a5bdc9;
+ --home-cyan:#39d3df;--home-mint:#79e3c1;
+ overflow:clip;background:var(--home-bg);color:var(--home-copy);
+}
+.dt-home-rebuild *{scroll-margin-top:82px}
+.dt-home-rebuild .dt-motion-hero-v2{
+ min-height:0!important;padding:28px 16px 30px!important;
+ background:radial-gradient(ellipse at 75% 32%,rgba(57,211,223,.13),transparent 28rem),linear-gradient(155deg,#07131f 0%,#0b2030 58%,#07131f 100%)!important;
+}
+.dt-home-rebuild .dt-motion-hero-v2:before{opacity:.1;background-size:34px 34px}
+.dt-home-rebuild .dt-motion-layout{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:24px!important;width:100%!important;min-height:0!important;margin:0 auto!important;
+}
+.dt-home-rebuild .dt-motion-copy{max-width:none!important;padding:18px 2px 0!important}
+.dt-home-rebuild .dt-motion-copy h1{
+ max-width:12ch!important;margin:17px 0 15px!important;font-size:clamp(43px,12vw,66px)!important;
+ line-height:.98!important;letter-spacing:-.075em!important;
+}
+.dt-home-rebuild .dt-motion-copy h1 em{color:var(--home-mint)!important}
+.dt-home-rebuild .dt-motion-copy>p{max-width:36rem!important;font-size:14px!important;line-height:1.72!important;color:#b6cbd5!important}
+.dt-home-rebuild .dt-real-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-top:22px!important}
+.dt-home-rebuild .dt-real-primary{
+ justify-content:center!important;min-height:54px!important;border-radius:13px!important;
+ background:linear-gradient(110deg,#55d9e2,#8de7c6)!important;color:#062331!important;
+ font-size:14px!important;box-shadow:0 12px 28px rgba(57,211,223,.16)!important;
+}
+.dt-home-rebuild .dt-real-secondary{
+ justify-content:center!important;min-height:48px!important;border:1px solid var(--home-line)!important;
+ border-radius:12px!important;background:rgba(16,37,54,.6)!important;font-size:13px!important;
+}
+.dt-home-rebuild .dt-real-benefits{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin-top:19px!important}
+.dt-home-rebuild .dt-real-benefits span{min-height:42px;padding:9px 10px!important;border:1px solid var(--home-line)!important;border-radius:10px!important;background:rgba(16,37,54,.55)!important;font-size:10px!important}
+.dt-home-rebuild .dt-motion-stage-v2{
+ display:flex!important;flex-direction:column!important;gap:16px!important;min-height:0!important;
+ padding:14px!important;border-radius:20px!important;border:1px solid rgba(57,211,223,.2)!important;
+ background:radial-gradient(ellipse at 50% 15%,rgba(57,211,223,.1),transparent 55%),linear-gradient(150deg,#102536,#081725)!important;
+ box-shadow:0 22px 54px rgba(0,0,0,.25)!important;overflow:hidden!important;
+}
+.dt-home-rebuild .dt-motion-stage-top{position:static!important;padding:2px 2px 12px!important;font-size:9px!important}
+.dt-home-rebuild .dt-motion-card-wrap{
+ position:relative!important;inset:auto!important;order:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;gap:9px!important;width:100%!important;
+ transform:none!important;opacity:1!important;pointer-events:auto!important;
+}
+.dt-home-rebuild .dt-motion-card-v2{
+ position:relative!important;left:auto!important;top:auto!important;width:min(100%,280px)!important;
+ height:auto!important;aspect-ratio:1.58!important;padding:18px!important;border-radius:15px!important;
+ transform:none!important;touch-action:pan-y!important;
+}
+.dt-home-rebuild .dt-motion-card-v2:active{transform:scale(.985)!important}
+.dt-home-rebuild .dt-motion-card-center b{font-size:clamp(27px,8vw,38px)!important}
+.dt-home-rebuild .dt-motion-card-caption{font-size:9px!important;text-align:center!important}
+.dt-home-rebuild .dt-motion-phone-wrap{
+ position:relative!important;inset:auto!important;order:2!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;width:100%!important;
+ transform:none!important;margin:0 auto!important;
+}
+.dt-home-rebuild .dt-motion-phone-v2{width:min(100%,260px)!important;margin:0 auto!important;transform:none!important}
+.dt-home-rebuild .dt-motion-phone-caption{margin-top:9px!important;font-size:8px!important;text-align:center}
+.dt-home-rebuild .dt-motion-nfc-wave{display:none!important}
+.dt-home-rebuild .dt-motion-instruction{
+ position:static!important;order:3!important;display:flex!important;align-items:center!important;
+ gap:11px!important;margin:0!important;padding:12px!important;border-radius:13px!important;
+}
+.dt-home-rebuild .dt-motion-instruction b{font-size:12px!important}
+.dt-home-rebuild .dt-motion-instruction small{font-size:10px!important;line-height:1.5!important}
+.dt-home-rebuild .dt-motion-instruction button{min-height:40px!important;border-radius:10px!important}
+.dt-home-rebuild .dt-motion-grid-floor,.dt-home-rebuild .dt-motion-ambient{opacity:.35!important}
+.dt-home-rebuild .dt-origin-section,.dt-home-rebuild .nx-collection,.dt-home-rebuild .dt-how-section,
+.dt-home-rebuild .dt-behind,.dt-home-rebuild .dt-remember-section{
+ padding:54px 16px!important;
+}
+.dt-home-rebuild .dt-origin-shell,.dt-home-rebuild .ed-section-heading,
+.dt-home-rebuild .dt-how-heading,.dt-home-rebuild .dt-remember-main{
+ width:100%!important;max-width:1180px!important;margin-inline:auto!important;
+}
+.dt-home-rebuild .dt-origin-shell{display:grid!important;grid-template-columns:1fr!important;gap:25px!important}
+.dt-home-rebuild .dt-origin-intro h2,.dt-home-rebuild .ed-section-heading h2,
+.dt-home-rebuild .dt-how-heading h2,.dt-home-rebuild .dt-remember-copy h2,
+.dt-home-rebuild .dt-behind-copy h2{
+ font-size:clamp(34px,9vw,52px)!important;line-height:1.02!important;letter-spacing:-.065em!important;
+}
+.dt-home-rebuild .dt-origin-intro>p,.dt-home-rebuild .ed-section-heading>p,
+.dt-home-rebuild .dt-how-heading>p,.dt-home-rebuild .dt-remember-description,
+.dt-home-rebuild .dt-behind-intro{font-size:14px!important;line-height:1.75!important;color:var(--home-muted)!important}
+.dt-home-rebuild .dt-origin-faq-item{border-color:var(--home-line)!important}
+.dt-home-rebuild .dt-origin-faq-trigger{min-height:68px!important;gap:12px!important;padding:15px 0!important}
+.dt-home-rebuild .dt-origin-faq-question{font-size:14px!important;line-height:1.4!important}
+.dt-home-rebuild .dt-origin-faq-answer p{font-size:13px!important;line-height:1.75!important}
+.dt-home-rebuild .ed-section-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;margin-bottom:22px!important}
+.dt-home-rebuild .nx-collection{background:linear-gradient(180deg,#091a28,#07131f)!important}
+.dt-home-rebuild .dt-how-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+.dt-home-rebuild .dt-how-workspace{display:flex!important;flex-direction:column!important;gap:16px!important;margin-top:24px!important}
+.dt-home-rebuild .dt-how-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.dt-home-rebuild .dt-how-step{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;min-height:100px!important;padding:12px!important;border:1px solid var(--home-line)!important;border-radius:13px!important;background:#0d2130!important}
+.dt-home-rebuild .dt-how-step-label{font-size:11px!important;line-height:1.3!important}
+.dt-home-rebuild .dt-how-step-number{font-size:10px!important;color:var(--home-cyan)!important}
+.dt-home-rebuild .dt-how-step-indicator{display:none!important}
+.dt-home-rebuild .dt-how-panel{display:flex!important;flex-direction:column!important;gap:16px!important;padding:18px!important;border:1px solid var(--home-line)!important;border-radius:17px!important;background:#102536!important}
+.dt-home-rebuild .dt-how-copy h3{font-size:23px!important}
+.dt-home-rebuild .dt-how-copy p{font-size:13px!important;line-height:1.7!important;color:var(--home-muted)!important}
+.dt-home-rebuild .dt-how-visual{min-height:260px!important;border-radius:13px!important}
+.dt-home-rebuild .dt-behind{display:grid!important;grid-template-columns:1fr!important;gap:25px!important;background:#091a28!important}
+.dt-home-rebuild .dt-behind-visual{min-width:0!important}
+.dt-home-rebuild .dt-behind-panel{width:100%!important;max-width:none!important;padding:16px!important;border-radius:16px!important}
+.dt-home-rebuild .dt-behind-panel-heading b{font-size:25px!important}
+.dt-home-rebuild .dt-behind-metrics{grid-template-columns:1fr 1fr!important;gap:9px!important}
+.dt-home-rebuild .dt-behind-metrics>div{padding:12px!important}
+.dt-home-rebuild .dt-remember-main{display:grid!important;grid-template-columns:1fr!important;gap:25px!important}
+.dt-home-rebuild .dt-memory-experience{min-width:0!important}
+.dt-home-rebuild .dt-memory-scene{min-height:310px!important}
+.dt-home-rebuild .dt-memory-controls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.dt-home-rebuild .dt-memory-controls button{min-height:55px!important;padding:9px!important;border:1px solid var(--home-line)!important;border-radius:10px!important}
+.dt-home-rebuild .dt-memory-controls button b{font-size:9px!important}
+.dt-home-rebuild .dt-memory-detail{display:flex!important;flex-direction:column!important;gap:8px!important}
+.dt-home-rebuild .dt-remember-actions{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+.dt-home-rebuild .dt-remember-actions .ed-button{justify-content:center!important;min-height:52px!important;border-radius:12px!important}
+.dt-home-rebuild .dt-remember-secondary{display:flex!important;justify-content:center!important;align-items:center!important;min-height:46px!important;border:1px solid var(--home-line)!important;border-radius:12px!important}
+.dt-home-rebuild .dt-footer-main{display:grid!important;grid-template-columns:1fr!important;gap:28px!important}
+.dt-home-rebuild .dt-footer-links{display:grid!important;grid-template-columns:1fr 1fr!important;gap:20px!important}
+.dt-home-rebuild .dt-footer-contact{min-height:86px!important;padding:16px!important;border:1px solid var(--home-line)!important;border-radius:14px!important}
+.dt-home-rebuild .dt-footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+.dt-home-rebuild .dt-footer-bottom a{order:2!important}
+.dt-home-rebuild a:focus-visible,.dt-home-rebuild button:focus-visible{outline:2px solid var(--home-cyan)!important;outline-offset:3px!important}
+.dt-home-rebuild button,.dt-home-rebuild a{touch-action:manipulation}
+.dt-home-rebuild .dt-real-hero-photo{inset:0!important;opacity:.16!important}
+.dt-home-rebuild .dt-real-hero-shade{background:linear-gradient(180deg,rgba(7,19,31,.65),#07131f 85%)!important}
+@media(min-width:760px){
+ .dt-home-rebuild .dt-motion-hero-v2{padding:58px clamp(28px,5vw,76px) 56px!important}
+ .dt-home-rebuild .dt-motion-layout{display:grid!important;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr)!important;align-items:center!important;gap:34px!important;max-width:1320px!important}
+ .dt-home-rebuild .dt-motion-copy{padding:0!important}
+ .dt-home-rebuild .dt-motion-copy h1{font-size:clamp(56px,6vw,82px)!important}
+ .dt-home-rebuild .dt-real-actions{display:flex!important;flex-wrap:wrap!important}
+ .dt-home-rebuild .dt-real-primary,.dt-home-rebuild .dt-real-secondary{width:auto!important;padding-inline:20px!important}
+ .dt-home-rebuild .dt-motion-stage-v2{min-height:650px!important;padding:16px!important}
+ .dt-home-rebuild .dt-motion-card-wrap{position:absolute!important;left:2%!important;top:48%!important;order:initial!important;width:42%!important;transform:translateY(-50%) rotate(-3deg)!important}
+ .dt-home-rebuild .dt-motion-card-v2{width:100%!important;max-width:330px!important}
+ .dt-home-rebuild .dt-motion-phone-wrap{position:absolute!important;right:5%!important;top:50%!important;order:initial!important;width:48%!important;transform:translateY(-50%)!important}
+ .dt-home-rebuild .dt-motion-instruction{position:absolute!important;right:16px!important;bottom:16px!important;left:16px!important;order:initial!important}
+ .dt-home-rebuild .dt-motion-nfc-wave{display:block!important}
+ .dt-home-rebuild .dt-origin-section,.dt-home-rebuild .nx-collection,.dt-home-rebuild .dt-how-section,
+ .dt-home-rebuild .dt-behind,.dt-home-rebuild .dt-remember-section{padding:78px clamp(28px,5vw,76px)!important}
+ .dt-home-rebuild .dt-origin-shell{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:60px!important}
+ .dt-home-rebuild .ed-section-heading,.dt-home-rebuild .dt-how-heading{flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;gap:40px!important}
+ .dt-home-rebuild .dt-how-panel{display:grid!important;grid-template-columns:.8fr 1.2fr!important;align-items:center!important;padding:28px!important}
+ .dt-home-rebuild .dt-behind{grid-template-columns:.8fr 1.2fr!important;align-items:center!important}
+ .dt-home-rebuild .dt-remember-main{grid-template-columns:.8fr 1.2fr!important;align-items:center!important}
+ .dt-home-rebuild .dt-remember-actions{display:flex!important;flex-wrap:wrap!important}
+ .dt-home-rebuild .dt-footer-main{grid-template-columns:1.1fr 1fr .8fr!important;align-items:start!important}
+ .dt-home-rebuild .dt-footer-bottom{flex-direction:row!important;align-items:center!important}
+}
+@media(min-width:1100px){
+ .dt-home-rebuild .dt-motion-stage-v2{min-height:690px!important}
+ .dt-home-rebuild .dt-motion-card-wrap{left:5%!important;width:43%!important}
+ .dt-home-rebuild .dt-motion-phone-wrap{right:8%!important;width:42%!important}
+}
+@media(max-width:380px){
+ .dt-home-rebuild .dt-motion-hero-v2{padding-inline:12px!important}
+ .dt-home-rebuild .dt-motion-stage-v2{padding:10px!important}
+ .dt-home-rebuild .dt-how-step{padding:9px!important;min-height:94px!important}
+ .dt-home-rebuild .dt-how-step-label{font-size:10px!important}
+ .dt-home-rebuild .dt-footer-links{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dt-home-rebuild *, .dt-home-rebuild *:before,.dt-home-rebuild *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
