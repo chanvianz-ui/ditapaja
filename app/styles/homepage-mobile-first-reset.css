@@ -172,3 +172,34 @@
 /* Keep the NFC gesture available on touch and mouse layouts. */
 .dt-home-rebuild .dt-motion-card-v2{transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0)!important;touch-action:none!important;will-change:transform}
 .dt-home-rebuild .dt-motion-card-v2:active{transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0)!important}
+
+
+/* Compact, readable actions; keep the existing labels and remove decorative glyph noise. */
+.dt-home-rebuild .dt-real-actions{gap:10px!important}
+.dt-home-rebuild .dt-real-primary,
+.dt-home-rebuild .dt-real-secondary,
+.dt-home-rebuild .dt-remember-actions .ed-button,
+.dt-home-rebuild .dt-origin-cta{
+  min-height:46px!important;
+  padding:11px 16px!important;
+  gap:9px!important;
+  font-size:15px!important;
+  line-height:1.2!important;
+  font-weight:700!important;
+  letter-spacing:-.01em!important;
+}
+.dt-home-rebuild .dt-real-primary{width:auto!important;min-width:0!important}
+.dt-home-rebuild .dt-real-secondary{font-size:14px!important;font-weight:650!important}
+.dt-home-rebuild .dt-remember-secondary{font-size:14px!important;font-weight:650!important;gap:8px!important}
+.dt-home-rebuild .dt-google-write-quick-arrow{display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important}
+.dt-home-rebuild .dt-google-action-pills button,
+.dt-home-rebuild .dt-google-action-pills a,
+.dt-home-rebuild .dt-motion-app-nav button{gap:5px!important}
+.dt-home-rebuild .dt-google-action-pills button,
+.dt-home-rebuild .dt-google-action-pills a{font-size:10px!important}
+.dt-home-rebuild .dt-google-info-list>div>button{display:grid!important;place-items:center!important}
+.dt-home-rebuild .dt-motion-screen-title>button{display:grid!important;place-items:center!important}
+@media(max-width:759px){
+  .dt-home-rebuild .dt-real-primary{min-height:44px!important;padding:10px 15px!important;font-size:15px!important}
+  .dt-home-rebuild .dt-real-secondary{min-height:40px!important;padding:8px 12px!important}
+}
