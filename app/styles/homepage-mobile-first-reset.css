@@ -49,7 +49,7 @@
 .dt-home-rebuild .dt-motion-card-v2{
  position:relative!important;left:auto!important;top:auto!important;width:min(100%,280px)!important;
  height:auto!important;aspect-ratio:1.58!important;padding:18px!important;border-radius:15px!important;
- transform:none!important;touch-action:pan-y!important;
+ transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0)!important;touch-action:none!important;
 }
 .dt-home-rebuild .dt-motion-card-v2:active{transform:scale(.985)!important}
 .dt-home-rebuild .dt-motion-card-center b{font-size:clamp(27px,8vw,38px)!important}
@@ -168,3 +168,7 @@
 @media(prefers-reduced-motion:reduce){
  .dt-home-rebuild *, .dt-home-rebuild *:before,.dt-home-rebuild *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Keep the NFC gesture available on touch and mouse layouts. */
+.dt-home-rebuild .dt-motion-card-v2{transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0)!important;touch-action:none!important;will-change:transform}
+.dt-home-rebuild .dt-motion-card-v2:active{transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0)!important}
