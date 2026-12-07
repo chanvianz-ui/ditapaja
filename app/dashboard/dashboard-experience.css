@@ -269,3 +269,78 @@
 .dt-reset-dashboard .dt-bar-clicks{
   background:linear-gradient(180deg,#79e3c1,#168f9e)!important;
 }
+
+
+/* Business workspace: align legacy light/green page with the midnight system. */
+.dt-business-page{
+  color:var(--dt-text)!important;
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(57,211,223,.10),transparent 34rem),
+    linear-gradient(145deg,#07131f 0%,#0b1b29 58%,#081522 100%)!important;
+}
+.dt-business-page .dt-business-hero{
+  border:1px solid rgba(57,211,223,.2)!important;
+  background:
+    radial-gradient(circle at 88% 12%,rgba(57,211,223,.18),transparent 16rem),
+    linear-gradient(125deg,#102d43 0%,#102536 58%,#0b1b29 100%)!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.22)!important;
+}
+.dt-business-page .dt-workspace-panel{
+  border:1px solid var(--dt-border)!important;
+  background:linear-gradient(155deg,rgba(16,37,54,.98),rgba(10,27,41,.98))!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.14)!important;
+}
+.dt-business-page h1,
+.dt-business-page h2,
+.dt-business-page label,
+.dt-business-page strong{color:var(--dt-text)!important}
+.dt-business-page p,
+.dt-business-page .text-slate-500,
+.dt-business-page .text-slate-600{color:var(--dt-muted)!important}
+.dt-business-page .text-\\[\\#779078\\],
+.dt-business-page .text-\\[\\#78917a\\],
+.dt-business-page .text-\\[\\#557b62\\]{color:var(--dt-cyan)!important}
+.dt-business-page .border-\\[\\#edf1eb\\],
+.dt-business-page .border-\\[\\#dce7d9\\]{border-color:var(--dt-border)!important}
+.dt-business-page input,
+.dt-business-page textarea{
+  border-color:var(--dt-border-strong)!important;
+  background:#091a28!important;
+  color:var(--dt-text)!important;
+}
+.dt-business-page input::placeholder,
+.dt-business-page textarea::placeholder{color:#7893a1!important}
+.dt-business-page input:focus,
+.dt-business-page textarea:focus{
+  border-color:var(--dt-cyan)!important;
+  box-shadow:0 0 0 3px rgba(57,211,223,.12)!important;
+}
+.dt-business-page button.bg-blue-600{
+  border:1px solid rgba(57,211,223,.34)!important;
+  background:linear-gradient(115deg,#1762cf,#168f9e 62%,#39d3df)!important;
+  color:#f4ffff!important;
+}
+.dt-business-page button.bg-blue-600:hover{filter:brightness(1.08)}
+.dt-business-page button.border-slate-200,
+.dt-business-page button.border-slate-300{
+  border-color:var(--dt-border-strong)!important;
+  background:#102536!important;
+  color:var(--dt-text)!important;
+}
+.dt-business-page .bg-white,
+.dt-business-page .bg-slate-50,
+.dt-business-page .bg-\\[\\#edf4ec\\]{
+  background:#102536!important;
+}
+.dt-business-page .text-slate-900,
+.dt-business-page .text-\\[\\#203329\\]{color:var(--dt-text)!important}
+.dt-business-page .text-emerald-100,
+.dt-business-page .text-emerald-100\\/70{color:#baf8f1!important}
+.dt-business-page .border-slate-200,
+.dt-business-page .border-slate-200\\/80,
+.dt-business-page .border-slate-200\\/90{border-color:var(--dt-border)!important}
+@media(max-width:640px){
+  .dt-business-page{padding-top:18px!important;padding-bottom:28px!important}
+  .dt-business-page .dt-business-hero{gap:22px!important;border-radius:22px!important;padding:22px!important}
+  .dt-business-page .dt-workspace-panel{border-radius:20px!important;padding:18px!important}
+}
