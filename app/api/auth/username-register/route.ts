@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { readRequestBodyLimited } from "../../../lib/read-request-body-limited";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,21 @@ export async function POST(request: NextRequest) {
 
     const length = Number(request.headers.get("content-length") || 0);
     if (length > 4096) return json({ success: false, error: "Permintaan terlalu besar." }, 413);
-    const body = await request.json() as Record<string, unknown>;
+    let rawBody: Uint8Array;
+    try {
+      rawBody = await readRequestBodyLimited(request, 4096);
+    } catch (error) {
+      if (error instanceof RangeError) return json({ success: false, error: "Permintaan terlalu besar." }, 413);
+      return json({ success: false, error: "Format permintaan tidak valid." }, 400);
+    }
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(new TextDecoder().decode(rawBody));
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid JSON payload");
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return json({ success: false, error: "Format permintaan tidak valid." }, 400);
+    }
     const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
     const fullName = typeof body.fullName === "string" ? body.fullName.trim() : "";
