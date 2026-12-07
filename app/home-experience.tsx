@@ -558,7 +558,7 @@ function HeroExperience() {
                 )}
                 {phoneView === "details" && (
                   <div className="dt-motion-app-screen">
-                    <div className="dt-motion-screen-title"><button type="button" onClick={()=>setPhoneView("review")}>•</button><span><b>Business details</b><small>GET TO KNOW US</small></span></div>
+                    <div className="dt-motion-screen-title"><button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><ChevronLeft size={15}/></button><span><b>Business details</b><small>GET TO KNOW US</small></span></div>
                     <div className="dt-motion-detail-map"><span>⌖</span><i>JAKARTA</i></div>
                     <div className="dt-motion-detail-content"><b>Kopi Senja</b><span>Specialty coffee & slow moments</span><p>Jl. Senopati, Jakarta Selatan<br/>Open today · 08.00–22.00</p><button type="button" onClick={()=>setPhoneView("review")}>Back to review <ArrowUpRight size={12}/></button></div>
                     <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" className="active" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
