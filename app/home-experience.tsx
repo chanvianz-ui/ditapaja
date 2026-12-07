@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, Sparkles, Bookmark, Check, Link2, MapPin, MessageCircle, MoreHorizontal, Navigation, Nfc, Search, Smartphone, Wifi, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ChevronLeft, Sparkles, Bookmark, Check, Clock3, Home as HomeIcon, Image as ImageIcon, Info, Link2, MapPin, MessageCircle, MoreHorizontal, Navigation, Nfc, PenLine, Phone, Search, Smartphone, Wifi, X } from "lucide-react";
 import SiteHeader from "./components/site-header";
 import ProductCarousel from "./components/product-carousel";
 import { PRODUCT_LIST } from "./lib/product-catalog";
@@ -114,7 +114,7 @@ function RememberSection() {
           <p className="dt-remember-description">Pengalaman yang baik layak diingat. Buat pelanggan lebih mudah menemukan bisnismu, kembali, dan membagikan kesan mereka.</p>
           <div className="dt-remember-actions">
             <a className="ed-button" href="/koleksi">Temukan kartu kamu <ArrowUpRight size={17}/></a>
-            <a className="dt-remember-secondary" href="#cara-kerja">Lihat cara kerja <span>•</span></a>
+            <a className="dt-remember-secondary" href="#cara-kerja">Lihat cara kerja <ArrowUpRight size={15}/></a>
           </div>
         </div>
         <div className="dt-memory-experience" aria-label="Jelajahi perjalanan pelanggan dengan DiTapAja">
@@ -469,21 +469,21 @@ function HeroExperience() {
                       <button type="button" className="dt-google-write-quick" onClick={()=>{setRating(0);setPhoneView("write");}}>
                         <span className="dt-google-write-quick-stars" aria-hidden="true">★★★★★</span>
                         <span><b>Tulis ulasan</b><small>Bagikan pengalamanmu tentang tempat ini</small></span>
-                        <span className="dt-google-write-quick-arrow">•</span>
+                        <span className="dt-google-write-quick-arrow"><ArrowRight size={16}/></span>
                       </button>
                       <div className="dt-google-open-row"><span className="dt-google-open">Buka</span><span>· Tutup 22.00</span><span>· Rp25–50 rb</span></div>
                       <div className="dt-google-action-pills">
                         <a href="https://maps.app.goo.gl/kQR7hMfPdd7EKAh6" target="_blank" rel="noopener noreferrer"><Navigation size={12}/>Rute</a>
-                        <button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Foto</button>
-                        <button type="button" onClick={()=>setPhoneView("write")}><span>✎</span>Ulasan</button>
+                        <button type="button" onClick={()=>setPhoneView("photos")}><ImageIcon size={12}/>Foto</button>
+                        <button type="button" onClick={()=>setPhoneView("write")}><PenLine size={12}/>Ulasan</button>
                         <button type="button" onClick={()=>setSavedPlace((value)=>!value)}><Bookmark size={12}/>Simpan</button>
                       </div>
                       <div className="dt-google-tabs" role="group" aria-label="Informasi bisnis"><button type="button" className="active" aria-current="page">Ringkasan</button><button type="button" onClick={()=>setPhoneView("photos")}>Foto</button><button type="button" onClick={()=>setPhoneView("details")}>Info</button></div>
                       <div className="dt-google-info-list">
-                        <div><span className="info-icon">⌖</span><span><b>Jl. Senopati No. 41, Jakarta Selatan</b><small>Kebayoran Baru, DKI Jakarta</small></span><button type="button" aria-label="Buka petunjuk arah" onClick={()=>window.open("https://maps.app.goo.gl/kQR7hMfPdd7EKAh6","_blank","noopener,noreferrer")}>•</button></div>
-                        <div><span className="info-icon">◷</span><span><b><em>Open</em> · Closes 10 PM</b><small>Hours may differ on holidays</small></span><button type="button" onClick={()=>setPhoneView("details")}>⌄</button></div>
-                        <div><span className="info-icon">☎</span><span><b>+62 21 7280 8899</b><small>Call the business</small></span></div>
-                        <div><span className="info-icon">◎</span><span><b>instagram.com/kopisenja</b><small>Social profile · Sample</small></span></div>
+                        <div><span className="info-icon"><MapPin size={13}/></span><span><b>Jl. Senopati No. 41, Jakarta Selatan</b><small>Kebayoran Baru, DKI Jakarta</small></span><button type="button" aria-label="Buka petunjuk arah" onClick={()=>window.open("https://maps.app.goo.gl/kQR7hMfPdd7EKAh6","_blank","noopener,noreferrer")}><ArrowUpRight size={13}/></button></div>
+                        <div><span className="info-icon"><Clock3 size={13}/></span><span><b><em>Open</em> · Closes 10 PM</b><small>Hours may differ on holidays</small></span><button type="button" onClick={()=>setPhoneView("details")}><ChevronLeft size={13}/></button></div>
+                        <div><span className="info-icon"><Phone size={13}/></span><span><b>+62 21 7280 8899</b><small>Call the business</small></span></div>
+                        <div><span className="info-icon"><Info size={13}/></span><span><b>instagram.com/kopisenja</b><small>Social profile · Sample</small></span></div>
                       </div>
                       <div className="dt-google-popular-times"><div><b>Popular times</b><small>MONDAY</small></div><div className="dt-popular-chart">{[18,28,43,65,88,74,51,34,21,12,8,5].map((height,index)=><i key={index} style={{height:height+"%"}} className={index===4?"current":""}/>)}</div><div className="dt-popular-labels"><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span></div></div>
                       <div className="dt-google-review-card">
@@ -501,7 +501,7 @@ function HeroExperience() {
                 {phoneView === "write" && (
                   <div className="dt-google-write-screen" aria-label="Formulir tulis ulasan">
                     <div className="dt-google-write-header">
-                      <button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><RotateCcw size={17}/></button>
+                      <button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><ChevronLeft size={17}/></button>
                       <b>Tulis ulasan</b>
                       <button type="button" aria-label="Tutup formulir ulasan" onClick={()=>setPhoneView("review")}><X size={17}/></button>
                     </div>
@@ -536,7 +536,7 @@ function HeroExperience() {
                           <div className="dt-google-write-tools"><span>Ulasan akan terlihat publik</span><small>{reviewText.length}/500</small></div>
                         </div>
                         <div className="dt-google-write-submit">
-                          <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Kirim ulasan <span>•</span></button>
+                          <button className="dt-google-post-button" type="button" disabled={!rating || !reviewText.trim()} onClick={()=>setReviewSubmitted(true)}>Kirim ulasan <ArrowUpRight size={14}/></button>
                           <small className="dt-google-disclaimer">Simulasi interaktif · Tidak mengirim data ke Google</small>
                         </div>
                       </div>
@@ -545,7 +545,7 @@ function HeroExperience() {
                 )}
                 {phoneView === "photos" && (
                   <div className="dt-motion-app-screen">
-                    <div className="dt-motion-screen-title"><button type="button" onClick={()=>setPhoneView("review")}>•</button><span><b>Inside Kopi Senja</b><small>THE SPACE & THE MOMENTS</small></span></div>
+                    <div className="dt-motion-screen-title"><button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><ChevronLeft size={15}/></button><span><b>Inside Kopi Senja</b><small>THE SPACE & THE MOMENTS</small></span></div>
                     <div className="dt-motion-photo-grid" aria-label="Foto suasana dan menu Kopi Senja">
                       <figure className="dt-motion-photo photo-one"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&auto=format&fit=crop&q=85" alt="Interior kedai kopi dengan cahaya hangat" loading="eager"/><figcaption>Interior</figcaption></figure>
                       <figure className="dt-motion-photo photo-two"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&auto=format&fit=crop&q=85" alt="Barista menyiapkan kopi" loading="eager"/><figcaption>Our coffee</figcaption></figure>
@@ -553,7 +553,7 @@ function HeroExperience() {
                       <figure className="dt-motion-photo photo-four"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&auto=format&fit=crop&q=85" alt="Sajian kopi di meja" loading="eager"/><figcaption>Moments</figcaption></figure>
                     </div>
                     <p className="dt-motion-photo-copy">Photos · Contoh visual untuk simulasi DiTapAja.</p>
-                    <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" className="active" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
+                    <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><HomeIcon size={13}/>Home</button><button type="button" className="active" onClick={()=>setPhoneView("photos")}><ImageIcon size={13}/>Photos</button><button type="button" onClick={()=>setPhoneView("details")}><Info size={13}/>Info</button></div>
                   </div>
                 )}
                 {phoneView === "details" && (
