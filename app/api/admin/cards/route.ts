@@ -1,6 +1,26 @@
+import { readRequestBodyLimited } from "../../../lib/read-request-body-limited";
 import { createHash, randomBytes, randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin-auth";
+
+async function readJsonObject(request: NextRequest, maxBytes = 8192): Promise<Record<string, unknown> | null> {
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return null;
+  let bytes: Uint8Array;
+  try {
+    bytes = await readRequestBodyLimited(request, maxBytes);
+  } catch {
+    return null;
+  }
+  try {
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed as Record<string, unknown>
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 
 function makePin() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -29,7 +49,8 @@ export async function POST(request: NextRequest) {
     const auth = await verifyAdmin(request);
     if (!auth.authorized) return auth.response;
 
-    const body = await request.json();
+    const body = await readJsonObject(request);
+    if (!body) return NextResponse.json({ success: false, error: "Format permintaan tidak valid atau terlalu besar." }, { status: 400 });
     const cardName = String(body.cardName || "").trim();
     const destinationUrl = String(body.destinationUrl || "").trim();
 
