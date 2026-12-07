@@ -50,3 +50,18 @@
  .dt-admin-shell main,.dt-admin-shell section{min-width:0}
  .dt-admin-shell .overflow-x-auto{-webkit-overflow-scrolling:touch}
 }
+
+/* Keep legacy admin utility classes aligned with the midnight/cyan system. */
+.dt-admin-shell [class*="text-[#d2a17d]"],
+.dt-admin-shell [class*="text-[#d8b67c]"],
+.dt-admin-shell [class*="text-[#e0b28f]"]{color:#39d3df!important}
+.dt-admin-shell [class*="bg-[#2a241b]"],
+.dt-admin-shell [class*="bg-[#211d27]"],
+.dt-admin-shell [class*="bg-[#3a2a20]"]{background:rgba(57,211,223,.09)!important;border-color:rgba(57,211,223,.18)!important}
+.dt-admin-shell [class*="border-[#63383e]"]{border-color:rgba(240,142,152,.32)!important}
+.dt-admin-shell [class*="text-[#e5a4a4]"]{color:#f0a5ad!important}
+.dt-admin-shell [class*="bg-[#2b1b1d]"]{background:rgba(240,142,152,.09)!important}
+.dt-admin-shell .rounded-2xl{border-radius:18px}
+.dt-admin-shell .rounded-xl{border-radius:13px}
+.dt-admin-shell button:not(:disabled){touch-action:manipulation}
+.dt-admin-shell [class*="px-6"][class*="py-5"]{overflow-wrap:anywhere}
