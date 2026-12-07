@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, BarChart3, CalendarDays, Check, Link2, MonitorSmartphone, Nfc, QrCode, Settings2 } from "lucide-react";
 import SiteHeader from "../../components/site-header";
@@ -37,7 +38,7 @@ function ProductArtwork({tone}:{tone:string}){return <div className={styles.art}
 export default async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = isProductSlug(slug) ? collection[slug] : undefined;
-  if (!product) return <main className={styles.page}><SiteHeader /><section className={styles.hero}><div><span className={styles.eyebrow}>DITAPAJA / 404</span><h1 className={styles.title}>Produk tidak ditemukan.</h1><Link className={styles.primary} href="/koleksi">Kembali ke koleksi <ArrowUpRight size={16} /></Link></div></section></main>;
+  if (!product) notFound();
 
   const minimumQuantity = product.minimum;
   const minimumTotal = product.price * minimumQuantity;
