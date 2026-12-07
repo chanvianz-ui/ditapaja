@@ -342,7 +342,7 @@ function HeroExperience() {
 
   const beginDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
-    dragStart.current = {x:event.clientX,y:event.clientY,vertical:window.matchMedia("(max-width: 759px)").matches};
+    dragStart.current = {x:event.clientX,y:event.clientY,vertical:false};
     dragProgress.current = 0;
     suppressCardClick.current = false;
     setConnected(false);
@@ -420,7 +420,7 @@ function HeroExperience() {
           <p>Berikan pelanggan cara yang lebih mudah untuk menemukan dan mengulas bisnismu. Cukup dekatkan ponsel ke kartu.</p>
           <div className="dt-real-actions">
             <a href="#koleksi" className="dt-real-primary">Pilih kartu kamu <ArrowUpRight size={17}/></a>
-            <a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <span>•</span></a>
+            <a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <ArrowUpRight size={15}/></a>
           </div>
         </div>
 
