@@ -113,7 +113,7 @@ function RememberSection() {
           <h2 id="dt-remember-title">Be the place<br/>they <em>remember.</em></h2>
           <p className="dt-remember-description">Pengalaman yang baik layak diingat. Buat pelanggan lebih mudah menemukan bisnismu, kembali, dan membagikan kesan mereka.</p>
           <div className="dt-remember-actions">
-            <a className="ed-button" href="/koleksi">Temukan kartu kamu <ArrowUpRight size={17}/></a>
+            <a className="ed-button" href="/koleksi">Lihat koleksi kartu <ArrowUpRight size={17}/></a>
             <a className="dt-remember-secondary" href="#cara-kerja">Lihat cara kerja <ArrowUpRight size={15}/></a>
           </div>
         </div>
@@ -417,9 +417,9 @@ function HeroExperience() {
       <div className="dt-motion-layout">
         <div className="dt-motion-copy">
           <h1 id="dt-real-title">Make every<br/>moment <em>count.</em></h1>
-          <p>Berikan pelanggan cara yang lebih mudah untuk menemukan dan mengulas bisnismu. Cukup dekatkan ponsel ke kartu.</p>
+          <p>Bantu pelanggan membuka halaman ulasan bisnismu dengan satu tap NFC atau scan QR. Tanpa aplikasi tambahan.</p>
           <div className="dt-real-actions">
-            <a href="#koleksi" className="dt-real-primary">Pilih kartu kamu <ArrowUpRight size={17}/></a>
+            <a href="#koleksi" className="dt-real-primary">Pilih kartu <ArrowUpRight size={17}/></a>
             <a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <ArrowUpRight size={15}/></a>
           </div>
         </div>
@@ -481,13 +481,13 @@ function HeroExperience() {
                       <div className="dt-google-tabs" role="group" aria-label="Informasi bisnis"><button type="button" className="active" aria-current="page">Ringkasan</button><button type="button" onClick={()=>setPhoneView("photos")}>Foto</button><button type="button" onClick={()=>setPhoneView("details")}>Info</button></div>
                       <div className="dt-google-info-list">
                         <div><span className="info-icon"><MapPin size={13}/></span><span><b>Jl. Senopati No. 41, Jakarta Selatan</b><small>Kebayoran Baru, DKI Jakarta</small></span><button type="button" aria-label="Buka petunjuk arah" onClick={()=>window.open("https://maps.app.goo.gl/kQR7hMfPdd7EKAh6","_blank","noopener,noreferrer")}><ArrowUpRight size={13}/></button></div>
-                        <div><span className="info-icon"><Clock3 size={13}/></span><span><b><em>Open</em> · Closes 10 PM</b><small>Hours may differ on holidays</small></span><button type="button" onClick={()=>setPhoneView("details")}><ChevronLeft size={13}/></button></div>
-                        <div><span className="info-icon"><Phone size={13}/></span><span><b>+62 21 7280 8899</b><small>Call the business</small></span></div>
-                        <div><span className="info-icon"><Info size={13}/></span><span><b>instagram.com/kopisenja</b><small>Social profile · Sample</small></span></div>
+                        <div><span className="info-icon"><Clock3 size={13}/></span><span><b><em>Open</em> · Closes 10 PM</b><small>Jam operasional dapat berubah saat hari libur</small></span><button type="button" onClick={()=>setPhoneView("details")}><ChevronLeft size={13}/></button></div>
+                        <div><span className="info-icon"><Phone size={13}/></span><span><b>+62 21 7280 8899</b><small>Hubungi bisnis</small></span></div>
+                        <div><span className="info-icon"><Info size={13}/></span><span><b>instagram.com/kopisenja</b><small>Profil sosial · Contoh</small></span></div>
                       </div>
                       <div className="dt-google-popular-times"><div><b>Popular times</b><small>MONDAY</small></div><div className="dt-popular-chart">{[18,28,43,65,88,74,51,34,21,12,8,5].map((height,index)=><i key={index} style={{height:height+"%"}} className={index===4?"current":""}/>)}</div><div className="dt-popular-labels"><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span></div></div>
                       <div className="dt-google-review-card">
-                        <div className="dt-google-review-heading"><b>Reviews</b><button type="button" onClick={()=>setPhoneView("write")}>Write a review <Sparkles size={11}/></button></div>
+                        <div className="dt-google-review-heading"><b>Reviews</b><button type="button" onClick={()=>setPhoneView("write")}>Tulis ulasan <Sparkles size={11}/></button></div>
                         <div className="dt-google-review-summary"><strong>4.8</strong><div><span aria-label="5 dari 5 bintang">★★★★★</span><small>248 ulasan · Data simulasi</small></div></div>
                         <div className="dt-google-rating-bars" aria-label="Distribusi rating">
                           {[[ "5",86],["4",9],["3",3],["2",1],["1",1]].map(([label,width])=><div key={label}><span>{label}</span><i><b style={{width:width+"%"}}/></i></div>)}
@@ -552,20 +552,20 @@ function HeroExperience() {
                       <figure className="dt-motion-photo photo-three"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&auto=format&fit=crop&q=85" alt="Suasana meja dan area duduk kedai kopi" loading="eager"/><figcaption>The space</figcaption></figure>
                       <figure className="dt-motion-photo photo-four"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&auto=format&fit=crop&q=85" alt="Sajian kopi di meja" loading="eager"/><figcaption>Moments</figcaption></figure>
                     </div>
-                    <p className="dt-motion-photo-copy">Photos · Contoh visual untuk simulasi DiTapAja.</p>
+                    <p className="dt-motion-photo-copy">Foto · Contoh visual untuk simulasi DiTapAja.</p>
                     <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><HomeIcon size={13}/>Home</button><button type="button" className="active" onClick={()=>setPhoneView("photos")}><ImageIcon size={13}/>Photos</button><button type="button" onClick={()=>setPhoneView("details")}><Info size={13}/>Info</button></div>
                   </div>
                 )}
                 {phoneView === "details" && (
                   <div className="dt-motion-app-screen">
-                    <div className="dt-motion-screen-title"><button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><ChevronLeft size={15}/></button><span><b>Business details</b><small>GET TO KNOW US</small></span></div>
+                    <div className="dt-motion-screen-title"><button type="button" aria-label="Kembali ke profil bisnis" onClick={()=>setPhoneView("review")}><ChevronLeft size={15}/></button><span><b>Detail bisnis</b><small>KENALI BISNIS KAMI</small></span></div>
                     <div className="dt-motion-detail-map"><span>⌖</span><i>JAKARTA</i></div>
-                    <div className="dt-motion-detail-content"><b>Kopi Senja</b><span>Specialty coffee & slow moments</span><p>Jl. Senopati, Jakarta Selatan<br/>Open today · 08.00–22.00</p><button type="button" onClick={()=>setPhoneView("review")}>Back to review <ArrowUpRight size={12}/></button></div>
-                    <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><span>⌂</span>Home</button><button type="button" onClick={()=>setPhoneView("photos")}><span>▧</span>Photos</button><button type="button" className="active" onClick={()=>setPhoneView("details")}><span>◎</span>Info</button></div>
+                    <div className="dt-motion-detail-content"><b>Kopi Senja</b><span>Specialty coffee & slow moments</span><p>Jl. Senopati, Jakarta Selatan<br/>Open today · 08.00–22.00</p><button type="button" onClick={()=>setPhoneView("review")}>Kembali ke ulasan <ArrowUpRight size={12}/></button></div>
+                    <div className="dt-motion-app-nav"><button type="button" onClick={()=>setPhoneView("review")}><HomeIcon size={13}/>Home</button><button type="button" onClick={()=>setPhoneView("photos")}><ImageIcon size={13}/>Photos</button><button type="button" className="active" onClick={()=>setPhoneView("details")}><Info size={13}/>Info</button></div>
                   </div>
                 )}
                 {phoneView === "thanks" && (
-                  <div className="dt-motion-thanks-screen"><span className="dt-motion-thanks-check"><Check size={23}/></span><small>THANK YOU FOR SHARING</small><b>Your voice<br/>makes a difference.</b><span className="dt-motion-thanks-stars">{rating ? "★".repeat(rating) : "★★★★★"}</span><p>Terima kasih sudah meluangkan waktu untuk mendukung bisnis lokal.</p><button type="button" onClick={resetDemo}>Try again <ArrowUpRight size={12}/></button></div>
+                  <div className="dt-motion-thanks-screen"><span className="dt-motion-thanks-check"><Check size={23}/></span><small>THANK YOU FOR SHARING</small><b>Pendapatmu<br/>berarti.</b><span className="dt-motion-thanks-stars">{rating ? "★".repeat(rating) : "★★★★★"}</span><p>Terima kasih sudah meluangkan waktu untuk mendukung bisnis lokal.</p><button type="button" onClick={resetDemo}>Coba lagi <ArrowUpRight size={12}/></button></div>
                 )}
                   </div>
                   <div className="device-home" aria-hidden="true"/>
@@ -634,7 +634,7 @@ export default function Home() {
     <section className="nx-collection ed-collection" id="koleksi">
       <div className="ed-section-heading">
         <div><span className="home-section-index">THE COLLECTION</span><h2>Find your<br/>business <em>style.</em></h2></div>
-        <p>Pilih desain yang paling sesuai dengan karakter bisnismu. Buka detail setiap kartu untuk melihat spesifikasi dan opsi yang tersedia.</p>
+        <p>Pilih desain yang paling sesuai dengan karakter bisnismu. Lihat detail setiap desain untuk menemukan kartu yang paling sesuai dengan bisnismu.</p>
       </div>
       <ProductCarousel products={products}/>
     </section>
@@ -645,7 +645,7 @@ export default function Home() {
       <div className="dt-behind-copy">
         <span className="home-section-index">BEHIND THE CARD</span>
         <h2>More than<br/><em>a card.</em></h2>
-        <p className="dt-behind-intro">Satu dashboard sederhana untuk mengelola kartu, mengatur tujuan, dan melihat aktivitas pelanggan.</p>
+        <p className="dt-behind-intro">Kelola kartu NFC, atur tautan tujuan, dan pantau aktivitas pelanggan dari satu dashboard.</p>
         <div className="dt-behind-quick-points"><span><Check size={14}/> Kelola kartu</span><span><Check size={14}/> Atur link tujuan</span><span><Check size={14}/> Pantau aktivitas</span></div>
         <a className="ed-button" href="/login">Buka dashboard <ArrowUpRight size={17}/></a>
       </div>
