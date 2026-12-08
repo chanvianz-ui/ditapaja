@@ -703,3 +703,69 @@
     transition-duration:.01ms!important;
   }
 }
+
+
+/* Homepage performance pass: keep interaction feedback, remove continuous decoration. */
+.dt-home-rebuild *,
+.dt-home-rebuild *::before,
+.dt-home-rebuild *::after {
+  transition-duration: .16s !important;
+  transition-timing-function: ease !important;
+}
+.dt-home-rebuild .dt-motion-card-glint,
+.dt-home-rebuild .dt-motion-signal i,
+.dt-home-rebuild .dt-motion-ambient-one,
+.dt-home-rebuild .dt-motion-ambient-two,
+.dt-home-rebuild .dt-motion-nfc-wave i,
+.dt-home-rebuild .dt-memory-signal i,
+.dt-home-rebuild .dt-how-visual-orbit,
+.dt-home-rebuild .dt-how-mini-card,
+.dt-home-rebuild .dt-how-mini-phone,
+.dt-home-rebuild .dt-how-signal i,
+.dt-home-rebuild .dt-how-link-orbit,
+.dt-home-rebuild .dt-review-spark,
+.dt-home-rebuild .dt-collection-toolbar i,
+.dt-home-rebuild .dt-art-grid,
+.dt-home-rebuild .dt-art-glow,
+.dt-home-rebuild .dt-art-orbit,
+.dt-home-rebuild .dt-art-chip,
+.dt-home-rebuild .dt-feature-card-wrap,
+.dt-home-rebuild .dt-feature-card-shine,
+.dt-home-rebuild .dt-stage-art::before,
+.dt-home-rebuild .dt-stage-art::after,
+.dt-home-rebuild .dt-feature-card-front::after,
+.dt-home-rebuild .dt-status-pulse,
+.dt-home-rebuild .home-demo-transfer > span,
+.dt-home-rebuild .home-phone-nfc,
+.dt-home-rebuild .home-nfc-float,
+.dt-home-rebuild .dt-motion-card-v2::after {
+  animation: none !important;
+}
+.dt-home-rebuild .dt-how-copy,
+.dt-home-rebuild .dt-how-browser,
+.dt-home-rebuild .dt-how-review-card,
+.dt-home-rebuild .dt-how-setup-card,
+.dt-home-rebuild .dt-memory-detail,
+.dt-home-rebuild .dt-origin-faq-answer,
+.dt-home-rebuild .dt-google-write-screen,
+.dt-home-rebuild .dt-motion-app-screen,
+.dt-home-rebuild .dt-motion-lockscreen,
+.dt-home-rebuild .dt-motion-thanks-screen {
+  animation-duration: .2s !important;
+  animation-timing-function: ease-out !important;
+}
+.dt-home-rebuild .dt-motion-card-wrap,
+.dt-home-rebuild .dt-motion-phone-wrap,
+.dt-home-rebuild .dt-feature-card,
+.dt-home-rebuild .dt-memory-card-object,
+.dt-home-rebuild .dt-memory-phone-object {
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-home-rebuild *,
+  .dt-home-rebuild *::before,
+  .dt-home-rebuild *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
