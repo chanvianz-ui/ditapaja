@@ -255,77 +255,89 @@
 }
 
 
-/* NFC demo: give the phone enough room on narrow screens without clipping. */
+/* NFC demo mobile layout — preserve the complete device frame and screen. */
 @media(max-width:759px){
   .dt-home-rebuild .dt-motion-stage-v2{
-    box-sizing:border-box!important;
-    grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:center!important;
     column-gap:12px!important;
-    row-gap:14px!important;
-    padding:15px 13px!important;
-    overflow:visible!important;
-  }
-  .dt-home-rebuild .dt-motion-stage-v2>*{min-width:0!important;box-sizing:border-box!important}
-  .dt-home-rebuild .dt-motion-card-wrap,
-  .dt-home-rebuild .dt-motion-phone-wrap{min-width:0!important;max-width:100%!important}
-  .dt-home-rebuild .dt-motion-card-v2{
-    width:100%!important;max-width:100%!important;
-    padding:8px!important;
-  }
-  .dt-home-rebuild .dt-motion-phone-wrap{overflow:visible!important}
-  .dt-home-rebuild .dt-motion-phone-v2{
-    display:block!important;
-    width:100%!important;max-width:100%!important;min-width:0!important;
-    box-sizing:border-box!important;
-    transform:scale(.88)!important;
-    transform-origin:center center!important;
-  }
-  .dt-home-rebuild .dt-motion-phone-caption{max-width:100%!important;white-space:normal!important;line-height:1.35!important}
-  .dt-home-rebuild .dt-motion-instruction{padding:11px!important;gap:9px!important}
-}
-@media(max-width:390px){
-  .dt-home-rebuild .dt-motion-stage-v2{column-gap:9px!important;padding:12px 10px!important}
-  .dt-home-rebuild .dt-motion-phone-v2{transform:scale(.82)!important}
-  .dt-home-rebuild .dt-motion-card-caption{font-size:6px!important;line-height:1.3!important}
-  .dt-home-rebuild .dt-motion-instruction b{font-size:11px!important}
-  .dt-home-rebuild .dt-motion-instruction small{font-size:9px!important}
-}
-@media(max-width:340px){
-  .dt-home-rebuild .dt-motion-stage-v2{column-gap:6px!important;padding:10px 8px!important}
-  .dt-home-rebuild .dt-motion-phone-v2{transform:scale(.76)!important}
-}
-
-
-/* Let the full phone mockup determine the NFC stage height on mobile. */
-@media(max-width:759px){
-  .dt-home-rebuild .dt-motion-stage-v2{
+    row-gap:16px!important;
     height:auto!important;
     min-height:0!important;
     max-height:none!important;
     aspect-ratio:auto!important;
+    padding:16px 13px!important;
     overflow:visible!important;
-    grid-template-rows:auto minmax(max-content,auto) auto!important;
-    align-items:start!important;
+    box-sizing:border-box!important;
   }
+  .dt-home-rebuild .dt-motion-stage-v2>*{min-width:0!important;box-sizing:border-box!important}
+  .dt-home-rebuild .dt-motion-stage-top{grid-column:1/-1!important;grid-row:1!important;position:static!important;padding:2px 2px 10px!important}
+  .dt-home-rebuild .dt-motion-card-wrap{
+    grid-column:1!important;grid-row:2!important;
+    position:relative!important;inset:auto!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    align-self:center!important;justify-self:center!important;
+    transform:none!important;opacity:1!important;visibility:visible!important;
+  }
+  .dt-home-rebuild .dt-motion-card-v2{
+    width:100%!important;max-width:100%!important;height:auto!important;
+    aspect-ratio:1.586!important;padding:8px!important;
+    transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0)!important;
+  }
+  .dt-home-rebuild .dt-motion-card-center b{font-size:clamp(15px,4.8vw,22px)!important}
+  .dt-home-rebuild .dt-motion-card-caption{font-size:6px!important;line-height:1.35!important;text-align:center!important}
   .dt-home-rebuild .dt-motion-phone-wrap{
-    height:auto!important;
-    min-height:0!important;
-    overflow:visible!important;
-    align-self:start!important;
+    grid-column:2!important;grid-row:2!important;
+    position:relative!important;inset:auto!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;
+    margin:0!important;align-self:start!important;justify-self:center!important;
+    transform:none!important;overflow:visible!important;
   }
   .dt-home-rebuild .dt-motion-phone-v2{
-    height:auto!important;
-    max-height:none!important;
-    overflow:visible!important;
-    transform:scale(.78)!important;
-    transform-origin:top center!important;
-    margin-bottom:-22%!important;
+    display:block!important;position:relative!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;max-height:none!important;
+    margin:0!important;overflow:visible!important;
+    transform:none!important;
+    box-sizing:border-box!important;
   }
-  .dt-home-rebuild .dt-motion-card-wrap{align-self:center!important}
+  .dt-home-rebuild .dt-motion-phone-screen,
+  .dt-home-rebuild .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-thanks-screen{
+    height:auto!important;max-height:none!important;
+    min-height:390px!important;overflow:hidden!important;
+  }
+  .dt-home-rebuild .dt-motion-phone-caption{
+    max-width:100%!important;margin-top:8px!important;
+    white-space:normal!important;text-align:center!important;
+    font-size:6px!important;line-height:1.4!important;
+  }
+  .dt-home-rebuild .dt-motion-instruction{
+    grid-column:1/-1!important;grid-row:3!important;
+    position:static!important;inset:auto!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;transform:none!important;
+    padding:11px!important;gap:9px!important;
+  }
 }
 @media(max-width:390px){
-  .dt-home-rebuild .dt-motion-phone-v2{
-    transform:scale(.72)!important;
-    margin-bottom:-28%!important;
-  }
+  .dt-home-rebuild .dt-motion-stage-v2{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;column-gap:9px!important;padding:13px 10px!important}
+  .dt-home-rebuild .dt-motion-phone-v2{border-radius:23px!important;padding:6px 6px 8px!important}
+  .dt-home-rebuild .dt-motion-phone-screen,
+  .dt-home-rebuild .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-thanks-screen{min-height:360px!important}
+  .dt-home-rebuild .dt-motion-card-caption{font-size:5px!important}
+}
+@media(max-width:350px){
+  .dt-home-rebuild .dt-motion-stage-v2{column-gap:7px!important;padding-inline:8px!important}
+  .dt-home-rebuild .dt-motion-phone-screen,
+  .dt-home-rebuild .dt-motion-lockscreen,
+  .dt-home-rebuild .dt-motion-app-screen,
+  .dt-home-rebuild .dt-motion-thanks-screen{min-height:330px!important}
 }
