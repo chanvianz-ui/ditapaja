@@ -253,3 +253,44 @@
   .dt-home-rebuild .dt-motion-phone-v2{width:min(100%,156px)!important;max-width:156px!important}
   .dt-home-rebuild .dt-motion-card-center b{font-size:16px!important}
 }
+
+
+/* NFC demo: give the phone enough room on narrow screens without clipping. */
+@media(max-width:759px){
+  .dt-home-rebuild .dt-motion-stage-v2{
+    box-sizing:border-box!important;
+    grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+    column-gap:12px!important;
+    row-gap:14px!important;
+    padding:15px 13px!important;
+    overflow:visible!important;
+  }
+  .dt-home-rebuild .dt-motion-stage-v2>*{min-width:0!important;box-sizing:border-box!important}
+  .dt-home-rebuild .dt-motion-card-wrap,
+  .dt-home-rebuild .dt-motion-phone-wrap{min-width:0!important;max-width:100%!important}
+  .dt-home-rebuild .dt-motion-card-v2{
+    width:100%!important;max-width:100%!important;
+    padding:8px!important;
+  }
+  .dt-home-rebuild .dt-motion-phone-wrap{overflow:visible!important}
+  .dt-home-rebuild .dt-motion-phone-v2{
+    display:block!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+    transform:scale(.88)!important;
+    transform-origin:center center!important;
+  }
+  .dt-home-rebuild .dt-motion-phone-caption{max-width:100%!important;white-space:normal!important;line-height:1.35!important}
+  .dt-home-rebuild .dt-motion-instruction{padding:11px!important;gap:9px!important}
+}
+@media(max-width:390px){
+  .dt-home-rebuild .dt-motion-stage-v2{column-gap:9px!important;padding:12px 10px!important}
+  .dt-home-rebuild .dt-motion-phone-v2{transform:scale(.82)!important}
+  .dt-home-rebuild .dt-motion-card-caption{font-size:6px!important;line-height:1.3!important}
+  .dt-home-rebuild .dt-motion-instruction b{font-size:11px!important}
+  .dt-home-rebuild .dt-motion-instruction small{font-size:9px!important}
+}
+@media(max-width:340px){
+  .dt-home-rebuild .dt-motion-stage-v2{column-gap:6px!important;padding:10px 8px!important}
+  .dt-home-rebuild .dt-motion-phone-v2{transform:scale(.76)!important}
+}
