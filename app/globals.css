@@ -3676,7 +3676,7 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
   box-shadow:0 30px 80px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.035);
 }
 .dt-home-rebuild .dt-how-steps {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
   padding:0 0 16px;border-bottom:1px solid rgba(173,202,199,.13);
 }
 .dt-home-rebuild .dt-how-step {
@@ -3789,7 +3789,7 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
 }
 .dt-home-rebuild .dt-how-review-card>span {font-size:6px;font-weight:900;letter-spacing:.17em;color:#77857c}
 .dt-home-rebuild .dt-how-review-card>b {display:block;margin-top:17px;font-size:26px;line-height:.96;letter-spacing:-.07em}
-.dt-home-rebuild .dt-how-stars {margin-top:15px;color:#a77a3d;font-size:20px;letter-spacing:.12em}
+.dt-home-rebuild .dt-how-stars {margin-top:15px;color:#31d5e8;font-size:20px;letter-spacing:.12em}
 .dt-home-rebuild .dt-how-review-card>small {display:block;margin-top:10px;font-size:6px;font-weight:850;letter-spacing:.14em;color:#76837b}
 .dt-home-rebuild .dt-how-review-line {width:80%;height:5px;margin-top:13px;border-radius:5px;background:#c8d2ca}
 .dt-home-rebuild .dt-how-review-spark {position:absolute;right:17%;top:20%;color:#d5bd8e;font-size:43px;text-shadow:0 0 25px rgba(213,189,142,.35);animation:dtHowSpark 4s ease-in-out infinite}
@@ -3811,7 +3811,7 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
   .dt-home-rebuild .dt-how-heading h2 {font-size:clamp(49px,13vw,72px)}
   .dt-home-rebuild .dt-how-heading>p {max-width:330px;margin-top:19px;font-size:12px}
   .dt-home-rebuild .dt-how-workspace {padding:10px;border-radius:15px}
-  .dt-home-rebuild .dt-how-steps {gap:4px;padding-bottom:10px}
+  .dt-home-rebuild .dt-how-steps {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-bottom:12px}
   .dt-home-rebuild .dt-how-step {grid-template-columns:26px minmax(0,1fr);gap:7px;min-height:55px;padding:7px 6px}
   .dt-home-rebuild .dt-how-step-number {width:24px;height:24px;font-size:8px}
   .dt-home-rebuild .dt-how-step-label {font-size:10px}
@@ -3828,7 +3828,7 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
   .dt-home-rebuild .dt-how-footer {font-size:6px;letter-spacing:.1em}
 }
 @media(max-width:390px) {
-  .dt-home-rebuild .dt-how-step {grid-template-columns:1fr;justify-items:center;gap:4px;text-align:center}
+  .dt-home-rebuild .dt-how-step {grid-template-columns:24px minmax(0,1fr);justify-items:stretch;gap:7px;text-align:left;min-height:48px;padding:7px 8px}
   .dt-home-rebuild .dt-how-step-label {font-size:9px}
   .dt-home-rebuild .dt-how-visual-caption {left:12px;right:12px;bottom:13px}
   .dt-home-rebuild .dt-how-visual-caption small {max-width:46%;font-size:7px}
@@ -5360,3 +5360,87 @@ button,input,select,textarea{font-family:"DM Sans",sans-serif}
 .admin-overview-footer{border-color:var(--adm-line)!important;color:#718ba3!important}
 @media(max-width:1024px){.dt-admin-sidebar{display:none}}
 @media(max-width:640px){.dt-admin-v4>section>div{padding-left:14px!important;padding-right:14px!important}.dt-admin-v4>section>header>div{padding-left:14px!important;padding-right:14px!important}.dt-admin-v4 :is(table){min-width:680px}.dt-admin-v4 :is(.overflow-hidden.rounded-2xl){overflow-x:auto!important}.admin-overview-hero{border-radius:18px!important}.admin-overview-hero-copy h2{font-size:clamp(32px,10vw,48px)!important}.admin-overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.admin-overview-panels,.admin-overview-bottom{grid-template-columns:1fr!important}.admin-overview-content{padding-left:14px!important;padding-right:14px!important}}
+
+
+/* Cara kerja: four clear steps with a compact, responsive tab layout. */
+.dt-home-rebuild .dt-how-step-label {
+  min-width:0;
+  line-height:1.35;
+  text-wrap:balance;
+}
+.dt-home-rebuild .dt-how-copy h3 {
+  max-width:11ch;
+  text-wrap:balance;
+}
+.dt-home-rebuild .dt-how-copy p {
+  font-size:clamp(13px,1.05vw,15px);
+  line-height:1.8;
+  text-wrap:pretty;
+}
+.dt-home-rebuild .dt-how-setup-card {
+  position:relative;
+  width:min(76%,390px);
+  padding:clamp(17px,3vw,27px);
+  border:1px solid rgba(49,213,232,.34);
+  border-radius:16px;
+  color:#effaff;
+  background:linear-gradient(145deg,#123b56,#091f34 78%);
+  box-shadow:0 25px 55px rgba(0,0,0,.36),0 0 38px rgba(49,213,232,.08);
+  animation:dtHowReveal .5s ease both;
+}
+.dt-home-rebuild .dt-how-setup-head,
+.dt-home-rebuild .dt-how-setup-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:#8fb2c5;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:.12em;
+}
+.dt-home-rebuild .dt-how-setup-head>span:last-child {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#8de8c1;
+}
+.dt-home-rebuild .dt-how-setup-head i {
+  width:6px;height:6px;border-radius:50%;background:#8de8c1;
+  box-shadow:0 0 10px rgba(141,232,193,.55);
+}
+.dt-home-rebuild .dt-how-setup-card>b {
+  display:block;
+  margin:27px 0 11px;
+  font-size:clamp(19px,2.4vw,27px);
+  letter-spacing:-.045em;
+}
+.dt-home-rebuild .dt-how-setup-field {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  padding:13px 12px;
+  border:1px solid rgba(105,190,211,.25);
+  border-radius:9px;
+  color:#8de8c1;
+  background:rgba(3,18,31,.48);
+}
+.dt-home-rebuild .dt-how-setup-field span {
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#c2d8e5;font-size:10px;
+}
+.dt-home-rebuild .dt-how-setup-foot {margin-top:17px;color:#7fa5ba;font-size:6px}
+.dt-home-rebuild .dt-how-setup-foot span:last-child {color:#8de8c1}
+@media(max-width:760px) {
+  .dt-home-rebuild .dt-how-step-label {font-size:11px;line-height:1.25}
+  .dt-home-rebuild .dt-how-setup-card {width:min(84%,360px)}
+  .dt-home-rebuild .dt-how-copy h3 {max-width:14ch}
+}
+@media(max-width:390px) {
+  .dt-home-rebuild .dt-how-steps {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .dt-home-rebuild .dt-how-step-label {font-size:10px}
+  .dt-home-rebuild .dt-how-visual-caption {align-items:flex-start}
+  .dt-home-rebuild .dt-how-visual-caption>span {font-size:8px}
+  .dt-home-rebuild .dt-how-visual-caption small {max-width:44%;font-size:7px;line-height:1.35}
+}
