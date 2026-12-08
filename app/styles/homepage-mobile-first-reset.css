@@ -584,3 +584,122 @@
   background:rgba(255,255,255,.45)!important;
   color:#267f7b!important;
 }
+
+
+/* Homepage editorial polish — consistent hierarchy, readable copy and resilient controls. */
+.dt-home-rebuild{
+  --home-type-display:clamp(2.65rem,6.4vw,5.4rem);
+  --home-type-section:clamp(2rem,4.2vw,3.55rem);
+  --home-type-body:clamp(.94rem,1.1vw,1.04rem);
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.dt-home-rebuild h1,
+.dt-home-rebuild h2,
+.dt-home-rebuild h3{
+  text-wrap:balance;
+  letter-spacing:-.045em;
+}
+.dt-home-rebuild p{
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.dt-home-rebuild .dt-motion-copy h1{
+  max-width:10ch;
+  font-size:var(--home-type-display)!important;
+  line-height:.98!important;
+  letter-spacing:-.065em!important;
+}
+.dt-home-rebuild .dt-motion-copy>p{
+  max-width:42ch!important;
+  font-size:var(--home-type-body)!important;
+  line-height:1.72!important;
+  color:#c0d2da!important;
+}
+.dt-home-rebuild .ed-section-heading h2,
+.dt-home-rebuild .dt-how-heading h2,
+.dt-home-rebuild .dt-origin-intro h2,
+.dt-home-rebuild .dt-remember-copy h2{
+  line-height:1.02!important;
+  letter-spacing:-.06em!important;
+}
+.dt-home-rebuild .ed-section-heading>p,
+.dt-home-rebuild .dt-how-heading>p,
+.dt-home-rebuild .dt-origin-intro>p,
+.dt-home-rebuild .dt-remember-description,
+.dt-home-rebuild .dt-behind-intro{
+  max-width:58ch!important;
+  font-size:clamp(14px,1.15vw,16px)!important;
+  line-height:1.78!important;
+  text-wrap:pretty!important;
+}
+.dt-home-rebuild a,
+.dt-home-rebuild button{
+  -webkit-tap-highlight-color:transparent;
+}
+.dt-home-rebuild a:focus-visible,
+.dt-home-rebuild button:focus-visible{
+  outline:2px solid #63dce0!important;
+  outline-offset:4px!important;
+}
+.dt-home-rebuild .dt-real-primary,
+.dt-home-rebuild .ed-button,
+.dt-home-rebuild .dt-origin-cta{
+  min-height:48px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:11px!important;
+  padding:12px 19px!important;
+  font-size:14px!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+  letter-spacing:-.01em!important;
+  text-decoration:none!important;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.dt-home-rebuild .dt-real-secondary,
+.dt-home-rebuild .dt-remember-secondary{
+  min-height:44px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  font-size:13px!important;
+  font-weight:650!important;
+}
+.dt-home-rebuild .dt-real-primary:active,
+.dt-home-rebuild .ed-button:active,
+.dt-home-rebuild .dt-origin-cta:active{transform:translateY(1px) scale(.985)!important}
+.dt-home-rebuild .dt-how-step,
+.dt-home-rebuild .dt-memory-controls button,
+.dt-home-rebuild .dt-origin-faq-trigger{
+  touch-action:manipulation;
+}
+.dt-home-rebuild .dt-motion-stage-v2,
+.dt-home-rebuild .dt-memory-scene,
+.dt-home-rebuild .dt-behind-panel{min-width:0}
+.dt-home-rebuild img{max-width:100%;height:auto}
+@media(max-width:759px){
+  .dt-home-rebuild .dt-motion-copy h1{font-size:clamp(2.65rem,12vw,4.15rem)!important;line-height:.99!important}
+  .dt-home-rebuild .dt-motion-copy>p{font-size:14px!important;line-height:1.7!important}
+  .dt-home-rebuild .ed-section-heading h2,
+  .dt-home-rebuild .dt-how-heading h2,
+  .dt-home-rebuild .dt-origin-intro h2,
+  .dt-home-rebuild .dt-remember-copy h2{font-size:clamp(2.05rem,9vw,3.25rem)!important}
+  .dt-home-rebuild .dt-real-actions,
+  .dt-home-rebuild .dt-remember-actions{gap:10px!important;flex-wrap:wrap!important}
+  .dt-home-rebuild .dt-real-primary,
+  .dt-home-rebuild .ed-button,
+  .dt-home-rebuild .dt-origin-cta{min-height:46px!important;padding:11px 16px!important;font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .dt-home-rebuild *,
+  .dt-home-rebuild *:before,
+  .dt-home-rebuild *:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
