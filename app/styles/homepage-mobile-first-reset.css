@@ -538,3 +538,49 @@
     padding:3px 9px 2px!important;font-size:8px!important;
   }
 }
+
+
+/* Restore the bright, elegant lock-screen wallpaper; keep the iPhone status bar. */
+.dt-home-rebuild #iphone-x .dt-motion-lockscreen{
+  background:
+    radial-gradient(ellipse at 16% 14%,rgba(255,255,255,.98) 0%,rgba(231,250,244,.78) 26%,transparent 54%),
+    radial-gradient(ellipse at 94% 54%,rgba(128,214,218,.42) 0%,transparent 43%),
+    radial-gradient(ellipse at 28% 96%,rgba(150,229,207,.46) 0%,transparent 48%),
+    linear-gradient(150deg,#d9f1e9 0%,#f4faf7 42%,#e1f1ef 74%,#cfe8e5 100%)!important;
+  color:#12364b!important;
+}
+.dt-home-rebuild #iphone-x .dt-motion-lockscreen:before{
+  border-color:rgba(255,255,255,.78)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(91,198,190,.09))!important;
+  box-shadow:0 0 0 14px rgba(255,255,255,.17),0 0 0 32px rgba(255,255,255,.11),0 0 0 54px rgba(104,207,194,.07)!important;
+}
+.dt-home-rebuild #iphone-x .dt-motion-lockscreen:after{
+  border-color:rgba(255,255,255,.82)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(111,187,181,.14))!important;
+  box-shadow:0 0 0 16px rgba(255,255,255,.14),0 0 0 35px rgba(255,255,255,.08)!important;
+}
+.dt-home-rebuild #iphone-x .dt-motion-lock-time{
+  color:#12364b!important;
+  text-shadow:0 1px 1px rgba(255,255,255,.65)!important;
+}
+.dt-home-rebuild #iphone-x .dt-motion-lock-date{color:#527d7c!important}
+.dt-home-rebuild #iphone-x .dt-motion-lock-widget{
+  border-color:rgba(255,255,255,.88)!important;
+  background:rgba(255,255,255,.72)!important;
+  box-shadow:0 12px 30px rgba(27,75,83,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.3)!important;
+  backdrop-filter:blur(22px) saturate(1.3)!important;
+}
+.dt-home-rebuild #iphone-x .dt-motion-widget-mark{
+  background:linear-gradient(145deg,#d8f7ee,#c2ece8)!important;
+  color:#087d83!important;
+}
+.dt-home-rebuild #iphone-x .dt-motion-lock-widget b{color:#153a4c!important}
+.dt-home-rebuild #iphone-x .dt-motion-lock-widget small{color:#668187!important}
+.dt-home-rebuild #iphone-x .dt-motion-lock-widget>svg{color:#398f91!important}
+.dt-home-rebuild #iphone-x .dt-motion-lock-bottom{color:#527d7c!important}
+.dt-home-rebuild #iphone-x .dt-motion-lock-nfc{
+  border-color:rgba(65,166,158,.25)!important;
+  background:rgba(255,255,255,.45)!important;
+  color:#267f7b!important;
+}
