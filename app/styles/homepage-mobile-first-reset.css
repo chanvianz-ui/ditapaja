@@ -294,3 +294,38 @@
   .dt-home-rebuild .dt-motion-stage-v2{column-gap:6px!important;padding:10px 8px!important}
   .dt-home-rebuild .dt-motion-phone-v2{transform:scale(.76)!important}
 }
+
+
+/* Let the full phone mockup determine the NFC stage height on mobile. */
+@media(max-width:759px){
+  .dt-home-rebuild .dt-motion-stage-v2{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    overflow:visible!important;
+    grid-template-rows:auto minmax(max-content,auto) auto!important;
+    align-items:start!important;
+  }
+  .dt-home-rebuild .dt-motion-phone-wrap{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    align-self:start!important;
+  }
+  .dt-home-rebuild .dt-motion-phone-v2{
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    transform:scale(.78)!important;
+    transform-origin:top center!important;
+    margin-bottom:-22%!important;
+  }
+  .dt-home-rebuild .dt-motion-card-wrap{align-self:center!important}
+}
+@media(max-width:390px){
+  .dt-home-rebuild .dt-motion-phone-v2{
+    transform:scale(.72)!important;
+    margin-bottom:-28%!important;
+  }
+}
