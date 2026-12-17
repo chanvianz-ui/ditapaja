@@ -142,26 +142,26 @@ function HowItWorks() {
 function RememberSection() {
   const [activeMoment, setActiveMoment] = useState(0);
   const moments = [
-    { label: "THE FIRST TAP", title: "A small gesture.", sub: "A smoother start.", copy: "Pelanggan cukup tap kartu atau scan QR untuk langsung menuju halaman bisnismu.", tag: "DISCOVER" },
-    { label: "THE EXPERIENCE", title: "Make every visit", sub: "worth coming back to.", copy: "Bantu pelanggan menemukan informasi penting tanpa langkah yang berbelit.", tag: "CONNECT" },
-    { label: "THE REVIEW", title: "Turn good moments", sub: "into shared stories.", copy: "Saat pengalaman terasa mudah, pelanggan punya jalan yang lebih jelas untuk meninggalkan ulasan.", tag: "REMEMBER" }
+    { label: "TAP PERTAMA", title: "Satu langkah mudah.", sub: "Awal yang lebih praktis.", copy: "Pelanggan cukup tap kartu atau scan QR untuk langsung menuju halaman bisnismu.", tag: "DISCOVER" },
+    { label: "PENGALAMAN", title: "Buat setiap kunjungan", sub: "lebih mudah diingat.", copy: "Bantu pelanggan menemukan informasi penting tanpa langkah yang berbelit.", tag: "CONNECT" },
+    { label: "ULASAN", title: "Bagikan pengalaman", sub: "melalui ulasan.", copy: "Saat pengalaman terasa mudah, pelanggan punya jalan yang lebih jelas untuk meninggalkan ulasan.", tag: "REMEMBER" }
   ];
   const moment = moments[activeMoment];
   return (
     <section className="home-closing dt-closing dt-remember-section dt-remember-upgraded" aria-labelledby="dt-remember-title">
-      <div className="dt-remember-top"><span><i/> THE LASTING IMPRESSION</span><span>DITAPAJA® / CUSTOMER EXPERIENCE</span></div>
+      <div className="dt-remember-top"><span><i/> PENGALAMAN YANG BERKESAN</span><span>DITAPAJA / NFC REVIEW CARD</span></div>
       <div className="dt-remember-main">
         <div className="dt-remember-copy">
-          <p className="dt-remember-eyebrow">MAKE IT EASY TO BE REMEMBERED.</p>
-          <h2 id="dt-remember-title">Be the place<br/>they <em>remember.</em></h2>
-          <p className="dt-remember-description">Pengalaman yang baik layak diingat. Buat pelanggan lebih mudah menemukan bisnismu, kembali, dan membagikan kesan mereka.</p>
+          <p className="dt-remember-eyebrow">PENGALAMAN PELANGGAN</p>
+          <h2 id="dt-remember-title">Buat bisnis lebih<br/><em>mudah diingat.</em></h2>
+          <p className="dt-remember-description">Permudah pelanggan menemukan informasi bisnismu dan membuka halaman ulasan setelah mendapatkan layanan.</p>
           <div className="dt-remember-actions">
-            <a className="ed-button" href="/koleksi">Lihat koleksi kartu <ArrowUpRight size={17}/></a>
-            <a className="dt-remember-secondary" href="#cara-kerja">Lihat cara kerja <ArrowUpRight size={15}/></a>
+            <a className="ed-button" href="/koleksi">Lihat koleksi <ArrowUpRight size={17}/></a>
+            <a className="dt-remember-secondary" href="#cara-kerja">Cara kerja <ArrowUpRight size={15}/></a>
           </div>
         </div>
         <div className="dt-memory-experience" aria-label="Jelajahi perjalanan pelanggan dengan DiTapAja">
-          <div className="dt-memory-stage-head"><span>ONE EXPERIENCE, THREE MOMENTS</span></div>
+          <div className="dt-memory-stage-head"><span>ALUR PENGALAMAN PELANGGAN</span></div>
           <div className="dt-memory-scene" data-moment={activeMoment}>
             <div className="dt-memory-glow"/><div className="dt-memory-ring dt-memory-ring-a"/><div className="dt-memory-ring dt-memory-ring-b"/>
             <div className="dt-memory-card-object"><span className="dt-memory-brand"><i/><i/><i/> DiTapAja</span><span className="dt-memory-card-chip"><Nfc size={19}/></span><b>YOUR BUSINESS.<br/><em>ONE TAP AWAY.</em></b><small>NFC · QR READY</small></div>
@@ -174,7 +174,7 @@ function RememberSection() {
           <div className="dt-memory-detail" id="dt-memory-detail" role="tabpanel" aria-labelledby={"dt-memory-tab-"+activeMoment} key={activeMoment}><p>{moment.copy}</p><span>{moment.tag} <ArrowUpRight size={13}/></span></div>
         </div>
       </div>
-      <div className="dt-remember-bottom"><span>ONE TAP CLOSER TO A GOOD REVIEW.</span><span>NFC AND QR READY</span></div>
+      <div className="dt-remember-bottom"><span>SATU TAP MENUJU HALAMAN ULASAN.</span><span>NFC AND QR READY</span></div>
     </section>
   );
 }
@@ -459,17 +459,17 @@ function HeroExperience() {
       <div className="dt-real-hero-shade" aria-hidden="true" />
       <div className="dt-motion-layout">
         <div className="dt-motion-copy">
-          <h1 id="dt-real-title">Make every<br/>moment <em>count.</em></h1>
-          <p>Bantu pelanggan membuka halaman ulasan bisnismu dengan satu tap NFC atau scan QR. Tanpa aplikasi tambahan.</p>
+          <h1 id="dt-real-title">Kartu NFC review<br/>untuk <em>bisnis.</em></h1>
+          <p>Bantu pelanggan membuka halaman Google Review bisnismu melalui satu tap NFC atau scan QR. Tanpa aplikasi tambahan.</p>
           <div className="dt-real-actions">
             <a href="#koleksi" className="dt-real-primary">Pilih kartu <ArrowUpRight size={17}/></a>
-            <a href="#cara-kerja" className="dt-real-secondary">Lihat cara kerja <ArrowUpRight size={15}/></a>
+            <a href="#cara-kerja" className="dt-real-secondary">Cara kerja <ArrowUpRight size={15}/></a>
           </div>
         </div>
 
         <div className={"dt-motion-stage dt-motion-stage-v2" + (connected ? " is-connected" : "")}>
           <div className="dt-motion-stage-top">
-            <span>TRY THE NFC EXPERIENCE</span>
+            <span>Coba simulasi NFC</span>
           </div>
           <div className="dt-motion-ambient dt-motion-ambient-one" aria-hidden="true"/>
           <div className="dt-motion-ambient dt-motion-ambient-two" aria-hidden="true"/>
@@ -666,8 +666,7 @@ function HeroExperience() {
 
 export default function Home() {
   return <main className="dt-next-home dt-editorial-home dt-home-rebuild" id="top">
-    <div className="dt-home-scroll-progress" aria-hidden="true"/>
-    <HomeMotionController/>
+
     <SiteHeader/>
 
     <HeroExperience/>
@@ -676,8 +675,8 @@ export default function Home() {
 
     <section className="nx-collection ed-collection" id="koleksi">
       <div className="ed-section-heading">
-        <div><span className="home-section-index">THE COLLECTION</span><h2>Find your<br/>business <em>style.</em></h2></div>
-        <p>Pilih desain yang paling sesuai dengan karakter bisnismu. Lihat detail setiap desain untuk menemukan kartu yang paling sesuai dengan bisnismu.</p>
+        <div><span className="home-section-index">KOLEKSI KARTU</span><h2>Pilih kartu<br/>untuk <em>bisnismu.</em></h2></div>
+        <p>Pilih desain kartu yang sesuai dengan identitas bisnismu. Buka detail untuk melihat karakter setiap koleksi.</p>
       </div>
       <ProductCarousel products={products}/>
     </section>
@@ -686,11 +685,11 @@ export default function Home() {
 
     <section className="home-dashboard-story dt-behind" id="behind-the-card">
       <div className="dt-behind-copy">
-        <span className="home-section-index">BEHIND THE CARD</span>
-        <h2>More than<br/><em>a card.</em></h2>
-        <p className="dt-behind-intro">Kelola kartu NFC, atur tautan tujuan, dan pantau aktivitas pelanggan dari satu dashboard.</p>
+        <span className="home-section-index">DASHBOARD DITAPAJA</span>
+        <h2>Kelola kartu<br/><em>dalam satu tempat.</em></h2>
+        <p className="dt-behind-intro">Atur tautan Google Review, kelola kartu NFC, dan pantau aktivitas penggunaan melalui dashboard DiTapAja.</p>
         <div className="dt-behind-quick-points"><span><Check size={14}/> Kelola kartu</span><span><Check size={14}/> Atur link tujuan</span><span><Check size={14}/> Pantau aktivitas</span></div>
-        <a className="ed-button" href="/login">Buka dashboard <ArrowUpRight size={17}/></a>
+        <a className="ed-button" href="/login">Masuk ke dashboard <ArrowUpRight size={17}/></a>
       </div>
       <div className="dt-behind-visual">
         <div className="dt-behind-panel">
