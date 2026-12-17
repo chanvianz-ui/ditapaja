@@ -16,7 +16,6 @@ import "./styles/homepage-activation-upgrade.css";
 import "./styles/password-recovery.css";
 import "./styles/auth-final-polish.css";
 import "./styles/homepage-mobile-first-reset.css";
-import "./styles/homepage-layout-redesign.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ditapaja.web.id"),
