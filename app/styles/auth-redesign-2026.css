@@ -1,5 +1,5 @@
 /* Auth redesign 2026 — independent split layout, preserving the existing Supabase flow. */
-.dt-auth-v2{
+.dt-auth-register{
   min-height:100svh!important;display:grid!important;place-items:center!important;
   padding:clamp(22px,4vw,56px)!important;overflow-x:clip!important;
   background:
@@ -7,13 +7,13 @@
     radial-gradient(ellipse at 88% 86%,rgba(120,240,195,.08),transparent 28rem),
     #050b14!important;
 }
-.dt-auth-v2-frame{
+.dt-auth-register-frame{
   width:min(1120px,100%)!important;margin:auto!important;
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(390px,470px)!important;
   grid-template-areas:"story brand" "story form"!important;
   align-items:center!important;column-gap:clamp(42px,8vw,112px)!important;row-gap:18px!important;
 }
-.dt-auth-v2-frame:before{
+.dt-auth-register-frame:before{
   grid-area:story;content:"SATU TAP.\A LEBIH BANYAK\A PELUANG."!important;
   white-space:pre-line!important;align-self:end!important;
   max-width:620px!important;color:#effaff!important;
@@ -21,18 +21,18 @@
   line-height:.98!important;letter-spacing:-.075em!important;
   text-wrap:balance!important;
 }
-.dt-auth-v2-frame:after{
+.dt-auth-register-frame:after{
   grid-area:story;content:"Kelola kartu NFC dan buat pelanggan lebih mudah menemukan halaman Google Review bisnismu."!important;
   align-self:center!important;justify-self:start!important;
   max-width:390px!important;margin-top:190px!important;
   color:#9bb2c6!important;font-size:15px!important;line-height:1.85!important;
 }
-.dt-auth-v2-topbar{
+.dt-auth-register-topbar{
   grid-area:brand!important;justify-content:flex-start!important;
   min-height:42px!important;padding:0 2px!important;border:0!important;
 }
-.dt-auth-v2-wordmark img{width:164px!important;max-height:44px!important;object-fit:contain!important;object-position:left center!important}
-.dt-auth-v2-panel{
+.dt-auth-register-wordmark img{width:164px!important;max-height:44px!important;object-fit:contain!important;object-position:left center!important}
+.dt-auth-register-panel{
   grid-area:form!important;width:100%!important;min-width:0!important;
   padding:clamp(28px,4vw,42px)!important;border:1px solid rgba(145,190,218,.16)!important;
   border-radius:22px!important;overflow:hidden!important;isolation:isolate!important;
@@ -40,63 +40,63 @@
   box-shadow:0 30px 90px rgba(0,0,0,.34)!important;
   animation:none!important;
 }
-.dt-auth-v2-panel:before{content:none!important}
-.dt-auth-v2-intro{margin:0 0 25px!important}
-.dt-auth-v2-eyebrow{margin-bottom:12px!important;color:#78f0c3!important;font-size:10px!important;letter-spacing:.16em!important}
-.dt-auth-v2-intro h1{font-size:clamp(32px,3.4vw,40px)!important;line-height:1.06!important;letter-spacing:-.065em!important}
-.dt-auth-v2-intro>p:last-child{max-width:34ch!important;margin-top:11px!important;font-size:13px!important;line-height:1.7!important;color:#9bb2c6!important}
-.dt-auth-v2-tabs{
+.dt-auth-register-panel:before{content:none!important}
+.dt-auth-register-intro{margin:0 0 25px!important}
+.dt-auth-register-eyebrow{margin-bottom:12px!important;color:#78f0c3!important;font-size:10px!important;letter-spacing:.16em!important}
+.dt-auth-register-intro h1{font-size:clamp(32px,3.4vw,40px)!important;line-height:1.06!important;letter-spacing:-.065em!important}
+.dt-auth-register-intro>p:last-child{max-width:34ch!important;margin-top:11px!important;font-size:13px!important;line-height:1.7!important;color:#9bb2c6!important}
+.dt-auth-register-tabs{
   display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;
   margin:0 0 25px!important;padding:5px!important;border:1px solid rgba(145,190,218,.13)!important;
   border-radius:12px!important;background:#071321!important;
 }
-.dt-auth-v2-tabs a{min-height:43px!important;border-radius:8px!important;color:#9bb2c6!important;font-size:12px!important}
-.dt-auth-v2-tabs a.is-active{background:linear-gradient(110deg,rgba(57,216,232,.2),rgba(120,240,195,.13))!important;color:#effaff!important;box-shadow:inset 0 0 0 1px rgba(57,216,232,.2)!important}
-.dt-auth-v2-form{gap:17px!important}
-.dt-auth-v2-field{gap:8px!important;font-size:12px!important}
-.dt-auth-v2-field>span{color:#d5e6ee!important;font-size:11px!important}
-.dt-auth-v2-field input,.dt-auth-v2-password input{
+.dt-auth-register-tabs a{min-height:43px!important;border-radius:8px!important;color:#9bb2c6!important;font-size:12px!important}
+.dt-auth-register-tabs a.is-active{background:linear-gradient(110deg,rgba(57,216,232,.2),rgba(120,240,195,.13))!important;color:#effaff!important;box-shadow:inset 0 0 0 1px rgba(57,216,232,.2)!important}
+.dt-auth-register-form{gap:17px!important}
+.dt-auth-register-field{gap:8px!important;font-size:12px!important}
+.dt-auth-register-field>span{color:#d5e6ee!important;font-size:11px!important}
+.dt-auth-register-field input,.dt-auth-register-password input{
   min-height:51px!important;padding-inline:14px!important;border-radius:11px!important;
   border:1px solid rgba(145,190,218,.2)!important;background:#071321!important;
   color:#effaff!important;font-size:14px!important;box-shadow:none!important;
 }
-.dt-auth-v2-field input:focus,.dt-auth-v2-password input:focus{
+.dt-auth-register-field input:focus,.dt-auth-register-password input:focus{
   border-color:rgba(57,216,232,.8)!important;box-shadow:0 0 0 3px rgba(57,216,232,.12)!important;
 }
-.dt-auth-v2-password button{width:38px!important;height:38px!important}
-.dt-auth-v2-options{font-size:11px!important}
-.dt-auth-v2-options a,.dt-auth-v2-consent a,.dt-auth-v2-switch a{color:#78f0c3!important}
-.dt-auth-v2-method-switch{border-radius:11px!important;background:#071321!important}
-.dt-auth-v2-method-switch button{min-height:41px!important;font-size:11px!important}
-.dt-auth-v2-method-switch button.is-active{background:rgba(57,216,232,.14)!important;color:#effaff!important}
-.dt-auth-v2-consent{font-size:11px!important;line-height:1.65!important}
-.dt-auth-v2-submit{
+.dt-auth-register-password button{width:38px!important;height:38px!important}
+.dt-auth-register-options{font-size:11px!important}
+.dt-auth-register-options a,.dt-auth-register-consent a,.dt-auth-register-switch a{color:#78f0c3!important}
+.dt-auth-register-method-switch{border-radius:11px!important;background:#071321!important}
+.dt-auth-register-method-switch button{min-height:41px!important;font-size:11px!important}
+.dt-auth-register-method-switch button.is-active{background:rgba(57,216,232,.14)!important;color:#effaff!important}
+.dt-auth-register-consent{font-size:11px!important;line-height:1.65!important}
+.dt-auth-register-submit{
   min-height:53px!important;margin-top:2px!important;border:0!important;border-radius:11px!important;
   background:linear-gradient(105deg,#39d8e8,#78f0c3)!important;color:#04131c!important;
   box-shadow:0 12px 28px rgba(57,216,232,.13)!important;font-size:13px!important;
 }
-.dt-auth-v2-submit:before{content:none!important}
-.dt-auth-v2-submit:hover:not(:disabled){transform:translateY(-1px)!important;filter:brightness(1.04)!important}
-.dt-auth-v2-switch{padding-top:4px!important;font-size:11px!important;line-height:1.6!important}
-.dt-auth-v2-message{overflow-wrap:anywhere!important}
-.dt-auth-v2-caps{color:#f1ca82!important}
-.dt-auth-v2 :is(a,button,input):focus-visible{outline:2px solid #39d8e8!important;outline-offset:3px!important}
+.dt-auth-register-submit:before{content:none!important}
+.dt-auth-register-submit:hover:not(:disabled){transform:translateY(-1px)!important;filter:brightness(1.04)!important}
+.dt-auth-register-switch{padding-top:4px!important;font-size:11px!important;line-height:1.6!important}
+.dt-auth-register-message{overflow-wrap:anywhere!important}
+.dt-auth-register-caps{color:#f1ca82!important}
+.dt-auth-register :is(a,button,input):focus-visible{outline:2px solid #39d8e8!important;outline-offset:3px!important}
 @media(max-width:800px){
- .dt-auth-v2{padding:22px 16px 32px!important;align-items:start!important}
- .dt-auth-v2-frame{width:min(100%,480px)!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"brand" "story" "form"!important;gap:17px!important}
- .dt-auth-v2-frame:before{align-self:auto!important;font-size:clamp(36px,9vw,52px)!important;line-height:.98!important;max-width:12ch!important}
- .dt-auth-v2-frame:after{align-self:auto!important;justify-self:start!important;margin:0!important;max-width:38ch!important;font-size:13px!important;line-height:1.7!important}
- .dt-auth-v2-topbar{min-height:38px!important}
- .dt-auth-v2-wordmark img{width:148px!important;max-height:40px!important}
- .dt-auth-v2-panel{padding:25px 21px!important;border-radius:17px!important}
- .dt-auth-v2-intro h1{font-size:32px!important}
+ .dt-auth-register{padding:22px 16px 32px!important;align-items:start!important}
+ .dt-auth-register-frame{width:min(100%,480px)!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"brand" "story" "form"!important;gap:17px!important}
+ .dt-auth-register-frame:before{align-self:auto!important;font-size:clamp(36px,9vw,52px)!important;line-height:.98!important;max-width:12ch!important}
+ .dt-auth-register-frame:after{align-self:auto!important;justify-self:start!important;margin:0!important;max-width:38ch!important;font-size:13px!important;line-height:1.7!important}
+ .dt-auth-register-topbar{min-height:38px!important}
+ .dt-auth-register-wordmark img{width:148px!important;max-height:40px!important}
+ .dt-auth-register-panel{padding:25px 21px!important;border-radius:17px!important}
+ .dt-auth-register-intro h1{font-size:32px!important}
 }
 @media(max-width:380px){
- .dt-auth-v2{padding-inline:12px!important}
- .dt-auth-v2-panel{padding:22px 16px!important}
- .dt-auth-v2-frame:before{font-size:35px!important}
- .dt-auth-v2-options{align-items:flex-start!important}
+ .dt-auth-register{padding-inline:12px!important}
+ .dt-auth-register-panel{padding:22px 16px!important}
+ .dt-auth-register-frame:before{font-size:35px!important}
+ .dt-auth-register-options{align-items:flex-start!important}
 }
 @media(prefers-reduced-motion:reduce){
- .dt-auth-v2 *,.dt-auth-v2 *:before,.dt-auth-v2 *:after{animation:none!important;transition:none!important}
+ .dt-auth-register *,.dt-auth-register *:before,.dt-auth-register *:after{animation:none!important;transition:none!important}
 }
