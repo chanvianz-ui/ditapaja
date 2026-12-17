@@ -15,6 +15,7 @@ import "./styles/site-wide-consistency.css";
 import "./styles/homepage-activation-upgrade.css";
 import "./styles/password-recovery.css";
 import "./styles/auth-final-polish.css";
+import "./styles/auth-redesign-2026.css";
 import "./styles/homepage-mobile-first-reset.css";
 
 export const metadata: Metadata = {
