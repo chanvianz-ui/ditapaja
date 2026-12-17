@@ -161,3 +161,27 @@
 @media(max-width:560px){
   .wordmark{width:clamp(126px,37vw,148px)!important;max-width:148px!important;max-height:36px!important}
 }
+
+
+/* Header wordmark polish — align the official DiTapAja logo with the nav baseline. */
+.brand{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+.wordmark{
+  width:clamp(146px,12.5vw,168px)!important;
+  max-width:168px!important;
+  max-height:42px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+@media(max-width:560px){
+  .brand{min-height:40px}
+  .wordmark{
+    width:clamp(136px,37vw,150px)!important;
+    max-width:150px!important;
+    max-height:38px!important;
+  }
+}
