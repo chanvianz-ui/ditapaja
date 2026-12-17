@@ -159,7 +159,7 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
   }
 
   return (
-    <main className="dt-auth-v2">
+    <main className={`dt-auth-v2 ${mode === "register" ? "dt-auth-register" : "dt-auth-login"}`}>
       <div className="dt-auth-v2-frame">
         <header className="dt-auth-v2-topbar" aria-label="DiTapAja">
           <Link href="/" className="dt-auth-v2-wordmark" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja — Tap to review, tap to reach more" width="270" height="72" /></Link>
