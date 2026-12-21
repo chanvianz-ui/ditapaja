@@ -19,6 +19,18 @@ function getSafeNextPath() {
   }
 }
 
+function passwordStrength(value: string) {
+  if (!value) return { score: 0, label: "" };
+  let score = 0;
+  if (value.length >= 8) score += 1;
+  if (value.length >= 12) score += 1;
+  if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score += 1;
+  if (/\d/.test(value)) score += 1;
+  if (/[^A-Za-z0-9]/.test(value)) score += 1;
+  const labels = ["Sangat lemah", "Lemah", "Cukup", "Kuat", "Sangat kuat", "Sangat kuat"];
+  return { score, label: labels[score] };
+}
+
 function EyeIcon({ hidden }: { hidden: boolean }) {
   return hidden ? (
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 9 4.8 9 7a9.8 9.8 0 01-3 4.2M6.2 6.2C4.2 7.6 3 9.7 3 12c0 2.2 3.8 7 9 7 1.1 0 2.1-.2 3-.6"/></svg>
@@ -169,7 +181,14 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
           <div className="dt-auth-v2-intro">
             <p className="dt-auth-v2-eyebrow">{mode === "login" ? "AKSES AKUN" : "AKUN BARU"}</p>
             <h1>{mode === "login" ? "Lanjutkan dari sini." : "Buat akun."}</h1>
-            <p>{mode === "login" ? "Masuk untuk mengelola kartu dan aktivitas bisnismu." : "Isi detail berikut untuk memulai."}</p>
+            <p>{mode === "login" ? "Masuk untuk mengelola kartu dan aktivitas bisnismu." : "Buat akun gratis, lalu pilih kartu dan atur tujuan review bisnismu dari dashboard."}</p>
+            {mode === "register" && (
+              <ol className="dt-auth-v2-steps" aria-label="Langkah setelah membuat akun">
+                <li><b>1</b><span>Buat akun</span></li>
+                <li><b>2</b><span>Pilih kartu mulai Rp50.000</span></li>
+                <li><b>3</b><span>Atur tujuan review di dashboard</span></li>
+              </ol>
+            )}
           </div>
 
           <nav className="dt-auth-v2-tabs" aria-label="Pilih masuk atau daftar">
@@ -179,13 +198,13 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
 
           {mode === "login" ? (
             <form className="dt-auth-v2-form" onSubmit={handleLogin}>
-              <label className="dt-auth-v2-field"><span>Email atau username</span><input required autoComplete="username" value={identifier} onChange={event => setIdentifier(event.target.value)} placeholder="Masukkan email atau username" /></label>
-              <label className="dt-auth-v2-field"><span>Password</span><div className="dt-auth-v2-password"><input required type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} onKeyUp={event => setCapsLockOn(event.getModifierState("CapsLock"))} onBlur={() => setCapsLockOn(false)} placeholder="Masukkan password" /><button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}><EyeIcon hidden={showPassword}/></button></div></label>
+              <label className="dt-auth-v2-field"><span>Email atau username</span><input required autoComplete="username" value={identifier} onChange={event => setIdentifier(event.target.value)} placeholder="nama@email.com atau username" /></label>
+              <label className="dt-auth-v2-field"><span>Password</span><div className="dt-auth-v2-password"><input required type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} onKeyUp={event => setCapsLockOn(event.getModifierState("CapsLock"))} onBlur={() => setCapsLockOn(false)} placeholder="Password akunmu" /><button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}><EyeIcon hidden={showPassword}/></button></div></label>
               {capsLockOn && <p className="dt-auth-v2-caps" role="status">Caps Lock sedang aktif</p>}
               <div className="dt-auth-v2-options"><label className="dt-auth-v2-check"><input type="checkbox" checked={rememberMe} onChange={event => setRememberMe(event.target.checked)}/><span>Tetap masuk selama 7 hari</span></label><Link href="/forgot-password">Lupa password?</Link></div>
               {message && <p className="dt-auth-v2-message" role="alert">{message}</p>}
               <button className="dt-auth-v2-submit" type="submit" disabled={loading}><span>{loading ? "Memproses..." : "Masuk ke akun"}</span><span aria-hidden="true">↗</span></button>
-              <p className="dt-auth-v2-switch">Belum punya akun? <Link href={"/register" + querySuffix}>Daftar sekarang</Link></p>
+              <p className="dt-auth-v2-switch">Belum punya akun? <Link href={"/register" + querySuffix}>Buat akun</Link></p>
             </form>
           ) : (
             <form className="dt-auth-v2-form" onSubmit={handleRegister}>
@@ -193,13 +212,14 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
                 <button type="button" className={registerMethod === "email" ? "is-active" : ""} onClick={() => { setRegisterMethod("email"); setMessage(""); }}>Dengan email</button>
                 <button type="button" className={registerMethod === "username" ? "is-active" : ""} onClick={() => { setRegisterMethod("username"); setMessage(""); }}>Dengan username</button>
               </div>
-              <label className="dt-auth-v2-field"><span>Nama lengkap</span><input required autoComplete="name" value={name} onChange={event => setName(event.target.value)} placeholder="Nama sesuai identitas akun" /></label>
+              <p className="dt-auth-v2-method-note">{registerMethod === "email" ? "Kamu akan masuk dengan email ini. Bila diminta, verifikasi email dulu sebelum masuk ke dashboard." : "Kamu akan masuk dengan username ini, tanpa perlu email. Simpan baik-baik, pemulihan password lewat email tidak tersedia untuk akun username."}</p>
+              <label className="dt-auth-v2-field"><span>Nama lengkap</span><input required autoComplete="name" value={name} onChange={event => setName(event.target.value)} placeholder="Contoh: Chandra Wijaya" aria-describedby="dt-register-name-help" /><small id="dt-register-name-help">Nama ini tampil di profil dashboard dan pesananmu.</small></label>
               {registerMethod === "email" ? (
                 <label className="dt-auth-v2-field"><span>Email</span><input required type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="nama@email.com" /></label>
               ) : (
                 <label className="dt-auth-v2-field"><span>Username</span><input required minLength={3} maxLength={24} pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,23}" autoComplete="username" value={registerUsername} onChange={event => setRegisterUsername(event.target.value.toLowerCase())} placeholder="contoh: namakamu" /><small>3–24 karakter. Huruf, angka, titik, garis bawah, atau strip.</small></label>
               )}
-              <label className="dt-auth-v2-field"><span>Password</span><div className="dt-auth-v2-password"><input required minLength={8} type={showPassword ? "text" : "password"} autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Minimal 8 karakter" /><button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}><EyeIcon hidden={showPassword}/></button></div></label>
+              <label className="dt-auth-v2-field"><span>Password</span><div className="dt-auth-v2-password"><input required minLength={8} type={showPassword ? "text" : "password"} autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Buat password baru" aria-describedby="dt-register-password-help" /><button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}><EyeIcon hidden={showPassword}/></button></div><small id="dt-register-password-help">Minimal 8 karakter. Kombinasi huruf besar, angka, dan simbol lebih aman.</small>{password && <span className="dt-auth-v2-strength" role="status" aria-label={`Kekuatan password: ${passwordStrength(password).label}`}><span className="dt-auth-v2-strength-bar"><i style={{ width: `${Math.max(12, passwordStrength(password).score * 20)}%` }} /></span><small>{passwordStrength(password).label}</small></span>}</label>
               <label className="dt-auth-v2-consent"><input type="checkbox" checked={acceptedTerms} onChange={event => setAcceptedTerms(event.target.checked)} required/><span>Saya menyetujui <Link href="/terms" target="_blank" rel="noopener noreferrer">Syarat &amp; Ketentuan</Link> dan <Link href="/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi</Link>.</span></label>
               {message && <p className={"dt-auth-v2-message" + (success ? " is-success" : "")} role={success ? "status" : "alert"}>{message}</p>}
               <button className="dt-auth-v2-submit" type="submit" disabled={loading}><span>{loading ? "Membuat akun..." : "Buat akun"}</span><span aria-hidden="true">↗</span></button>

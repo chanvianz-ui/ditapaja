@@ -689,7 +689,7 @@ export default function Home() {
         <h2>Kelola kartu<br/><em>dalam satu tempat.</em></h2>
         <p className="dt-behind-intro">Atur tautan Google Review, kelola kartu NFC, dan pantau aktivitas penggunaan melalui dashboard DiTapAja.</p>
         <div className="dt-behind-quick-points"><span><Check size={14}/> Kelola kartu</span><span><Check size={14}/> Atur link tujuan</span><span><Check size={14}/> Pantau aktivitas</span></div>
-        <a className="ed-button" href="/login">Masuk ke dashboard <ArrowUpRight size={17}/></a>
+        <a className="ed-button" href="/login">Masuk untuk membuka dashboard <ArrowUpRight size={17}/></a>
       </div>
       <div className="dt-behind-visual">
         <div className="dt-behind-panel">

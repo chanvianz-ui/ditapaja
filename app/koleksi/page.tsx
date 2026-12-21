@@ -23,7 +23,7 @@ export default function KoleksiPage() {
         <div className={styles.heroGrid}>
           <div className={styles.copy}>
             <div className={styles.kicker}><i /> NFC REVIEW CARD <span className={styles.index}>DITAPAJA / 02</span></div>
-            <h1 className={styles.title}>A better way<br /><em>to be remembered.</em></h1>
+            <h1 className={styles.title}>Cara lebih baik<br /><em>untuk diingat.</em></h1>
             <p className={styles.lead}>Kartu NFC dan QR yang membantu pelanggan membuka halaman review bisnismu dalam satu langkah. Pilih desain, atur tujuan, lalu pantau interaksinya dari satu dashboard.</p>
             <div className={styles.actions}>
               <a href="#catalog-products" className={styles.primary}>Jelajahi koleksi <ArrowDown size={16} /></a>
@@ -45,7 +45,7 @@ export default function KoleksiPage() {
 
       <section className={styles.catalog} id="catalog-products">
         <div className={styles.catalogHead}>
-          <div><span className={styles.catalogEyebrow}>01 / THE COLLECTION</span><h2 className={styles.catalogTitle}>Choose your<br /><em>signature.</em></h2></div>
+          <div><span className={styles.catalogEyebrow}>01 / KOLEKSI</span><h2 className={styles.catalogTitle}>Pilih kartu<br /><em>gayamu.</em></h2></div>
           <p className={styles.catalogDescription}>Setiap desain punya karakter berbeda, tetapi semuanya membawa fungsi yang sama: akses NFC, QR Code, dan dashboard monitoring tanpa biaya langganan.</p>
         </div>
         <div className={styles.carousel}>
@@ -57,7 +57,7 @@ export default function KoleksiPage() {
 
       <section className={styles.bottomCta}>
         <div className={styles.bottomInner}>
-          <div className={styles.bottomCopy}><small>DITAPAJA / YOUR NEXT STEP</small><h2>Make every tap<br />count.</h2><p>Masih mempertimbangkan desain yang tepat? Lihat cara kerja DiTapAja atau diskusikan kebutuhan bisnismu bersama tim kami.</p></div>
+          <div className={styles.bottomCopy}><small>DITAPAJA / LANGKAH BERIKUTNYA</small><h2>Buat setiap tap<br />berarti.</h2><p>Masih mempertimbangkan desain yang tepat? Lihat cara kerja DiTapAja atau diskusikan kebutuhan bisnismu bersama tim kami.</p></div>
           <div className={styles.bottomAction}><Link href="/cara-kerja" className={styles.primary}>Lihat cara kerja <ArrowUpRight size={16} /></Link></div>
         </div>
       </section>

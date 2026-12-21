@@ -29,3 +29,15 @@
 
 /* Official DiTapAja logo asset */
 .dt-auth-v2-wordmark img{display:block;width:150px;height:auto;max-width:100%;object-fit:contain}
+
+/* UI/UX quick wins: register steps, method note, password strength */
+.dt-auth-v2-intro>p{max-width:340px;line-height:1.7}
+.dt-auth-v2-steps{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.dt-auth-v2-steps li{display:flex;align-items:center;gap:10px;color:#b7c9d6;font-size:13px;line-height:1.45}
+.dt-auth-v2-steps b{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid rgba(109,222,211,.55);border-radius:999px;color:#7ee8dc;font-size:11px;font-weight:800}
+.dt-auth-v2-method-note{margin:-4px 0 2px;color:#91a9b9;font-size:12.5px;line-height:1.6}
+.dt-auth-v2-strength{display:flex;align-items:center;gap:10px;margin-top:2px}
+.dt-auth-v2-strength-bar{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.dt-auth-v2-strength-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#37bbc5,#7ee8dc);transition:width .25s ease}
+.dt-auth-v2-strength small{color:#b7c9d6;font-size:12px;white-space:nowrap}
+.dt-auth-v2-check,.dt-auth-v2-consent{min-height:44px}
