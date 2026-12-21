@@ -20,7 +20,6 @@
 --   nfc_activation_pins, private rate-limit tables) stay deny-all for
 --   anon/authenticated and are accessed server-side only.
 
-begin;
 
 -- nfc_card_pages -------------------------------------------------------
 
@@ -100,4 +99,3 @@ create policy "Owners and customers can read order activity"
     )
   );
 
-commit;
