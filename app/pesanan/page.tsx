@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import SiteHeader from "../components/site-header";
-import { ArrowLeft, Clock3, Package, CheckCircle2, CreditCard, Truck, RefreshCw, MessageCircle, Upload, Loader2, FileCheck2 } from "lucide-react";
+import { ArrowLeft, Clock3, Package, CreditCard, Truck, RefreshCw, MessageCircle, Upload, Loader2, FileCheck2 } from "lucide-react";
 
 type Order = {
   id: string; customer_name: string; customer_email: string; customer_phone: string;

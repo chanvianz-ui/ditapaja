@@ -5,8 +5,8 @@ import AdminSidebar from "@/app/admin/admin-sidebar";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  AlertCircle, Ban, Check, Copy, CreditCard, Download, KeyRound, LayoutDashboard, Pencil, Printer, QrCode, X,
-  Loader2, LogOut, Plus, RefreshCw, Search, ShieldCheck, Users,
+  AlertCircle, Ban, Check, Copy, CreditCard, Download, KeyRound, Pencil, Printer, QrCode, X,
+  Loader2, Plus, RefreshCw, Search, ShieldCheck, Users,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { QRCodeSVG } from "qrcode.react";

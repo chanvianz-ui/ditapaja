@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import InfoPage from "../components/info-page";
-import { Activity, BarChart3, CheckCircle2, Link2, Nfc, QrCode, ShieldCheck, SlidersHorizontal, Smartphone, Zap } from "lucide-react";
+import { BarChart3, Link2, Nfc, QrCode, ShieldCheck, SlidersHorizontal, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Fitur DiTapAja — Kelola NFC Review Card",

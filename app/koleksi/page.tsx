@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, BarChart3, Check, Nfc, QrCode, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BarChart3, Nfc, ShieldCheck } from "lucide-react";
 import SiteHeader from "../components/site-header";
 import ProductCarousel from "../components/product-carousel";
 import { PRODUCT_LIST } from "../lib/product-catalog";

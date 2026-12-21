@@ -5,9 +5,9 @@ import AdminSidebar from "@/app/admin/admin-sidebar";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft, ArrowRight, Search, Users, RefreshCw, ShieldCheck,
-  LogOut, Mail, CalendarDays, Clock3, UserRound, AlertCircle,
-  UserPlus, LayoutDashboard, CreditCard, KeyRound, ChevronRight,
+  ArrowLeft, ArrowRight, Search, Users, RefreshCw, 
+  Mail, CalendarDays, Clock3, UserRound, AlertCircle,
+  UserPlus, ChevronRight,
   UserCheck, CircleUserRound,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";

@@ -6,8 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   Activity, AlertCircle, ArrowLeft, Ban, CalendarDays, CheckCircle2,
-  Clock3, CreditCard, ExternalLink, KeyRound, LayoutDashboard, LogOut,
-  Mail, MessageSquare, MousePointerClick, RefreshCw, ShieldCheck, UserCheck,
+  Clock3, CreditCard, ExternalLink, 
+  Mail, MessageSquare, MousePointerClick, RefreshCw, UserCheck,
   Users, XCircle,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";

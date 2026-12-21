@@ -8,7 +8,7 @@ import {
   LayoutDashboard,
   CreditCard,
   BarChart3,
-  LogOut,
+  
   Plus,
   MousePointerClick,
   Users,
@@ -16,24 +16,24 @@ import {
   Loader2,
   Pencil,
   Power,
-  Trash2,
-  AlertTriangle,
+  
+  
   X,
   Save,
-  Settings,
+  
   Nfc,
-  CheckCircle2,
+  
   QrCode,
   Download,
   Copy,
   Eye,
-  FileSpreadsheet,
-  Building2,
-  Package,
+  
+  
+  
   Printer,
-  Home,
-  ShoppingBag,
-  Menu,
+  
+  
+  
 } from "lucide-react";
 import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
 import { supabase } from "../../lib/supabase";
@@ -111,7 +111,7 @@ export default function DashboardPage() {
   const [showArchivedCards, setShowArchivedCards] = useState(false);
   const [selectedCardIds, setSelectedCardIds] = useState<string[]>([]);
   const [bulkActionBusy, setBulkActionBusy] = useState(false);
-  const [bulkLocationId, setBulkLocationId] = useState("__choose__");
+  const [bulkLocationId] = useState("__choose__");
   const [bulkQrTheme, setBulkQrTheme] = useState<"light" | "dark">("light");
 
   const visibleCards = useMemo(() => {

@@ -7,7 +7,7 @@ import AdminSidebar from "@/app/admin/admin-sidebar";
 import {
   ArrowLeft, ArrowRight, UserPlus, UserRound, Mail, LockKeyhole,
   Eye, EyeOff, Copy, Check, ShieldCheck, CheckCircle2, AlertCircle,
-  Loader2, LayoutDashboard, CreditCard, Users, KeyRound, LogOut,
+  Loader2, 
   Sparkles, CircleUserRound,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";

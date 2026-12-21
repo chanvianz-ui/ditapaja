@@ -6,8 +6,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft, ArrowRight, CheckCircle2, ClipboardList, ExternalLink,
-  Loader2, LogOut, RefreshCw, Search, ShieldCheck, LayoutDashboard,
-  Users, CreditCard, KeyRound, Clock3, Wallet, PackageCheck, AlertCircle,
+  Loader2, RefreshCw, Search, 
+  Clock3, Wallet, AlertCircle,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
