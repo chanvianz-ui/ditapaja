@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 export default async function OrderPage({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
   const params = await searchParams;
-  return <OrderForm initialProduct={params.product ?? "signature"} />;
+  return <OrderForm initialProduct={params.product ?? "noir"} />;
 }

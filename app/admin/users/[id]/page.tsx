@@ -67,12 +67,12 @@ export default function AdminUserDetailPage() {
     setError("");
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError || !sessionData.session) { router.replace("/login"); return; }
+      if (sessionError || !sessionData.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       const response = await fetch(`/api/admin/users/${userId}`, {
         headers: { Authorization: `Bearer ${sessionData.session.access_token}` },
         cache: "no-store",
       });
-      if (response.status === 401) { router.replace("/login"); return; }
+      if (response.status === 401) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       if (response.status === 403) throw new Error("Akun ini tidak memiliki akses Super Admin.");
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Gagal mengambil detail pengguna.");
@@ -97,7 +97,7 @@ export default function AdminUserDetailPage() {
     setStatusLoading(true); setStatusMessage(""); setError("");
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError || !sessionData.session) { router.replace("/login"); return; }
+      if (sessionError || !sessionData.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       const response = await fetch(`/api/admin/users/${userId}`, {
         method: "PATCH",
         headers: { Authorization: `Bearer ${sessionData.session.access_token}`, "Content-Type": "application/json" },

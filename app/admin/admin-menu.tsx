@@ -74,7 +74,7 @@ export default function AdminMenu() {
     setLoggingOut(false);
     if (error) return;
     setOpen(false);
-    router.replace("/login");
+    router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
   }
 
   return (

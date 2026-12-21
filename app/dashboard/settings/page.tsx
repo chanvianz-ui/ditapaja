@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   ArrowLeft,
   Settings,
@@ -171,12 +172,12 @@ export default function AccountSettingsPage() {
             </button>
 
             <div>
-              <a
+              <Link
                 href="/"
                 className="text-lg font-bold tracking-tight"
               >
                 DiTap<span className="text-blue-600">Aja.</span>
-              </a>
+              </Link>
               <p className="text-xs text-slate-400">
                 Account Settings
               </p>

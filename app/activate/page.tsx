@@ -96,7 +96,7 @@ export default function ActivateCardPage() {
                 id="activation-pin"
                 value={pin}
                 onChange={(event) => setPin(event.target.value.toUpperCase())}
-                placeholder="DTJ-XXXX-XXXX"
+                placeholder="Contoh: DTJ-AB23-CD45"
                 autoCapitalize="characters"
                 autoComplete="off"
                 maxLength={13}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { setAuthStorageMode, supabase } from "../../lib/supabase";
+import { friendlyAuthError } from "../../lib/auth-errors";
 
 type AuthMode = "login" | "register";
 
@@ -110,7 +111,7 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
       if (claimError && !claimError.message.includes("Email must be verified")) console.error("Order linking:", claimError.message);
       router.push(getSafeNextPath());
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Login gagal. Periksa email/username dan password.");
+      setMessage(friendlyAuthError(error, "Login gagal. Periksa email/username dan password."));
     } finally {
       setLoading(false);
     }
@@ -164,7 +165,7 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
       setSuccess(true);
       setMessage("Akun berhasil dibuat. Periksa email untuk verifikasi, lalu masuk menggunakan email yang sama.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Registrasi gagal. Silakan coba lagi.");
+      setMessage(friendlyAuthError(error, "Registrasi gagal. Silakan coba lagi."));
     } finally {
       setLoading(false);
     }
@@ -220,7 +221,7 @@ export default function AuthExperience({ mode }: { mode: AuthMode }) {
                 <label className="dt-auth-v2-field"><span>Username</span><input required minLength={3} maxLength={24} pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,23}" autoComplete="username" value={registerUsername} onChange={event => setRegisterUsername(event.target.value.toLowerCase())} placeholder="contoh: namakamu" /><small>3–24 karakter. Huruf, angka, titik, garis bawah, atau strip.</small></label>
               )}
               <label className="dt-auth-v2-field"><span>Password</span><div className="dt-auth-v2-password"><input required minLength={8} type={showPassword ? "text" : "password"} autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Buat password baru" aria-describedby="dt-register-password-help" /><button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}><EyeIcon hidden={showPassword}/></button></div><small id="dt-register-password-help">Minimal 8 karakter. Kombinasi huruf besar, angka, dan simbol lebih aman.</small>{password && <span className="dt-auth-v2-strength" role="status" aria-label={`Kekuatan password: ${passwordStrength(password).label}`}><span className="dt-auth-v2-strength-bar"><i style={{ width: `${Math.max(12, passwordStrength(password).score * 20)}%` }} /></span><small>{passwordStrength(password).label}</small></span>}</label>
-              <label className="dt-auth-v2-consent"><input type="checkbox" checked={acceptedTerms} onChange={event => setAcceptedTerms(event.target.checked)} required/><span>Saya menyetujui <Link href="/terms" target="_blank" rel="noopener noreferrer">Syarat &amp; Ketentuan</Link> dan <Link href="/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi</Link>.</span></label>
+              <label className="dt-auth-v2-consent"><input type="checkbox" checked={acceptedTerms} onChange={event => setAcceptedTerms(event.target.checked)} required/><span>Saya menyetujui <Link href="/syarat-ketentuan" target="_blank" rel="noopener noreferrer">Syarat &amp; Ketentuan</Link> dan <Link href="/kebijakan-privasi" target="_blank" rel="noopener noreferrer">Kebijakan Privasi</Link>.</span></label>
               {message && <p className={"dt-auth-v2-message" + (success ? " is-success" : "")} role={success ? "status" : "alert"}>{message}</p>}
               <button className="dt-auth-v2-submit" type="submit" disabled={loading}><span>{loading ? "Membuat akun..." : "Buat akun"}</span><span aria-hidden="true">↗</span></button>
               <p className="dt-auth-v2-switch">Sudah punya akun? <Link href={"/login" + querySuffix}>Masuk</Link></p>

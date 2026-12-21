@@ -594,7 +594,7 @@ export default function DashboardPage() {
         card_name: trimmedName,
         destination_url: trimmedUrl,
       };
-      let updateError: any = null;
+      let updateError: { code?: string; message?: string } | null = null;
       const result = await supabase
         .from("nfc_cards")
         .update({ ...cardUpdate, location_id: editLocationId || null })
@@ -707,19 +707,20 @@ export default function DashboardPage() {
 
     try {
       // Keep this call directly inside the button interaction: Web NFC requires a user gesture.
-      const NDEFReaderClass = (window as any).NDEFReader;
+      const NDEFReaderClass = (window as unknown as { NDEFReader: new () => { write: (msg: { records: { recordType: string; data: string }[] }) => Promise<void> } }).NDEFReader;
       const reader = new NDEFReaderClass();
       await reader.write({ records: [{ recordType: "url", data: nfcUrl }] });
       setNfcMessage("Berhasil! Link kartu " + (card.card_name || "NFC") + " sudah tersimpan ke chip. Coba tap kartu untuk mengujinya.");
-    } catch (error: any) {
+    } catch (error) {
+      const errorName = (error as { name?: string })?.name;
       console.error("NFC write error:", error);
-      if (error?.name === "NotAllowedError" || error?.name === "SecurityError") {
+      if (errorName === "NotAllowedError" || errorName === "SecurityError") {
         setNfcError("Izin NFC belum diberikan. Izinkan akses NFC untuk situs ini, lalu coba lagi.");
-      } else if (error?.name === "NotSupportedError") {
+      } else if (errorName === "NotSupportedError") {
         setNfcError("NFC tidak didukung perangkat atau chip kartu tidak kompatibel. Pastikan HP Android memiliki NFC.");
-      } else if (error?.name === "AbortError") {
+      } else if (errorName === "AbortError") {
         setNfcError("Proses dibatalkan. Dekatkan kartu ke bagian belakang HP dan tahan sampai proses selesai.");
-      } else if (error?.name === "InvalidStateError") {
+      } else if (errorName === "InvalidStateError") {
         setNfcError("Sesi NFC sedang digunakan. Tutup pemindaian NFC lain, lalu coba kembali.");
       } else {
         setNfcError("Belum berhasil menulis kartu. Aktifkan NFC, buka kunci layar HP, lalu tempelkan kartu kembali.");

@@ -22,6 +22,7 @@ function ProductVisual({ product }: { product: Product }) {
     <span className={styles.productVisualFrame}>
       <CardArtwork
         variant={product.slug === "blanc" ? "blanc" : "noir"}
+        label={product.label}
         compact
         className={styles.productVisual}
       />

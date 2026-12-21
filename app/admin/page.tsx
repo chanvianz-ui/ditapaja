@@ -67,7 +67,7 @@ export default function AdminPage() {
       const { data, error: sessionError } = await supabase.auth.getSession();
       if (signal?.aborted) return;
       if (sessionError || !data.session) {
-        router.replace("/login");
+        router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
 
@@ -78,7 +78,7 @@ export default function AdminPage() {
       });
       if (signal?.aborted) return;
       if (response.status === 401) {
-        router.replace("/login");
+        router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
       const result = await response.json() as OverviewResponse;

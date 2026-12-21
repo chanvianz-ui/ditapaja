@@ -7,6 +7,7 @@ type Props = {
   variant?: "noir" | "blanc";
   className?: string;
   compact?: boolean;
+  label?: string;
 };
 
 const artwork = {
@@ -14,8 +15,8 @@ const artwork = {
   blanc: "/brand/card-blanc.png",
 } as const;
 
-export default function CardArtwork({ variant = "noir", className = "", compact = false }: Props) {
-  const label = variant === "noir" ? "Noir" : "Blanc";
+export default function CardArtwork({ variant = "noir", className = "", compact = false, label: labelProp }: Props) {
+  const label = labelProp ?? (variant === "noir" ? "Noir" : "Blanc");
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [backgroundRemoved, setBackgroundRemoved] = useState(false);

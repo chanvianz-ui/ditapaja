@@ -77,6 +77,7 @@ export async function POST(request: NextRequest) {
 
     const product = Object.values(PRODUCTS).find((item) => item.name === productName);
     if (!product) return NextResponse.json({ error: "Produk tidak valid." }, { status: 400 });
+    if (product.draft) return NextResponse.json({ error: "Produk ini belum tersedia untuk dipesan." }, { status: 400 });
     if (quantity < product.minimum) {
       return NextResponse.json(
         { error: "Jumlah minimum untuk produk ini adalah " + product.minimum + " kartu." },

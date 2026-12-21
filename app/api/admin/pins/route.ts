@@ -12,14 +12,14 @@ export async function GET(request: NextRequest) {
     if (error) throw error;
 
     const rows = (data ?? [])
-      .map((pin: any) => ({
+      .map((pin) => ({
         ...pin,
         card: Array.isArray(pin.card) ? pin.card[0] ?? null : pin.card ?? null,
       }))
-      .filter((pin: any) => pin.card);
+      .filter((pin) => pin.card);
 
-    const userIds = [...new Set(rows.map((pin: any) => pin.card?.user_id).filter(Boolean))] as string[];
-    let profilesById: Record<string, { full_name: string | null; username: string | null }> = {};
+    const userIds = [...new Set(rows.map((pin) => pin.card?.user_id).filter(Boolean))] as string[];
+    const profilesById: Record<string, { full_name: string | null; username: string | null }> = {};
     if (userIds.length) {
       const [{ data: profiles }, { data: usernames }] = await Promise.all([
         auth.supabase!.from("profiles").select("id,full_name").in("id", userIds),
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const inventory = rows.map((pin: any) => ({
+    const inventory = rows.map((pin) => ({
       ...pin,
       owner: pin.card?.user_id ? profilesById[pin.card.user_id] ?? null : null,
     }));
@@ -70,14 +70,14 @@ export async function PATCH(request: NextRequest) {
         .select("id,status,card_id").in("id", uniqueIds);
       if (selectedError) throw selectedError;
       if (action === "bulk_revoke") {
-        const availableIds = (selectedPins ?? []).filter((pin: any) => pin.status === "available").map((pin: any) => pin.id);
+        const availableIds = (selectedPins ?? []).filter((pin) => pin.status === "available").map((pin) => pin.id);
         if (!availableIds.length) return NextResponse.json({ success: false, error: "Tidak ada PIN tersedia dalam pilihan." }, { status: 409 });
         const { data: updated, error: updateError } = await auth.supabase!.from("nfc_activation_pins")
           .update({ status: "revoked" }).in("id", availableIds).eq("status", "available").select("id");
         if (updateError) throw updateError;
         return NextResponse.json({ success: true, updated: updated?.length ?? 0 });
       }
-      const cardIds = [...new Set((selectedPins ?? []).map((pin: any) => pin.card_id).filter(Boolean))];
+      const cardIds = [...new Set((selectedPins ?? []).map((pin) => pin.card_id).filter(Boolean))];
       if (!cardIds.length) return NextResponse.json({ success: false, error: "Tidak ada kartu valid dalam pilihan." }, { status: 404 });
 
       const { data: archivedCount, error: archiveError } = await auth.supabase!.rpc(

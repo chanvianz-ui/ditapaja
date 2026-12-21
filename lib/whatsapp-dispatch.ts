@@ -1,5 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+// Untyped Supabase client: this project has no generated Database types yet.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AdminClient = SupabaseClient<any>;
 type QueuedNotification = {
   id: string;

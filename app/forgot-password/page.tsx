@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import { friendlyAuthError } from "../../lib/auth-errors";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -12,6 +13,10 @@ export default function ForgotPasswordPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Masukkan alamat email yang valid, contoh: nama@email.com.");
+      return;
+    }
     setLoading(true);
     setError("");
     try {
@@ -22,7 +27,7 @@ export default function ForgotPasswordPage() {
       if (resetError) throw resetError;
       setSent(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Email reset gagal dikirim. Coba lagi.");
+      setError(friendlyAuthError(err, "Email reset gagal dikirim. Coba lagi."));
     } finally {
       setLoading(false);
     }

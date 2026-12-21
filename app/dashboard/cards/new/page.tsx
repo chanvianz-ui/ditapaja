@@ -109,7 +109,7 @@ export default function NewCardPage() {
         active: false,
       };
 
-      let insertError: any = null;
+      let insertError: { code?: string; message?: string } | null = null;
       if (locationId) {
         const result = await supabase
           .from("nfc_cards")
@@ -140,14 +140,15 @@ export default function NewCardPage() {
 
       router.replace("/dashboard");
       router.refresh();
-    } catch (err: any) {
+    } catch (err) {
+      const errObj = err as { message?: string; details?: string; hint?: string; code?: string };
       console.error("DITAPAJA INSERT ERROR:", err);
 
       const errorMessage = [
-        err?.message,
-        err?.details,
-        err?.hint,
-        err?.code ? `Code: ${err.code}` : null,
+        errObj?.message,
+        errObj?.details,
+        errObj?.hint,
+        errObj?.code ? `Code: ${errObj.code}` : null,
       ]
         .filter(Boolean)
         .join(" | ");

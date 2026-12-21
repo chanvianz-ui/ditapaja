@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import { friendlyAuthError } from "../../lib/auth-errors";
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
@@ -14,7 +15,7 @@ export default function ResetPasswordPage() {
 
   useEffect(() => {
     let recovered = false;
-    let validationTimeout: number | undefined;
+    let validationTimeout: number | undefined; // eslint-disable-line prefer-const
     const hasCallbackError =
       window.location.hash.includes("error=") ||
       window.location.search.includes("error=");
@@ -32,9 +33,14 @@ export default function ResetPasswordPage() {
       if (!recovered && !hasCallbackError) {
         setMessage("Tautan pemulihan tidak dapat diverifikasi atau sudah kedaluwarsa. Minta tautan reset yang baru.");
       }
-    }, 10000);
+    }, 6000);
 
-    if (hasCallbackError) {
+    const hasRecoveryParams =
+      window.location.hash.includes("access_token=") ||
+      window.location.hash.includes("type=recovery") ||
+      window.location.search.includes("code=");
+    if (hasCallbackError || !hasRecoveryParams) {
+      if (validationTimeout !== undefined) window.clearTimeout(validationTimeout);
       setMessage("Tautan tidak valid atau sudah kedaluwarsa. Minta tautan reset yang baru.");
     }
 
@@ -57,7 +63,7 @@ export default function ResetPasswordPage() {
       setMessage("Password berhasil diperbarui. Silakan masuk kembali.");
       await supabase.auth.signOut();
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Password gagal diperbarui.");
+      setMessage(friendlyAuthError(err, "Password gagal diperbarui."));
     } finally {
       setLoading(false);
     }

@@ -707,13 +707,13 @@ export default function Home() {
     <footer className="dt-footer dt-footer-redesign">
       <div className="dt-footer-main">
         <div className="dt-footer-brand-col">
-          <a href="/" className="dt-footer-brand" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /></a>
+          <Link href="/" className="dt-footer-brand" aria-label="DiTapAja — beranda"><img src="/brand/ditapaja-wordmark-white.png" alt="DiTapAja" width="300" height="74" /></Link>
           <p>Alat sederhana untuk membantu pelanggan menemukan halaman review bisnismu. Satu tap, satu pengalaman yang lebih mudah.</p>
           <span className="dt-footer-built">MADE FOR BETTER CUSTOMER EXPERIENCES.</span>
         </div>
         <div className="dt-footer-links">
           <div><small>JELAJAHI</small><a href="/koleksi">Koleksi kartu</a><a href="/cara-kerja">Cara kerja</a><a href="/faq">Pertanyaan umum</a></div>
-          <div><small>AKUN & BANTUAN</small><a href="/login">Dashboard pengguna</a><a href="/activate">Aktivasi kartu</a><a href="/kontak">Hubungi kami</a></div>
+          <div><small>AKUN & BANTUAN</small><a href="/dashboard">Dashboard pengguna</a><a href="/activate">Aktivasi kartu</a><a href="/kontak">Hubungi kami</a></div>
         </div>
         <a className="dt-footer-contact" href="https://wa.me/6281321778081" target="_blank" rel="noopener noreferrer">
           <span className="dt-footer-contact-icon"><MessageCircle size={19}/></span>

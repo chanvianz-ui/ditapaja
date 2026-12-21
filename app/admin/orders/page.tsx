@@ -41,11 +41,11 @@ export default function AdminOrdersPage() {
     setError("");
     try {
       const {data,error:sessionError} = await supabase.auth.getSession();
-      if (sessionError || !data.session) { router.replace("/login"); return; }
+      if (sessionError || !data.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       const params = new URLSearchParams({page:String(page),search,status,paymentStatus});
       const response = await fetch("/api/admin/orders?"+params.toString(),{headers:{Authorization:"Bearer "+data.session.access_token},cache:"no-store"});
       const result = await response.json();
-      if (response.status === 401) { router.replace("/login"); return; }
+      if (response.status === 401) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       if (!response.ok || !result.success) throw new Error(result.error || "Gagal memuat pesanan.");
       setOrders(result.orders || []); setTotal(result.total || 0);
     } catch (err) { setError(err instanceof Error ? err.message : "Terjadi kesalahan."); }
@@ -68,7 +68,7 @@ export default function AdminOrdersPage() {
     setUpdating(order.id); setError(""); setNotice("");
     try {
       const {data,error:sessionError}=await supabase.auth.getSession();
-      if(sessionError || !data.session) { router.replace("/login"); return; }
+      if(sessionError || !data.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       const response=await fetch("/api/admin/orders",{method:"PATCH",headers:{Authorization:"Bearer "+data.session.access_token,"Content-Type":"application/json"},body:JSON.stringify({id:order.id,[field]:value})});
       const result=await response.json();
       if(!response.ok || !result.success) throw new Error(result.error || "Perubahan gagal disimpan.");
@@ -96,7 +96,7 @@ export default function AdminOrdersPage() {
       const { data, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !data.session) {
         proofWindow.close();
-        router.replace("/login");
+        router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
 

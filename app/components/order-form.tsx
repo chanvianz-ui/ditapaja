@@ -14,8 +14,8 @@ const accounts = [
   { bank: "BNI", number: "2106676984", owner: "Chandra Irawan" },
 ];
 
-export default function OrderForm({ initialProduct = "signature" }: { initialProduct?: string }) {
-  const safeInitial: ProductSlug = isProductSlug(initialProduct) ? initialProduct : "signature";
+export default function OrderForm({ initialProduct = "noir" }: { initialProduct?: string }) {
+  const safeInitial: ProductSlug = isProductSlug(initialProduct) && !PRODUCTS[initialProduct].draft ? initialProduct : "noir";
   const [productKey, setProductKey] = useState<ProductSlug>(safeInitial);
   const [quantity, setQuantity] = useState<number>(products[safeInitial].minimum);
   const [business, setBusiness] = useState("");
@@ -40,7 +40,7 @@ export default function OrderForm({ initialProduct = "signature" }: { initialPro
   function changeProduct(value: string) {
     if (!isProductSlug(value)) return;
     setProductKey(value);
-    setQuantity(products[value].minimum);
+    setQuantity(q => Math.max(products[value].minimum, q));
   }
 
   async function createOrder(event: FormEvent<HTMLFormElement>) {
@@ -180,7 +180,7 @@ export default function OrderForm({ initialProduct = "signature" }: { initialPro
                       <select value={productKey} onChange={e=>changeProduct(e.target.value)}>
                         <option value="noir">DiTapAja Noir — Rp50.000 / kartu</option>
                         <option value="blanc">DiTapAja Blanc — Rp50.000 / kartu</option>
-                        <option value="signature">DiTapAja Signature — Rp60.000 / kartu</option>
+                        <option value="signature" disabled>DiTapAja Signature — Segera hadir</option>
                       </select>
                     </label>
                   </div>

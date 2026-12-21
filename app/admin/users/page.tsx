@@ -45,7 +45,7 @@ export default function AdminUsersPage() {
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !sessionData.session) {
-        router.replace("/login");
+        router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
       const params = new URLSearchParams({ page: String(pageNumber), search: search.trim() });
@@ -55,7 +55,7 @@ export default function AdminUsersPage() {
         cache: "no-store",
       });
       if (response.status === 401) {
-        router.replace("/login");
+        router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
       if (response.status === 403) throw new Error("Akun ini tidak memiliki akses Super Admin.");
@@ -84,7 +84,7 @@ export default function AdminUsersPage() {
 
   async function handleLogout() {
     await supabase.auth.signOut();
-    router.replace("/login");
+    router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
   }
 
   const filteredUsers = users;

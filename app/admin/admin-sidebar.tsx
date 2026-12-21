@@ -17,7 +17,7 @@ export default function AdminSidebar({ active }: { active: "overview" | "orders"
   const router = useRouter();
   async function logout() {
     await supabase.auth.signOut();
-    router.replace("/login");
+    router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
   }
   return (
     <aside className="dt-admin-sidebar">

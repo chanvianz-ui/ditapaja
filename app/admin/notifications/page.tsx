@@ -80,11 +80,11 @@ export default function AdminNotificationsPage() {
     setError("");
     try {
       const { data, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError || !data.session) { router.replace("/login"); return; }
+      if (sessionError || !data.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       const response = await fetch("/api/admin/notifications?limit=50", {
         headers: { Authorization: "Bearer " + data.session.access_token }, cache: "no-store",
       });
-      if (response.status === 401) { router.replace("/login"); return; }
+      if (response.status === 401) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       if (response.status === 403) throw new Error("Akun ini tidak memiliki akses Superadmin.");
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Gagal memuat notifikasi.");
@@ -137,7 +137,7 @@ export default function AdminNotificationsPage() {
     setBusyId(id || action);
     try {
       const { data } = await supabase.auth.getSession();
-      if (!data.session) { router.replace("/login"); return; }
+      if (!data.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); return; }
       const response = await fetch("/api/admin/notifications", {
         method: "PATCH",
         headers: { Authorization: "Bearer " + data.session.access_token, "Content-Type": "application/json" },

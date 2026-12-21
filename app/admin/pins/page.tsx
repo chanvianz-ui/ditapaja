@@ -47,7 +47,7 @@ export default function AdminPinsPage() {
 
   const token = useCallback(async () => {
     const { data, error } = await supabase.auth.getSession();
-    if (error || !data.session) { router.replace("/login"); throw new Error("Sesi login tidak ditemukan."); }
+    if (error || !data.session) { router.replace("/login?next=" + encodeURIComponent(window.location.pathname)); throw new Error("Sesi login tidak ditemukan."); }
     return data.session.access_token;
   }, [router]);
 

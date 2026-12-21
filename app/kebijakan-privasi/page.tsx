@@ -1,1 +1,31 @@
-import type {Metadata} from "next";import InfoPage from "../components/info-page";export const metadata:Metadata={title:"Kebijakan Privasi — DiTapAja"};export default function Page(){return <InfoPage eyebrow="INFORMASI LAYANAN" title={<>Kebijakan privasi.</>} lead="Informasi tentang penggunaan data saat kamu mengakses layanan DiTapAja."><div className="info-legal"><p><b>Terakhir diperbarui: 10 November 2026</b></p><h2>Informasi yang diproses</h2><p>Informasi akun yang kamu berikan dapat diproses untuk autentikasi dan pengelolaan dashboard. Saat kartu digunakan, data aktivitas seperti waktu tap, kode kartu, dan interaksi tautan dapat diproses untuk menampilkan statistik.</p><h2>Penggunaan informasi</h2><p>Informasi digunakan untuk menjalankan fitur akun dan kartu, menampilkan ringkasan aktivitas, membantu dukungan pelanggan, serta menjaga keamanan layanan.</p><h2>Penyimpanan dan layanan pihak ketiga</h2><p>Pengoperasian website dan dashboard dapat melibatkan penyedia infrastruktur pihak ketiga. DiTapAja menerapkan langkah perlindungan yang wajar, namun tidak ada sistem transmisi atau penyimpanan yang dapat dijamin sepenuhnya aman.</p><h2>Kontak</h2><p>Untuk pertanyaan terkait informasi akun, hubungi kami melalui <a href="https://wa.me/6281321778081">WhatsApp</a>.</p><p className="info-legal-note">Halaman ini merupakan draf umum. Tinjau kesesuaiannya dengan alur pengumpulan, penyimpanan, dan pemrosesan data aktual sebelum dijadikan kebijakan final.</p></div></InfoPage>}
+import type { Metadata } from "next";
+import InfoPage from "../components/info-page";
+
+export const metadata: Metadata = { title: "Kebijakan Privasi" };
+
+export default function Page() {
+  return (
+    <InfoPage eyebrow="INFORMASI LAYANAN" title={<>Kebijakan privasi.</>} lead="Informasi tentang penggunaan data saat kamu mengakses layanan DiTapAja.">
+      <div className="info-legal">
+        <p><b>Terakhir diperbarui: 25 November 2026</b></p>
+        <p>Kebijakan ini menjelaskan data yang dapat diproses ketika kamu menggunakan DiTapAja. Kami berupaya membatasi data pada hal yang diperlukan untuk menjalankan layanan.</p>
+        <h2>1. Data yang diproses</h2>
+        <p>Data akun seperti nama, alamat email, dan informasi autentikasi; data penggunaan dashboard dan kartu, termasuk waktu tap dan interaksi tautan; serta informasi pesanan dan komunikasi yang kamu kirimkan. Informasi pembayaran yang dikirimkan untuk verifikasi hanya digunakan sesuai kebutuhan pemrosesan pesanan.</p>
+        <h2>2. Tujuan penggunaan</h2>
+        <p>Data digunakan untuk membuat dan mengamankan akun, menyediakan dashboard dan fitur kartu NFC, mengelola pesanan, memverifikasi pembayaran, menampilkan statistik aktivitas, memberikan dukungan, mencegah penyalahgunaan, serta memenuhi kewajiban hukum yang berlaku.</p>
+        <h2>3. Penyedia layanan</h2>
+        <p>DiTapAja dapat menggunakan penyedia infrastruktur dan layanan pihak ketiga untuk hosting, database, autentikasi, dan operasional. Data yang diperlukan dapat diproses oleh penyedia tersebut sesuai fungsi layanannya dan kebijakan privasi masing-masing.</p>
+        <h2>4. Penyimpanan dan keamanan</h2>
+        <p>Kami menerapkan langkah teknis dan organisasi yang wajar untuk melindungi data. Tidak ada sistem yang dapat dijamin 100% aman. Lama penyimpanan bergantung pada kebutuhan layanan, keamanan, penyelesaian pesanan, dan kewajiban hukum.</p>
+        <h2>5. Cookie dan penyimpanan lokal</h2>
+        <p>Aplikasi dapat menggunakan penyimpanan browser untuk menjaga sesi login dan preferensi autentikasi. Jika memilih “Ingat saya selama 7 hari”, sesi pada perangkat tersebut disimpan secara persisten dengan batas waktu tujuh hari. Jika tidak dipilih, sesi mengikuti masa hidup tab atau browser.</p>
+        <h2>6. Hak dan pilihan pengguna</h2>
+        <p>Kamu dapat memperbarui informasi akun melalui fitur yang tersedia atau menghubungi pengelola untuk meminta bantuan terkait data. Penghapusan data dapat dibatasi apabila data masih diperlukan untuk keamanan, transaksi, atau kewajiban hukum.</p>
+        <h2>7. Perubahan kebijakan</h2>
+        <p>Kebijakan ini dapat diperbarui. Perubahan akan dipublikasikan pada halaman ini beserta tanggal pembaruannya.</p>
+        <h2>8. Kontak</h2>
+        <p>Untuk pertanyaan terkait informasi akun, hubungi kami melalui <a href="https://wa.me/6281321778081">WhatsApp</a>.</p>
+      </div>
+    </InfoPage>
+  );
+}

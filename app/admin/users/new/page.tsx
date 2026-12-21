@@ -40,7 +40,7 @@ export default function AddNewUserPage() {
     try {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
       if (sessionError || !sessionData.session) {
-        router.replace("/login");
+        router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
         return;
       }
       const response = await fetch("/api/admin/users", {
@@ -88,7 +88,7 @@ export default function AddNewUserPage() {
 
   async function handleLogout() {
     await supabase.auth.signOut();
-    router.replace("/login");
+    router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
   }
 
   const credentialLabel = accountType === "username" ? "Username" : "Email";

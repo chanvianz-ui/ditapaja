@@ -35,7 +35,7 @@ export default function InfoPage({
             <CardArtwork variant="noir" className={styles.infoHeroCard}/>
           </div>
         </div>
-        <div className="info-hero-foot"><span>DITAPAJA / KNOWLEDGE BASE</span><span>01 — 04</span></div>
+        <div className="info-hero-foot"><span>DITAPAJA / KNOWLEDGE BASE</span><span>PANDUAN & BANTUAN</span></div>
       </section>
       <section className="info-content info-content-v3">
         <div className="info-wrap">
